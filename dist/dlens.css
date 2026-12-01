@@ -6,6 +6,10 @@
   --workflow-muted: #bacdc2;
   --workflow-line: #71a18c;
   --workflow-accent: #a8efc0;
+  --workflow-node: #12261f;
+  --workflow-node-line: #97c9ad59;
+  --workflow-node-active: #234234;
+  --workflow-glow: #a8efc037;
   --workflow-gap: clamp(5px, 1vw, 12px);
   --workflow-period: 4s;
   container: experiment-loop / inline-size;
@@ -22,6 +26,20 @@
     linear-gradient(145deg, #1a342b, #0b1814 75%);
   color: var(--workflow-ink);
   box-shadow: 0 16px 40px #0a191f20;
+}
+
+:root:not([data-theme="dark"]) .dlens-workflow {
+  --workflow-ink: var(--ink);
+  --workflow-muted: var(--muted);
+  --workflow-line: #537764;
+  --workflow-accent: var(--hero-accent);
+  --workflow-node: #f4f8f4;
+  --workflow-node-line: var(--line);
+  --workflow-node-active: #d2e6d8;
+  --workflow-glow: #2b6c5229;
+  border-color: var(--line);
+  background: var(--hero-surface);
+  box-shadow: none;
 }
 
 .dlens-workflow h3 {
@@ -41,9 +59,9 @@
   align-content: start;
   gap: 5px;
   padding: clamp(7px, 1.4vw, 16px);
-  border: 1px solid #97c9ad59;
+  border: 1px solid var(--workflow-node-line);
   border-radius: 9px;
-  background: #12261f;
+  background: var(--workflow-node);
   line-height: 1.35;
 }
 .dlens-node strong { font-size: clamp(.875rem, 1.3vw, 1rem); font-weight: 650; }
@@ -199,8 +217,8 @@
 }
 
 @keyframes dlens-visit {
-  0%, 22.5%, 100% { border-color: #97c9ad59; background: #12261f; box-shadow: none; }
-  8% { border-color: var(--workflow-accent); background: #234234; box-shadow: 0 0 17px #a8efc037; }
+  0%, 22.5%, 100% { border-color: var(--workflow-node-line); background: var(--workflow-node); box-shadow: none; }
+  8% { border-color: var(--workflow-accent); background: var(--workflow-node-active); box-shadow: 0 0 17px var(--workflow-glow); }
 }
 @keyframes dlens-handoff {
   0% { transform: scaleX(0); opacity: 0; }

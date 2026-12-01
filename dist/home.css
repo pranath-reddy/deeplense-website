@@ -41,7 +41,7 @@
 .hero-switch input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 @media (min-width: 801px) {
-  .lab-showcase:has(#hero-overview:checked) .hero-switch {
+  :root[data-theme="dark"] .lab-showcase:has(#hero-overview:checked) .hero-switch {
     --ink: #f2f8f3;
     --ink-2: #d7e6de;
     --line: #d7e6de20;
@@ -353,4 +353,73 @@
   .sky-figure figcaption > a { display: block; }
   .lens-study { max-width: none; }
   .lab-actions { gap: 4px 12px; }
+}
+
+/* In light mode the artwork and reading surface meet at the edge of the copy. */
+:root:not([data-theme="dark"]) .lab-showcase:has(#hero-overview:checked) .lab-hero {
+  --sky-base: var(--hero-surface);
+  --sky-ink: var(--ink);
+  --sky-muted: var(--muted);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+}
+
+:root:not([data-theme="dark"]) .overview-copy {
+  width: auto;
+  padding-right: clamp(20px, 3vw, 42px);
+  border-radius: 16px 0 0 16px;
+  background: var(--sky-base);
+}
+
+:root:not([data-theme="dark"]) .lab-hero .overview-copy .button.primary {
+  background: var(--forest);
+  color: var(--white);
+}
+
+:root:not([data-theme="dark"]) .lab-hero .overview-copy .button.primary:hover { background: var(--forest-2); }
+:root:not([data-theme="dark"]) .sky-figure { grid-area: 1 / 2 / 3; }
+:root:not([data-theme="dark"]) .sky-image { border-radius: 0 16px 16px 0; }
+:root:not([data-theme="dark"]) .sky-image img { width: 100%; }
+:root:not([data-theme="dark"]) .sky-image::after { content: none; }
+
+:root:not([data-theme="dark"]) .lens-study {
+  --study-ink: var(--ink);
+  --study-muted: var(--muted);
+  --study-line: var(--line);
+  --study-accent: var(--hero-accent);
+  background: var(--hero-surface);
+  box-shadow: none;
+}
+
+:root:not([data-theme="dark"]) .lens-panel { background: #f4f8f4; }
+
+@media (max-width: 800px) {
+  :root:not([data-theme="dark"]) .lab-showcase:has(#hero-overview:checked) .lab-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+
+  :root:not([data-theme="dark"]) .overview-copy {
+    grid-area: 2 / 1;
+    padding: 24px clamp(18px, 5vw, 32px) 28px;
+    border-radius: 0 0 16px 16px;
+  }
+
+  :root:not([data-theme="dark"]) .sky-figure { grid-area: 1 / 1 / 4; }
+  :root:not([data-theme="dark"]) .sky-image {
+    height: clamp(165px, 48vw, 295px);
+    border-radius: 16px 16px 0 0;
+  }
+
+  :root:not([data-theme="dark"]) .sky-image img { height: 100%; }
+  :root:not([data-theme="dark"]) .sky-figure figcaption { grid-row: 3; }
+}
+
+@media (801px <= width <= 980px) {
+  :root:not([data-theme="dark"]) .lab-showcase .hero-switch {
+    position: static;
+    margin-bottom: 8px;
+  }
+
+  :root:not([data-theme="dark"]) .lab-showcase .lab-hero { padding-top: 0; }
+  :root:not([data-theme="dark"]) .overview-copy { padding-top: 46px; }
 }

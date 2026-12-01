@@ -1,6 +1,8 @@
 :root {
   --paper: #f4f6f2;
   --paper-2: #ecefe9;
+  --hero-surface: #e6efe8;
+  --hero-accent: #2b6c52;
   --white: #fff;
   --ink: #102120;
   --ink-2: #213532;
@@ -315,7 +317,7 @@ img { display: block; max-width: 100%; }
 .copyright { grid-column: 1/-1; margin: 0; font-size: 11px; }
 
 /* Interior pages */
-/* The caption sits on the page, outside the forest-and-image spread. */
+/* The caption sits on the page, outside the masthead panels. */
 .page-masthead, .not-found {
   width: min(calc(100% - 32px), 1280px);
   margin: clamp(88px, 7vw, 108px) auto 0;
@@ -433,6 +435,41 @@ img { display: block; max-width: 100%; }
 .not-found-copy .hero-actions { margin: 0; }
 .not-found-copy .button.primary { background: #a8efc0; color: #102120; }
 .not-found-copy .button.secondary { background: transparent; border-color: #72897e; color: #f2f8f3; }
+
+:root:not([data-theme="dark"]) :is(.masthead-copy, .not-found-copy, .spotlight-banner) {
+  background: var(--hero-surface);
+  color: var(--ink);
+}
+
+:root:not([data-theme="dark"]) :is(.page-masthead-lede, .spotlight-label) { color: var(--muted); }
+:root:not([data-theme="dark"]) .spotlight-label i { background: var(--hero-accent); box-shadow: none; }
+
+:root:not([data-theme="dark"]) .masthead-workflow {
+  background: #d6e6dc;
+  color: var(--ink);
+}
+
+:root:not([data-theme="dark"]) .masthead-workflow li::before {
+  border-color: var(--hero-accent);
+  background: #edf4ef;
+}
+
+:root:not([data-theme="dark"]) .masthead-workflow li:first-child::before { background: var(--hero-accent); }
+:root:not([data-theme="dark"]) .masthead-workflow li:not(:last-child)::after { border-color: var(--hero-accent); }
+:root:not([data-theme="dark"]) .not-found-copy > p { color: var(--hero-accent); }
+:root:not([data-theme="dark"]) .not-found-copy .button.primary { background: var(--forest); color: var(--white); }
+:root:not([data-theme="dark"]) .not-found-copy .button.primary:hover { background: var(--forest-2); }
+:root:not([data-theme="dark"]) .not-found-copy .button.secondary { border-color: var(--line); color: var(--ink); }
+:root:not([data-theme="dark"]) .not-found-copy .button.secondary:hover { background: var(--white); }
+
+@media (max-width: 980px) {
+  :root:not([data-theme="dark"]) .nav-toggle {
+    border: 1px solid var(--line);
+    background: var(--hero-surface);
+  }
+
+  :root:not([data-theme="dark"]) .nav-toggle span { background: var(--ink); }
+}
 
 @media (max-width: 720px) {
   .page-masthead, .not-found { width: calc(100% - 24px); margin-top: 80px; }
