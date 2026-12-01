@@ -1,0 +1,24 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("assets/fonts/instrument-serif.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+.overview-copy #home-heading,
+.masthead-copy h1,
+.not-found-copy h1 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.01em;
+}
+
+.overview-copy #home-heading {
+  font-size: clamp(2.75rem, 5.6vw, 5rem);
+  line-height: .99;
+  max-width: 16ch;
+}
+
+@media (max-width: 800px) {
+  .overview-copy #home-heading { font-size: clamp(2.5rem, 9.3vw, 4rem); }
+}
