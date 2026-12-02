@@ -220,7 +220,7 @@ const publications = [
 
 const people = [
   { initials: "MT", name: "Michael Toomey", affiliation: "MIT", focus: "Cosmology, simulation, and physics-informed machine learning.", lead: true, links: [["Website", "https://michael-toomey.com/"], ["GitHub", "https://github.com/mwt5345"]] },
-  { initials: "PR", name: "Pranath Reddy", affiliation: "Independent Researcher", focus: "Generative models, super-resolution, and scientific agents.", lead: true, links: [["GitHub", "https://github.com/pranath-reddy"], ["Scholar", "https://scholar.google.com/citations?user=sq-LU5kAAAAJ&hl=en"]] },
+  { initials: "PR", name: "Pranath Reddy", affiliation: "Independent Researcher", focus: "Generative models, super-resolution, and scientific agents.", lead: true, links: [["Website", "https://pranath-reddy.github.io/pranath-portfolio/"], ["GitHub", "https://github.com/pranath-reddy"]] },
   { initials: "AP", name: "Anna Parul", affiliation: "Paris Observatory", focus: "Real-lens discovery and the transfer from simulations to sky surveys.", lead: true, links: [["Publications", "https://arxiv.org/search/?query=Hanna+Parul&searchtype=author"]] },
   { initials: "AO", name: "Ashutosh Ojha", affiliation: "IIT Dhanbad", focus: "Physics-guided learning, interpretable models, and real lensing data.", links: [["GitHub", "https://github.com/ML4SCI/DeepLense/tree/main/DeepLense_Physics_Informed_Neural_Network_for_Dark_Matter_Morphology_Ashutosh_Ojha"]] },
   { initials: "HS", name: "Hamees Sayed", affiliation: "Smallest AI", focus: "FlowLensing, neural-operator simulation, and scientific image generation.", links: [["Website", "https://hamees-sayed.github.io/"], ["Hugging Face", "https://huggingface.co/hamees"]] },
