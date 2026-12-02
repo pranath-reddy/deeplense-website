@@ -320,17 +320,22 @@ function setupReveals() {
   items.forEach(item => observer.observe(item));
 }
 
+function personMarkup(person, index) {
+  const links = person.links.map(([label, href]) => `<a href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : ''}>${label} ↗</a>`).join('');
+  return `<article class="person-card reveal" data-delay="${index % 3}">
+    <div class="mini-monogram">${person.initials}</div>
+    <div class="person-info"><p class="role">${person.affiliation}</p><h4>${person.name}</h4><p>${person.focus}</p><div class="person-links">${links}</div></div>
+  </article>`;
+}
+
 function setupPeople() {
   const grid = document.querySelector('[data-people-grid]');
-  if (grid) {
-    grid.innerHTML = people.map((person, index) => {
-      const links = person.links.map(([label, href]) => `<a href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : ''}>${label} ↗</a>`).join('');
-      const leadMark = person.lead ? '<span class="lead-mark" title="Research lead"><span class="sr-only">Research lead</span></span>' : '';
-      return `<article class="person-card${person.lead ? ' lead-card' : ''} reveal" data-delay="${index % 3}">
-        <div class="mini-monogram">${person.initials}</div>
-        <div class="person-info"><p class="role">${person.affiliation}</p><h3>${person.name}${leadMark}</h3><p>${person.focus}</p><div class="person-links">${links}</div></div>
-      </article>`;
-    }).join('');
+  const leadsGrid = document.querySelector('[data-research-leads]');
+  if (grid && leadsGrid) {
+    const leads = people.filter(person => person.lead);
+    leadsGrid.innerHTML = leads.map(personMarkup).join('');
+    leadsGrid.parentElement.hidden = leads.length === 0;
+    grid.innerHTML = people.filter(person => !person.lead).map(personMarkup).join('');
   }
 
   const cohort = document.querySelector('[data-cohort-list]');
