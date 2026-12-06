@@ -28,8 +28,9 @@
   <link rel="stylesheet" href="dlens.css?v=20261201a">
   <link rel="stylesheet" href="/typography.css?v=titles">
   <script src="script.js?v=20261206b" defer></script>
+  <link rel="stylesheet" href="/atlas.css">
 </head>
-<body class="home-page">
+<body class="atlas atlas-index home-page">
   <a class="skip-link" href="/#content">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="/" aria-label="DeepLense home">
@@ -55,126 +56,21 @@
   </header>
 
   <main id="content">
-    <section class="section lab-showcase" aria-label="Homepage features">
-      <fieldset class="hero-switch">
-        <legend class="sr-only">Homepage feature</legend>
-        <label>
-          <input class="sr-only" type="radio" name="hero-slide" id="hero-overview" value="overview" checked>
-          <span>Overview</span>
-        </label>
-        <label>
-          <input class="sr-only" type="radio" name="hero-slide" id="hero-dlens" value="dlens">
-          <span>DeepLense AI Scientist</span>
-        </label>
-        <label>
-          <input class="sr-only" type="radio" name="hero-slide" id="hero-flowlensing" value="flowlensing">
-          <span>FlowLensing</span>
-        </label>
-      </fieldset>
-      <div class="lab-hero">
-        <div class="lab-hero-copy overview-copy">
-          <p class="lab-affiliation">An open-source research group within <a href="https://ml4sci.org/">ML4SCI</a></p>
-          <h1 id="home-heading">Building AI for scientific discovery</h1>
-          <p class="lab-lede">We develop foundation models for astronomy, faster ways to simulate physical systems, and AI agents that can plan, run, and evaluate experiments.</p>
-          <div class="lab-actions">
-            <a class="button primary" href="/research">Explore the research</a>
-            <div class="lab-secondary-actions">
-              <a class="lab-link" href="/software">Software</a>
-              <a class="lab-link" href="https://huggingface.co/DeepLense">Hugging Face</a>
-            </div>
-          </div>
-        </div>
-        <div class="lab-hero-copy flowlensing-copy">
-          <p class="lab-affiliation">ML4PS at NeurIPS · 2025</p>
-          <h2>FlowLensing</h2>
-          <p class="lab-lede">FlowLensing uses conditional flow matching to generate strong-lensing images from physical parameters and dark-matter models. Compare a reference simulation with what the learned simulator produces.</p>
-          <div class="lab-actions">
-            <a class="button primary" href="https://arxiv.org/abs/2510.07878">Read the paper</a>
-          </div>
-        </div>
-        <div class="lab-hero-copy dlens-copy">
-          <p class="lab-affiliation">AAAI Fall Symposium · Spotlight talk</p>
-          <h2>DeepLense AI Scientist</h2>
-          <p class="lab-lede">DLens uses specialized agents to simulate strong lenses, search for compact classifiers, and decide what to change between training runs. Its planner reads validation metrics to choose the next experiment.</p>
-          <p class="dlens-result"><strong>87.06% accuracy</strong> on held-out simulated lenses with <strong>2.54 million parameters</strong>.</p>
-          <div class="lab-actions">
-            <a class="button primary" href="https://ojs.aaai.org/index.php/AAAI-SS/article/view/43459">Read the paper</a>
-            <a class="lab-link" href="https://github.com/ML4SCI/DeepLense-AI-Scientist">View the code</a>
-          </div>
-        </div>
-        <figure class="sky-figure">
-          <div class="sky-image">
-            <img src="assets/omega-nebula.webp"
-              srcset="assets/omega-nebula-small.webp 1000w, assets/omega-nebula.webp 2163w"
-              sizes="(max-width: 800px) 100vw, (max-width: 1472px) 85vw, 1224px"
-              width="2163" height="1756" fetchpriority="high"
-              alt="Hubble image of the Omega Nebula, with teal clouds and a bright ridge of orange gas lit by nearby stars.">
-          </div>
-          <figcaption>
-            <a href="https://esahubble.org/images/heic0305a/">Omega Nebula · Hubble Space Telescope</a>
-            <span>European Space Agency, NASA, and J. Hester (Arizona State University) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
-          </figcaption>
-        </figure>
-        <figure class="lens-study" aria-labelledby="lens-study-title">
-          <div class="lens-study-header">
-            <h2 id="lens-study-title">Simulating strong lenses</h2>
-            <span>Research example</span>
-          </div>
-          <div class="lens-study-pair">
-            <div class="lens-panel">
-              <div class="lens-image lens-image-reference" role="img" aria-label="The reference simulation for the selected example."></div>
-              <span>Reference simulation</span>
-            </div>
-            <div class="lens-panel">
-              <div class="lens-image lens-image-generated" role="img" aria-label="The FlowLensing output for the selected example."></div>
-              <span>Model output</span>
-            </div>
-          </div>
-          <fieldset class="lens-samples">
-            <legend>Compare another example</legend>
-            <div class="lens-sample-options">
-              <label class="lens-sample lens-sample-1">
-                <input class="sr-only" type="radio" name="lens-example" value="1">
-                <span class="lens-thumbnail" aria-hidden="true"></span><span class="sr-only">Example 1</span>
-              </label>
-              <label class="lens-sample lens-sample-2">
-                <input class="sr-only" type="radio" name="lens-example" value="2">
-                <span class="lens-thumbnail" aria-hidden="true"></span><span class="sr-only">Example 2</span>
-              </label>
-              <label class="lens-sample lens-sample-3">
-                <input class="sr-only" type="radio" name="lens-example" value="3">
-                <span class="lens-thumbnail" aria-hidden="true"></span><span class="sr-only">Example 3</span>
-              </label>
-              <label class="lens-sample lens-sample-4">
-                <input class="sr-only" type="radio" name="lens-example" value="4" checked>
-                <span class="lens-thumbnail" aria-hidden="true"></span><span class="sr-only">Example 4</span>
-              </label>
-              <label class="lens-sample lens-sample-5">
-                <input class="sr-only" type="radio" name="lens-example" value="5">
-                <span class="lens-thumbnail" aria-hidden="true"></span><span class="sr-only">Example 5</span>
-              </label>
-            </div>
-          </fieldset>
-          <figcaption>The arcs form when a foreground galaxy bends light from a galaxy behind it. <a class="lab-link" href="https://arxiv.org/abs/2510.07878">See the FlowLensing paper</a>.</figcaption>
-        </figure>
-        <figure class="dlens-workflow" aria-labelledby="dlens-workflow-title">
-          <h3 id="dlens-workflow-title">The DLens experiment loop</h3>
-          <div class="dlens-inputs" aria-label="Experiment inputs">
-            <div class="dlens-node dlens-simulate"><strong>Simulate lenses</strong><span>Physics-based training data</span></div>
-            <div class="dlens-node dlens-search"><strong>Search architectures</strong><span>Rank candidates and run short trials</span></div>
-          </div>
-          <div class="dlens-feed" aria-hidden="true"><span></span></div>
-          <ol class="dlens-cycle" aria-label="Experiment steps">
-            <li class="dlens-step dlens-train"><div class="dlens-node"><strong>Train</strong><span>Fit the selected model</span></div></li>
-            <li class="dlens-step dlens-evaluate"><div class="dlens-node"><strong>Evaluate</strong><span>Inference and validation metrics</span></div></li>
-            <li class="dlens-step dlens-plan"><div class="dlens-node"><strong>Plan</strong><span>Adjust a setting or stop</span></div></li>
-          </ol>
-          <div class="dlens-feedback"><span>Retrain if needed</span></div>
-          <figcaption>Agents exchange structured inputs and results. The planner sees metrics, while raw images stay in the numerical pipeline.</figcaption>
-        </figure>
+    <section class="opening" aria-labelledby="home-heading">
+      <div class="opening-copy">
+        <h1 id="home-heading">Building AI for<br><em>scientific discovery.</em></h1>
+        <p>We build foundation models for astronomy, faster simulations of physical systems, and AI agents that run scientific experiments.</p>
+        <div class="atlas-actions"><a class="solid-action" href="/research">Explore research <span aria-hidden="true">↗</span></a><a href="/software">Open software <span aria-hidden="true">→</span></a></div>
       </div>
+      <figure class="relief">
+        <div class="relief-screen" role="img" aria-label="Relief of the quasar’s central region. Brighter parts of the Webb image appear as higher peaks."></div>
+        <figcaption>
+          <p class="relief-caption"><span><strong>RX J1131−1231</strong> · Lensed quasar, shown in brightness relief.</span>
+            <a href="https://esawebb.org/images/potm2406a/">View Webb image</a></p>
+          <p class="plate-credit">Adapted from <cite>Webb’s Jewelled Ring</cite> by ESA/Webb, NASA &amp; CSA, A. Nierenberg · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+        </figcaption>
+      </figure>
     </section>
-
     <section class="research-highlights" id="highlights" aria-label="Research highlights">
       <article class="symposium-note" aria-labelledby="symposium-title">
         <svg class="symposium-profile" viewBox="0 0 320 146" aria-hidden="true" focusable="false">
@@ -240,8 +136,8 @@
     <section class="section research-map" id="research" aria-labelledby="research-heading">
       <div class="section-heading reveal">
         <div>
-          <p class="section-kicker">Research</p>
-          <h2 id="research-heading">Two connected areas of research.</h2>
+
+          <h2 id="research-heading">Research programs</h2>
         </div>
         <p>We develop methods for astrophysical data and study machine-learning problems that recur across the sciences.</p>
       </div>
@@ -262,6 +158,98 @@
             <li>Agents</li><li>Foundation Models</li><li>Generative Models</li><li>Representation Learning</li><li>Interpretability &amp; Evaluation</li>
           </ul>
         </article>
+      </div>
+    </section>
+
+    <section class="section lab-showcase" id="inside-the-lab" aria-labelledby="lab-title">
+      <h2 class="bench-title" id="lab-title">Inside the lab</h2>
+      <fieldset class="hero-switch">
+        <legend class="sr-only">Featured research project</legend>
+        <label>
+          <input class="sr-only" type="radio" name="hero-slide" id="hero-dlens" value="dlens" checked>
+          <span>DeepLense AI Scientist</span>
+        </label>
+        <label>
+          <input class="sr-only" type="radio" name="hero-slide" id="hero-flowlensing" value="flowlensing">
+          <span>FlowLensing</span>
+        </label>
+      </fieldset>
+      <div class="lab-hero">
+        <div class="lab-hero-copy flowlensing-copy">
+          <p class="lab-affiliation">ML4PS at NeurIPS · 2025</p>
+          <h2>FlowLensing</h2>
+          <p class="lab-lede">FlowLensing uses conditional flow matching to generate strong-lensing images from physical parameters and dark-matter models. Compare a reference simulation with what the learned simulator produces.</p>
+          <div class="lab-actions">
+            <a class="button primary" href="https://arxiv.org/abs/2510.07878">Read the paper</a>
+          </div>
+        </div>
+        <div class="lab-hero-copy dlens-copy">
+          <p class="lab-affiliation">AAAI Fall Symposium · Spotlight talk</p>
+          <h2>DeepLense AI Scientist</h2>
+          <p class="lab-lede">DLens uses specialized agents to simulate strong lenses, search for compact classifiers, and decide what to change between training runs. Its planner reads validation metrics to choose the next experiment.</p>
+          <p class="dlens-result"><strong>87.06% accuracy</strong> on held-out simulated lenses with <strong>2.54 million parameters</strong>.</p>
+          <div class="lab-actions">
+            <a class="button primary" href="https://ojs.aaai.org/index.php/AAAI-SS/article/view/43459">Read the paper</a>
+            <a class="lab-link" href="https://github.com/ML4SCI/DeepLense-AI-Scientist">View the code</a>
+          </div>
+        </div>
+        <figure class="lens-study" aria-labelledby="lens-study-title">
+          <div class="lens-study-header">
+            <h2 id="lens-study-title">Simulating strong lenses</h2>
+            <span>Research example</span>
+          </div>
+          <div class="lens-study-pair">
+            <div class="lens-panel">
+              <div class="lens-image lens-image-reference" role="img" aria-label="The reference simulation for the selected example."></div>
+              <span>Reference simulation</span>
+            </div>
+            <div class="lens-panel">
+              <div class="lens-image lens-image-generated" role="img" aria-label="The FlowLensing output for the selected example."></div>
+              <span>Model output</span>
+            </div>
+          </div>
+          <fieldset class="lens-samples">
+            <legend>Compare another example</legend>
+            <div class="lens-sample-options">
+              <label class="lens-sample lens-sample-1">
+                <input class="sr-only" type="radio" name="lens-example" value="1">
+                <span class="lens-thumbnail" aria-hidden="true"></span><span class="sr-only">Example 1</span>
+              </label>
+              <label class="lens-sample lens-sample-2">
+                <input class="sr-only" type="radio" name="lens-example" value="2">
+                <span class="lens-thumbnail" aria-hidden="true"></span><span class="sr-only">Example 2</span>
+              </label>
+              <label class="lens-sample lens-sample-3">
+                <input class="sr-only" type="radio" name="lens-example" value="3">
+                <span class="lens-thumbnail" aria-hidden="true"></span><span class="sr-only">Example 3</span>
+              </label>
+              <label class="lens-sample lens-sample-4">
+                <input class="sr-only" type="radio" name="lens-example" value="4" checked>
+                <span class="lens-thumbnail" aria-hidden="true"></span><span class="sr-only">Example 4</span>
+              </label>
+              <label class="lens-sample lens-sample-5">
+                <input class="sr-only" type="radio" name="lens-example" value="5">
+                <span class="lens-thumbnail" aria-hidden="true"></span><span class="sr-only">Example 5</span>
+              </label>
+            </div>
+          </fieldset>
+          <figcaption>The arcs form when a foreground galaxy bends light from a galaxy behind it. <a class="lab-link" href="https://arxiv.org/abs/2510.07878">See the FlowLensing paper</a>.</figcaption>
+        </figure>
+        <figure class="dlens-workflow" aria-labelledby="dlens-workflow-title">
+          <h3 id="dlens-workflow-title">The DLens experiment loop</h3>
+          <div class="dlens-inputs" aria-label="Experiment inputs">
+            <div class="dlens-node dlens-simulate"><strong>Simulate lenses</strong><span>Physics-based training data</span></div>
+            <div class="dlens-node dlens-search"><strong>Search architectures</strong><span>Rank candidates and run short trials</span></div>
+          </div>
+          <div class="dlens-feed" aria-hidden="true"><span></span></div>
+          <ol class="dlens-cycle" aria-label="Experiment steps">
+            <li class="dlens-step dlens-train"><div class="dlens-node"><strong>Train</strong><span>Fit the selected model</span></div></li>
+            <li class="dlens-step dlens-evaluate"><div class="dlens-node"><strong>Evaluate</strong><span>Inference and validation metrics</span></div></li>
+            <li class="dlens-step dlens-plan"><div class="dlens-node"><strong>Plan</strong><span>Adjust a setting or stop</span></div></li>
+          </ol>
+          <div class="dlens-feedback"><span>Retrain if needed</span></div>
+          <figcaption>Agents exchange structured inputs and results. The planner sees metrics, while raw images stay in the numerical pipeline.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -293,7 +281,7 @@
 
     <section class="section news-section" id="news" aria-labelledby="news-heading">
       <div class="section-heading reveal">
-        <div><p class="section-kicker">News &amp; project notes</p><h2 id="news-heading">Group updates.</h2></div>
+        <div><h2 id="news-heading">News from DeepLense</h2></div>
         <a class="inline-link" href="/news">Events and student writing <span aria-hidden="true">→</span></a>
       </div>
       <div class="news-grid">
