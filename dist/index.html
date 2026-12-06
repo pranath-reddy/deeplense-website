@@ -23,7 +23,7 @@
   <title>DeepLense | Open Research in Machine Learning, Physics, and Astronomy</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>try{const saved=localStorage.getItem('deeplense-theme');document.documentElement.dataset.theme=saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(!saved)document.documentElement.dataset.themeSource='system'}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>
-  <link rel="stylesheet" href="styles.css?v=20261206b">
+  <link rel="stylesheet" href="styles.css?v=20261206g">
   <link rel="stylesheet" href="home.css?v=20261206a">
   <link rel="stylesheet" href="dlens.css?v=20261201a">
   <link rel="stylesheet" href="/typography.css?v=titles">
@@ -175,25 +175,57 @@
       </div>
     </section>
 
-    <a class="spotlight-banner reveal" href="/news#aaai-fall-2026">
-      <span class="spotlight-label">AAAI 2026 Fall Symposium</span>
-      <strong>DeepLense AI Scientist presented at the AAAI Fall Symposium</strong>
-      <span class="spotlight-link">View the event <span aria-hidden="true">→</span></span>
-    </a>
+    <section class="research-highlights" id="highlights" aria-label="Research highlights">
+      <article class="symposium-note" aria-labelledby="symposium-title">
+        <svg class="symposium-profile" viewBox="0 0 320 146" aria-hidden="true" focusable="false">
+          <use href="assets/lens-profiles.svg#spotlight"></use>
+        </svg>
+        <h2 id="symposium-title">DeepLense AI Scientist <span>at the AAAI Fall Symposium</span></h2>
+        <p class="symposium-credit">Spotlight talk and poster by Aatmaj Amol Salunke</p>
+        <div class="symposium-details">
+          <a class="highlight-link" href="/news#aaai-fall-2026">View the event <span aria-hidden="true">→</span></a>
+          <time datetime="2026-11">November 2026</time>
+        </div>
+      </article>
 
-    <a class="venue-strip reveal" href="/research" aria-label="Explore DeepLense publications">
-      <span class="venue-strip-label">Published and presented at</span>
-      <span class="venue-list">
-        <span>The Astrophysical Journal</span>
-        <span>Machine Learning: Science and Technology</span>
-        <span>AAAI Fall Symposium</span>
-        <span>CATS at ICML</span>
-        <span>ML4PS at NeurIPS</span>
-        <span>RPS at NeurIPS</span>
-        <span>DiffuLM at NeurIPS</span>
-      </span>
-      <span class="venue-strip-link">Publication record <span aria-hidden="true">→</span></span>
-    </a>
+      <div class="venue-index" id="venues">
+        <div class="venue-heading">
+          <h2 id="venues-title">Published and presented at</h2>
+          <a class="highlight-link" href="/research#publications-heading">Publication record <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="venue-list" role="list" aria-labelledby="venues-title">
+          <li>
+            <span>The Astrophysical Journal</span>
+            <svg viewBox="0 0 320 146" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false"><use href="assets/lens-profiles.svg#apj"></use></svg>
+          </li>
+          <li>
+            <span>Machine Learning: Science and Technology</span>
+            <svg viewBox="0 0 320 146" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false"><use href="assets/lens-profiles.svg#mlst"></use></svg>
+          </li>
+          <li>
+            <span>AAAI Fall Symposium</span>
+            <svg viewBox="0 0 320 146" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false"><use href="assets/lens-profiles.svg#aaai"></use></svg>
+          </li>
+          <li>
+            <span>CATS at ICML</span>
+            <svg viewBox="0 0 320 146" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false"><use href="assets/lens-profiles.svg#cats"></use></svg>
+          </li>
+          <li>
+            <span>ML4PS at NeurIPS</span>
+            <svg viewBox="0 0 320 146" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false"><use href="assets/lens-profiles.svg#ml4ps"></use></svg>
+          </li>
+          <li>
+            <span>RPS at NeurIPS</span>
+            <svg viewBox="0 0 320 146" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false"><use href="assets/lens-profiles.svg#rps"></use></svg>
+          </li>
+          <li>
+            <span>DiffuLM at NeurIPS</span>
+            <svg viewBox="0 0 320 146" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false"><use href="assets/lens-profiles.svg#diffulm"></use></svg>
+          </li>
+        </ul>
+      </div>
+      <p class="artwork-note">The linework traces simulated gravitational lens images from the <a href="https://arxiv.org/abs/2510.07878">FlowLensing study</a>. Taller peaks show brighter regions.</p>
+    </section>
 
     <section class="section intro-section">
       <p class="section-kicker reveal">What is DeepLense?</p>
