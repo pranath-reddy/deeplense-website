@@ -45,7 +45,6 @@
 .atlas-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
 .atlas-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px; min-height: 44px; font-size: .9rem; font-weight: 580; border: 1px solid var(--line); border-radius: 28px; }
 .atlas-actions .solid-action { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.atlas-actions a:hover { border-color: var(--accent-ink); }
 .relief { margin: 24px auto 0; max-width: 1640px; }
 .relief-screen { height: clamp(208px, 24vw, 384px); background: url("assets/arc-light.webp") center / 100% 100% no-repeat; }
 :root[data-theme="dark"] .relief-screen { background-image: url("assets/arc-dark.webp"); }
@@ -117,3 +116,36 @@
 }
 
 .atlas .symposium-details .highlight-link { color: #102120; background: var(--mint); border-radius: 24px; }
+.atlas .symposium-details .highlight-link::after { content: none; }
+.atlas .symposium-details .repo-action { color: var(--mint); background: transparent; border: 1px solid currentColor; }
+
+/* Tint the existing surface so filled, outlined and selected controls keep their hierarchy. */
+.atlas {
+  --button-highlight: inset 0 0 0 1px currentColor,
+    inset 0 0 0 8rem color-mix(in srgb, currentColor 12%, transparent);
+}
+.symposium-note, .software-detail-dark, .series-archive { --button-focus: var(--mint); }
+
+.atlas :where(.atlas-actions a, .symposium-details a, .button, .site-nav a,
+  .header-cta, .theme-toggle, .nav-toggle, .filter-chip, .publication-link,
+  .software-repo-link, .event-links a) {
+  @media (hover: hover) {
+    &:hover { box-shadow: var(--button-highlight); }
+  }
+  &:focus-visible {
+    box-shadow: var(--button-highlight);
+    outline-color: var(--button-focus, var(--accent-ink));
+  }
+}
+/* These controls receive input on a different element from their visible face. */
+@media (hover: hover) {
+  .hero-switch label:hover > span, .lens-sample:hover .lens-thumbnail,
+  .series-archive summary:hover .series-action i { box-shadow: var(--button-highlight); }
+}
+.hero-switch input:focus-visible + span, .lens-sample input:focus-visible + .lens-thumbnail,
+.series-archive summary:focus-visible .series-action i { box-shadow: var(--button-highlight); }
+
+@media (max-width: 32rem) {
+  .atlas .symposium-details { gap: 8px 12px; }
+  .atlas .symposium-details time { flex-basis: 100%; }
+}

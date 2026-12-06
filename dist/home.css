@@ -36,7 +36,6 @@
   text-align: center;
 }
 
-.hero-switch label:hover > span { border-bottom-color: currentColor; color: var(--ink); }
 .hero-switch input:checked + span { border-bottom-color: var(--accent-ink); color: var(--ink); }
 .hero-switch input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
 
@@ -87,7 +86,6 @@
 .overview-copy :is(.lab-affiliation, .lab-lede) { color: var(--sky-muted); }
 .overview-copy :is(.lab-affiliation a, .lab-actions .lab-link) { color: var(--sky-ink); }
 .lab-hero .overview-copy .button.primary { background: #a8efc0; color: #102120; }
-.lab-hero .overview-copy .button.primary:hover { background: #c3f6d4; }
 .overview-copy :focus-visible { outline-color: var(--sky-ink); }
 
 .sky-figure {
@@ -277,7 +275,6 @@
   box-shadow: 0 0 0 1px var(--study-line);
 }
 
-.lens-sample:hover .lens-thumbnail { border-color: var(--study-muted); }
 .lens-sample input:checked + .lens-thumbnail { border-color: var(--study-accent); }
 .lens-sample input:focus-visible + .lens-thumbnail { outline: 2px solid var(--study-accent); outline-offset: 3px; }
 
@@ -361,7 +358,6 @@
   color: var(--white);
 }
 
-:root:not([data-theme="dark"]) .lab-hero .overview-copy .button.primary:hover { background: var(--forest-2); }
 :root:not([data-theme="dark"]) .sky-figure { grid-area: 1 / 2 / 3; }
 :root:not([data-theme="dark"]) .sky-image { border-radius: 0 16px 16px 0; }
 :root:not([data-theme="dark"]) .sky-image img { width: 100%; }
