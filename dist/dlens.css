@@ -155,18 +155,17 @@
 .dlens-feedback::after { bottom: -1px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .dlens-node {
-    animation: dlens-visit var(--workflow-period) ease-out var(--workflow-delay, 0s) infinite both;
+  .playing .dlens-node {
+    animation: dlens-visit var(--workflow-period) ease-out var(--workflow-delay, 0s) both;
   }
-  .dlens-inputs .dlens-node { animation-iteration-count: 1; }
-  .dlens-feed > span::before {
+  .playing .dlens-feed > span::before {
     animation: dlens-handoff var(--workflow-period) ease-out .5s both;
   }
-  .dlens-step:not(:last-child)::after {
-    animation: dlens-arrow var(--workflow-period) ease-out calc(var(--workflow-delay) + .48s) infinite both;
+  .playing .dlens-step:not(:last-child)::after {
+    animation: dlens-arrow var(--workflow-period) ease-out calc(var(--workflow-delay) + .48s) both;
   }
-  .dlens-feedback::after {
-    animation: dlens-handoff var(--workflow-period) ease-out 3.5s infinite both;
+  .playing .dlens-feedback::after {
+    animation: dlens-handoff var(--workflow-period) ease-out 3.5s both;
   }
 }
 

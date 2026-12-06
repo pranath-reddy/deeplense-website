@@ -312,24 +312,6 @@ function setupNavigation() {
   matchMedia('(max-width: 980px)').addEventListener('change', () => setOpen(false));
 }
 
-function setupReveals() {
-  const items = document.querySelectorAll('.reveal:not(.visible)');
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    items.forEach(item => item.classList.add('visible'));
-    return;
-  }
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-  document.documentElement.classList.add('reveal-ready');
-  items.forEach(item => observer.observe(item));
-}
-
 function personMarkup(person, index) {
   const links = person.links.map(([label, href]) => `<a href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : ''}>${label} ↗</a>`).join('');
   return `<article class="person-card reveal" data-delay="${index % 3}">
@@ -520,4 +502,3 @@ setupNavigation();
 setupPublications();
 setupPeople();
 setupLensCanvas();
-setupReveals();

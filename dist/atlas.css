@@ -61,6 +61,21 @@
 .atlas .symposium-note { padding: clamp(24px,3.5vw,48px); border: 0; border-radius: 6px; background: var(--forest); color: var(--white); }
 .atlas .symposium-note h2 { color: inherit; font: 400 clamp(2.4rem,4.3vw,4.4rem)/1.02 var(--serif); }
 .atlas .symposium-note :is(.highlight-link,.symposium-profile) { color: var(--mint); }
+.symposium-profile { overflow: hidden; }
+.symposium-profile svg { width: 100%; height: 100%; display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  h2.playing { animation: heading-settle .46s cubic-bezier(.22,.65,.3,1); }
+  @keyframes heading-settle { from { opacity: .76; transform: translateY(7px); } }
+
+  /* Move the translucent cover, keeping the detailed SVG itself static. */
+  .symposium-profile.trace-ready::after {
+    content: ""; position: absolute; inset: 0; background: var(--forest); opacity: .68;
+  }
+  .symposium-profile.playing::after {
+    transform: translateX(100%); animation: trace-across .95s ease-in-out;
+  }
+  @keyframes trace-across { from { transform: translateX(0); } }
+}
 .atlas .symposium-credit, .atlas .symposium-details time { color: #cbded3; }
 .atlas .venue-index { margin-top: 24px; }
 .atlas .venue-list li { border-radius: 4px; }
@@ -111,10 +126,7 @@
   .atlas .hero-switch label > span { padding-inline: 8px; }
   .atlas-index .final-cta { gap: 24px; }
 }
-@media (prefers-reduced-motion:no-preference) {
-  .relief-screen { animation: develop .78s ease-out both; }
-  @keyframes develop { from { opacity: .25; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-}
+
 
 .atlas .symposium-details .highlight-link { color: #102120; background: var(--mint); border-radius: 24px; }
 .atlas .symposium-details .highlight-link::after { content: none; }
