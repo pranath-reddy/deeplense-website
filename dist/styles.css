@@ -794,8 +794,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .blog-year, .year-group { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 30px; }
 .blog-year { padding-block: clamp(24px, 3vw, 40px); border-bottom: 1px solid var(--line); }
 .blog-year-heading, .year-marker { align-self: start; position: sticky; top: 112px; }
-.blog-year-heading h3 { margin: 0; font-size: var(--item-title); line-height: 1.15; letter-spacing: var(--title-tracking); }
-.blog-year-heading span { display: block; margin-top: 6px; color: var(--muted); font-size: .8125rem; }
+.blog-year-heading h3 { color: var(--accent-ink); margin: 0; font-size: var(--item-title); line-height: 1.15; letter-spacing: var(--title-tracking); }
+.blog-year-heading span, .year-marker [data-year-count] { display: block; margin-top: 6px; color: var(--muted); font-size: .8125rem; }
 .blog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .blog-entry { min-height: 156px; padding: 22px; display: flex; flex-direction: column; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s, color .2s; }
 .blog-entry:hover, .blog-entry:focus-visible { background: var(--paper-2); }
@@ -840,7 +840,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .filter-chip:active { transform: scale(.97); }
 .year-group { margin-top: clamp(32px, 4vw, 56px); }
 .year-group[hidden] { display: none; }
-.year-marker { color: var(--accent-ink); font-size: 1.5rem; font-weight: 600; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.year-marker > span:first-child { color: var(--accent-ink); font-size: 1.5rem; font-weight: 600; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
 .publication-list { border-top: 1px solid var(--line); }
 .publication-card { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) auto; gap: 32px; align-items: start; min-height: 148px; padding: 24px 10px; border-bottom: 1px solid var(--line); transition: background .2s; }
 .publication-card:hover { background: rgba(255,255,255,.48); }

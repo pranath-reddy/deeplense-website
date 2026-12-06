@@ -394,10 +394,14 @@ function setupPublications() {
       if (visible) visibleCount += 1;
     });
     document.querySelectorAll('[data-year-group]').forEach(group => {
-      group.hidden = !group.querySelector('.publication-card:not([hidden])');
+      const count = group.querySelectorAll('.publication-card:not([hidden])').length;
+      group.hidden = count === 0;
+      const label = group.querySelector('[data-year-count]');
+      if (label) label.textContent = count === 1 ? '1 paper' : count + ' papers';
     });
     if (empty) empty.hidden = visibleCount !== 0;
   };
+  applyFilters();
   search?.addEventListener('input', applyFilters);
   filters.forEach(button => button.addEventListener('click', () => {
     activeFilter = button.dataset.filter;
