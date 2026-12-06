@@ -8,8 +8,6 @@
   --workflow-accent: #a8efc0;
   --workflow-node: #12261f;
   --workflow-node-line: #97c9ad59;
-  --workflow-node-active: #234234;
-  --workflow-glow: #a8efc037;
   --workflow-gap: clamp(5px, 1vw, 12px);
   --workflow-period: 4s;
   container: experiment-loop / inline-size;
@@ -35,8 +33,6 @@
   --workflow-accent: var(--hero-accent);
   --workflow-node: #f4f8f4;
   --workflow-node-line: var(--line);
-  --workflow-node-active: #d2e6d8;
-  --workflow-glow: #2b6c5229;
   border-color: var(--line);
   background: var(--hero-surface);
   box-shadow: none;
@@ -71,7 +67,7 @@
 .dlens-evaluate { --workflow-delay: 1.96s; }
 .dlens-plan { --workflow-delay: 2.87s; }
 
-/* The two setup branches feed Train. Only the planner-to-Train path repeats. */
+/* The two setup branches feed Train; the planner returns its decision to Train. */
 .dlens-feed { position: relative; height: 39px; }
 .dlens-feed::before {
   position: absolute;
@@ -155,7 +151,10 @@
 .dlens-feedback::after { bottom: -1px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .playing .dlens-node {
+  .playing .dlens-node { position: relative; }
+  .playing .dlens-node::before {
+    content: ""; position: absolute; pointer-events: none; inset: -1px;
+    border: 1px solid var(--workflow-accent); border-radius: inherit; opacity: 0;
     animation: dlens-visit var(--workflow-period) ease-out var(--workflow-delay, 0s) both;
   }
   .playing .dlens-feed > span::before {
@@ -216,8 +215,8 @@
 }
 
 @keyframes dlens-visit {
-  0%, 22.5%, 100% { border-color: var(--workflow-node-line); background: var(--workflow-node); box-shadow: none; }
-  8% { border-color: var(--workflow-accent); background: var(--workflow-node-active); box-shadow: 0 0 17px var(--workflow-glow); }
+  0%, 22.5%, 100% { opacity: 0; }
+  8% { opacity: 1; }
 }
 @keyframes dlens-handoff {
   0% { transform: scaleX(0); opacity: 0; }

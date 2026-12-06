@@ -3,24 +3,32 @@
   const { gsap } = window;
   if (!gsap) return;
 
+  const seen = new WeakSet();
+  let introPlayed = false;
+  const navigation = performance.getEntriesByType('navigation')[0];
+  const internalArrival = document.referrer && new URL(document.referrer).origin === location.origin;
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', context => {
     const main = document.querySelector('main');
     const opening = main.querySelector('.opening-copy, .masthead-copy, .not-found-copy');
-    const settle = { duration: 0.46, ease: 'power2.out', clearProps: 'transform,opacity' };
+    const settle = { duration: 0.32, ease: 'power3.out', clearProps: 'transform,opacity' };
 
-    if (opening && !location.hash && window.scrollY === 0) {
+    if (opening && !introPlayed && !internalArrival && navigation?.type !== 'back_forward' &&
+        !location.hash && window.scrollY === 0) {
+      introPlayed = true;
       const intro = gsap.timeline({ defaults: settle });
-      intro.from(opening.children, { y: 9, opacity: 0.75, stagger: 0.055 });
+      intro.from(opening.children, {
+        y: 6, opacity: 0.76, stagger: { amount: 0.10, ease: 'power1.out' }
+      });
       const relief = main.querySelector('.relief-screen');
       const plate = main.querySelector('.masthead-plate img');
       const steps = main.querySelectorAll('.masthead-workflow li');
       if (relief) {
-        intro.from(relief, { scaleY: 0.93, transformOrigin: 'center bottom', opacity: 0.52,
-          duration: 0.85, clearProps: 'transform,transformOrigin,opacity' }, 0.08);
+        intro.from(relief, { scaleY: 0.96, transformOrigin: 'center bottom', opacity: 0.65,
+          duration: 0.64, clearProps: 'transform,transformOrigin,opacity' }, 0.08);
       } else if (plate) {
-        intro.from(plate, { scale: 1.025, duration: 0.7 }, 0.04);
+        intro.from(plate, { scale: 1.015, duration: 0.5 }, 0.04);
       } else if (steps.length) {
-        intro.from(steps, { x: -6, opacity: 0.72, stagger: 0.065 }, 0.04);
+        intro.from(steps, { x: -4, opacity: 0.78, stagger: 0.045 }, 0.04);
       }
     }
 
@@ -31,6 +39,7 @@
     const targets = [...main.querySelectorAll('section')].map(section => section.querySelector('h2'))
       .filter(heading => heading && heading.getBoundingClientRect().top >= innerHeight &&
         !heading.closest('.symposium-note'));
+    targets.push(...main.querySelectorAll('.pipeline-icon, .venue-list svg'));
     if (profile) targets.push(profile);
     if (diagram) targets.push(diagram);
 
@@ -38,18 +47,22 @@
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         observer.unobserve(entry.target);
+        seen.add(entry.target);
         entry.target.classList.add('playing');
       }
     }, { rootMargin: '0px 0px -6% 0px' });
-    profile?.classList.add('trace-ready');
-    for (const target of targets) observer.observe(target);
+    if (profile && !seen.has(profile)) profile.classList.add('trace-ready');
+    for (const target of targets) {
+      if (!seen.has(target)) observer.observe(target);
+    }
 
     // Switching projects changes the content in place. Keep focus on the radio controls.
     const picker = main.querySelector('.hero-switch');
-    context.add('showProject', () => {
+    context.add('showProject', event => {
+      if (event.target.matches(':focus-visible')) return;
       const panel = [...main.querySelectorAll('.lab-hero-copy')].find(el => el.getClientRects().length);
-      if (panel) gsap.fromTo(panel, { opacity: 0.76, y: 5 },
-        { ...settle, opacity: 1, y: 0, duration: 0.26, overwrite: 'auto' });
+      if (panel) gsap.fromTo(panel, { opacity: 0.85, y: 3 },
+        { ...settle, opacity: 1, y: 0, duration: 0.18, overwrite: 'auto' });
     });
     picker?.addEventListener('change', context.showProject);
 

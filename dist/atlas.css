@@ -35,7 +35,11 @@
 @media(min-width:981px) {
   .atlas .site-nav { align-self: center; gap: 0; }
   .atlas .site-nav a { min-height: 40px; padding: 0 12px; border: 0; border-radius: 24px; color: var(--ink-2); font-weight: 550; }
-  .atlas .site-nav a.active { background: var(--hero-surface); color: var(--accent-ink); }
+  .atlas .site-nav a.active { position: relative; isolation: isolate; color: var(--accent-ink); }
+  .nav-current-mark {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+    background: color-mix(in srgb, var(--accent-ink) 11%, transparent);
+  }
 }
 .opening { padding-top: clamp(108px, 9vw, 136px); }
 .opening-copy { text-align: center; padding-inline: var(--gutter); position: relative; z-index: 1; }
@@ -64,15 +68,26 @@
 .symposium-profile { overflow: hidden; }
 .symposium-profile svg { width: 100%; height: 100%; display: block; }
 @media (prefers-reduced-motion: no-preference) {
-  h2.playing { animation: heading-settle .46s cubic-bezier(.22,.65,.3,1); }
-  @keyframes heading-settle { from { opacity: .76; transform: translateY(7px); } }
+  /* Keep the same transform context before, during and after each entrance. */
+  main section h2, .section-heading > p, .pipeline-icon { transform: translateY(0); }
+  h2.playing, .pipeline-icon.playing { animation: heading-settle 280ms var(--ease) backwards; }
+  .section-heading:has(h2.playing) > p { animation: heading-settle 250ms var(--ease) 45ms backwards; }
+  .venue-list svg { isolation: isolate; }
+  .venue-list svg.playing { animation: figure-develop 280ms var(--ease); }
+  @keyframes figure-develop { from { opacity: .6; } }
+  @keyframes heading-settle { from { opacity: .77; transform: translateY(5px); } }
+  @media (min-width: 981px) {
+    .pipeline-step:nth-child(2) .pipeline-icon.playing { animation-delay: 55ms; }
+    .pipeline-step:nth-child(3) .pipeline-icon.playing { animation-delay: 95ms; }
+    .pipeline-step:nth-child(4) .pipeline-icon.playing { animation-delay: 125ms; }
+  }
 
   /* Move the translucent cover, keeping the detailed SVG itself static. */
   .symposium-profile.trace-ready::after {
     content: ""; position: absolute; inset: 0; background: var(--forest); opacity: .68;
   }
   .symposium-profile.playing::after {
-    transform: translateX(100%); animation: trace-across .95s ease-in-out;
+    transform: translateX(100%); animation: trace-across .72s cubic-bezier(.65,0,.35,1);
   }
   @keyframes trace-across { from { transform: translateX(0); } }
 }
@@ -142,18 +157,35 @@
 .atlas :where(.atlas-actions a, .symposium-details a, .button, .site-nav a,
   .header-cta, .theme-toggle, .nav-toggle, .filter-chip, .publication-link,
   .software-repo-link, .event-links a) {
-  @media (hover: hover) {
-    &:hover { box-shadow: var(--button-highlight); }
+  position: relative;
+  &::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    pointer-events: none; box-shadow: var(--button-highlight); opacity: 0;
+    transition: opacity 150ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:focus-visible)::before { opacity: 1; }
   }
   &:focus-visible {
     box-shadow: var(--button-highlight);
     outline-color: var(--button-focus, var(--accent-ink));
   }
 }
-/* These controls receive input on a different element from their visible face. */
-@media (hover: hover) {
-  .hero-switch label:hover > span, .lens-sample:hover .lens-thumbnail,
-  .series-archive summary:hover .series-action i { box-shadow: var(--button-highlight); }
+/* Radios and the disclosure have a separate visible face from their input. */
+.hero-switch label > span, .lens-thumbnail {
+  position: relative;
+  &::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    border-radius: inherit; box-shadow: var(--button-highlight); opacity: 0;
+    transition: opacity 150ms ease;
+  }
+}
+.series-action i { transition: background-color 150ms ease, border-color 150ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .hero-switch label:hover > span::after, .lens-sample:hover .lens-thumbnail::after { opacity: 1; }
+  .series-archive summary:hover .series-action i {
+    background-color: color-mix(in srgb, currentColor 12%, transparent); border-color: currentColor;
+  }
 }
 .hero-switch input:focus-visible + span, .lens-sample input:focus-visible + .lens-thumbnail,
 .series-archive summary:focus-visible .series-action i { box-shadow: var(--button-highlight); }
@@ -161,4 +193,36 @@
 @media (max-width: 32rem) {
   .atlas .symposium-details { gap: 8px 12px; }
   .atlas .symposium-details time { flex-basis: 100%; }
+}
+
+/* The header is a persistent landmark across normal, same-origin page visits. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header:has(.site-nav) { view-transition-name: site-navigation; }
+  @media (min-width: 981px) {
+    .nav-current-mark { view-transition-name: current-page; }
+  }
+  ::view-transition-group(*) { animation-duration: 200ms; animation-timing-function: var(--ease); }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: page-arrive 200ms ease-out both; }
+  @keyframes page-arrive { from { opacity: 0; } }
+  ::view-transition-group(site-navigation) { z-index: 1; }
+  ::view-transition-group(current-page) { z-index: 2; }
+  ::view-transition-old(site-navigation), ::view-transition-old(current-page) { display: none; }
+  ::view-transition-new(site-navigation), ::view-transition-new(current-page) { animation: none; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .series-list i { transition: transform 150ms var(--ease); }
+    :is(.series-list a, .software-preview-card):hover i,
+    :is(.inline-link, .cta-links a):hover span { transform: translateX(2px); }
+  }
+  @media (max-width: 980px) {
+    .atlas .site-nav {
+      opacity: 0; transform: translateY(-4px); transform-origin: top right;
+    }
+    .atlas .site-nav.open {
+      opacity: 1; transform: none;
+      transition: opacity 125ms ease, transform 160ms var(--ease);
+    }
+  }
 }
