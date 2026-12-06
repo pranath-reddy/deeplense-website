@@ -45,6 +45,7 @@
 .atlas-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
 .atlas-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px; min-height: 44px; font-size: .9rem; font-weight: 580; border: 1px solid var(--line); border-radius: 28px; }
 .atlas-actions .solid-action { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.atlas-actions .icon-action { width: 44px; height: 44px; padding: 0; }
 .relief { margin: 24px auto 0; max-width: 1640px; }
 .relief-screen { height: clamp(208px, 24vw, 384px); background: url("assets/arc-light.webp") center / 100% 100% no-repeat; }
 :root[data-theme="dark"] .relief-screen { background-image: url("assets/arc-dark.webp"); }
