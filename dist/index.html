@@ -23,24 +23,24 @@
   <title>DeepLense | Open Research in Machine Learning, Physics, and Astronomy</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>try{const saved=localStorage.getItem('deeplense-theme');document.documentElement.dataset.theme=saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(!saved)document.documentElement.dataset.themeSource='system'}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>
-  <link rel="stylesheet" href="styles.css?v=20261201d">
-  <link rel="stylesheet" href="home.css?v=20261201a">
+  <link rel="stylesheet" href="styles.css?v=20261206b">
+  <link rel="stylesheet" href="home.css?v=20261206a">
   <link rel="stylesheet" href="dlens.css?v=20261201a">
   <link rel="stylesheet" href="/typography.css?v=titles">
-  <script src="script.js?v=20261201d" defer></script>
+  <script src="script.js?v=20261206b" defer></script>
 </head>
 <body class="home-page">
   <a class="skip-link" href="/#content">Skip to content</a>
-  <header class="site-header" data-header>
+  <header class="site-header">
     <a class="brand" href="/" aria-label="DeepLense home">
       <span class="brand-mark" aria-hidden="true"><i></i></span>
       <span>DeepLense</span>
     </a>
-    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle>
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
       <span></span><span></span>
     </button>
-    <nav class="site-nav" aria-label="Primary navigation" data-nav>
-      <a class="active" href="/">Home</a>
+    <nav id="primary-nav" class="site-nav" aria-label="Primary navigation" data-nav>
+      <a class="active" aria-current="page" href="/">Home</a>
       <a href="/research">Research</a>
       <a href="/software">Software</a>
       <a href="/about">People &amp; About</a>
@@ -176,7 +176,7 @@
     </section>
 
     <a class="spotlight-banner reveal" href="/news#aaai-fall-2026">
-      <span class="spotlight-label"><i aria-hidden="true"></i> AAAI 2026 Fall Symposium</span>
+      <span class="spotlight-label">AAAI 2026 Fall Symposium</span>
       <strong>DeepLense AI Scientist presented at the AAAI Fall Symposium</strong>
       <span class="spotlight-link">View the event <span aria-hidden="true">→</span></span>
     </a>
@@ -196,8 +196,8 @@
     </a>
 
     <section class="section intro-section">
+      <p class="section-kicker reveal">What is DeepLense?</p>
       <div class="intro-copy reveal">
-        <div class="section-kicker">What is DeepLense?</div>
         <h2>What strong lenses reveal about dark matter</h2>
         <p>Strong lenses provide a way to study matter that does not emit light. We build models that identify lenses, characterize their morphology, and test how much physical information can be recovered from images.</p>
         <p class="muted">The work includes simulation, survey-data processing, representation learning, super-resolution, parameter inference, and experimental tools for scientific agents.</p>
@@ -205,7 +205,7 @@
       </div>
     </section>
 
-    <section class="section research-map" aria-labelledby="research-heading">
+    <section class="section research-map" id="research" aria-labelledby="research-heading">
       <div class="section-heading reveal">
         <div>
           <p class="section-kicker">Research</p>
@@ -215,31 +215,25 @@
       </div>
       <div class="discipline-grid">
         <article class="discipline-card science reveal">
-          <span class="card-number">A</span>
           <div class="orbit-graphic" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div>
-            <p class="label">AI for Science</p>
-            <h3>Astrophysics and scientific computing.</h3>
-            <ul class="topic-list" aria-label="AI for Science topics">
-              <li>Astrophysics</li><li>Strong Lensing</li><li>Scientific Simulation</li><li>PDEs</li><li>Autonomous Discovery</li>
-            </ul>
-          </div>
+          <p class="label">AI for Science</p>
+          <h3>Astrophysics and scientific computing.</h3>
+          <ul class="topic-list" aria-label="AI for Science topics">
+            <li>Astrophysics</li><li>Strong Lensing</li><li>Scientific Simulation</li><li>PDEs</li><li>Autonomous Discovery</li>
+          </ul>
         </article>
         <article class="discipline-card ai reveal" data-delay="1">
-          <span class="card-number">B</span>
           <div class="field-graphic" aria-hidden="true"></div>
-          <div>
-            <p class="label">Core AI</p>
-            <h3>Machine-learning methods.</h3>
-            <ul class="topic-list" aria-label="Core AI topics">
-              <li>Agents</li><li>Foundation Models</li><li>Generative Models</li><li>Representation Learning</li><li>Interpretability &amp; Evaluation</li>
-            </ul>
-          </div>
+          <p class="label">Core AI</p>
+          <h3>Machine-learning methods.</h3>
+          <ul class="topic-list" aria-label="Core AI topics">
+            <li>Agents</li><li>Foundation Models</li><li>Generative Models</li><li>Representation Learning</li><li>Interpretability &amp; Evaluation</li>
+          </ul>
         </article>
       </div>
     </section>
 
-    <section class="section pipeline-section" aria-labelledby="pipeline-heading">
+    <section class="section pipeline-section" id="research-workflow" aria-labelledby="pipeline-heading">
       <div class="section-heading reveal">
         <div><p class="section-kicker">Research workflow</p><h2 id="pipeline-heading">From simulated lenses to physical inference.</h2></div>
         <p>The group works across the stages needed to connect controlled simulations with astronomical observations.</p>
@@ -261,7 +255,6 @@
     </section>
 
     <section class="section manifesto-section">
-      <div class="manifesto-mark reveal" aria-hidden="true"><span></span></div>
       <blockquote class="reveal">Different measurements require different representations.</blockquote>
       <p class="reveal">A symmetry that improves classification can remove detail needed for reconstruction. A sharper image may not improve a physical estimate. We evaluate models against the scientific task they are intended to support.</p>
     </section>

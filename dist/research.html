@@ -24,16 +24,16 @@
   <title>Research | DeepLense</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>try{const saved=localStorage.getItem('deeplense-theme');document.documentElement.dataset.theme=saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(!saved)document.documentElement.dataset.themeSource='system'}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>
-  <link rel="stylesheet" href="styles.css?v=20261201d">
+  <link rel="stylesheet" href="styles.css?v=20261206b">
   <link rel="stylesheet" href="/typography.css?v=titles">
-  <script src="script.js?v=20261201d" defer></script>
+  <script src="script.js?v=20261206b" defer></script>
 </head>
 <body class="interior-page">
   <a class="skip-link" href="/research#content">Skip to content</a>
-  <header class="site-header" data-header>
+  <header class="site-header">
     <a class="brand" href="/" aria-label="DeepLense home"><span class="brand-mark" aria-hidden="true"><i></i></span><span>DeepLense</span></a>
-    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle><span></span><span></span></button>
-    <nav class="site-nav" aria-label="Primary navigation" data-nav><a href="/">Home</a><a class="active" href="/research">Research</a><a href="/software">Software</a><a href="/about">People &amp; About</a><a href="/news">News</a><a class="nav-parent-link" href="https://ml4sci.org/" target="_blank" rel="noreferrer">ML4SCI <span aria-hidden="true">↗</span></a></nav>
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle><span></span><span></span></button>
+    <nav id="primary-nav" class="site-nav" aria-label="Primary navigation" data-nav><a href="/">Home</a><a class="active" aria-current="page" href="/research">Research</a><a href="/software">Software</a><a href="/about">People &amp; About</a><a href="/news">News</a><a class="nav-parent-link" href="https://ml4sci.org/" target="_blank" rel="noreferrer">ML4SCI <span aria-hidden="true">↗</span></a></nav>
     <div class="header-actions">
       <a class="header-parent-link" href="https://ml4sci.org/" target="_blank" rel="noreferrer">ML4SCI <span aria-hidden="true">↗</span></a>
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" data-theme-toggle><span class="theme-icon" aria-hidden="true"></span></button>
@@ -105,13 +105,13 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
           <input type="search" placeholder="Search title, method, or year" data-paper-search>
         </label>
-        <div class="filter-row" aria-label="Filter publications" data-paper-filters>
-          <button class="filter-chip active" type="button" data-filter="all">All</button>
-          <button class="filter-chip" type="button" data-filter="dark-matter">Dark matter</button>
-          <button class="filter-chip" type="button" data-filter="physics">Physics-informed</button>
-          <button class="filter-chip" type="button" data-filter="representations">Representations</button>
-          <button class="filter-chip" type="button" data-filter="generation">Generation &amp; SR</button>
-          <button class="filter-chip" type="button" data-filter="agents">Agents</button>
+        <div class="filter-row" role="group" aria-label="Filter publications" data-paper-filters>
+          <button class="filter-chip" type="button" aria-pressed="true" data-filter="all">All</button>
+          <button class="filter-chip" type="button" aria-pressed="false" data-filter="dark-matter">Dark matter</button>
+          <button class="filter-chip" type="button" aria-pressed="false" data-filter="physics">Physics-informed</button>
+          <button class="filter-chip" type="button" aria-pressed="false" data-filter="representations">Representations</button>
+          <button class="filter-chip" type="button" aria-pressed="false" data-filter="generation">Generation &amp; SR</button>
+          <button class="filter-chip" type="button" aria-pressed="false" data-filter="agents">Agents</button>
         </div>
       </div>
 

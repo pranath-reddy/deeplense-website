@@ -24,16 +24,16 @@
   <title>People &amp; About | DeepLense</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>try{const saved=localStorage.getItem('deeplense-theme');document.documentElement.dataset.theme=saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(!saved)document.documentElement.dataset.themeSource='system'}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>
-  <link rel="stylesheet" href="styles.css?v=20261201d">
+  <link rel="stylesheet" href="styles.css?v=20261206b">
   <link rel="stylesheet" href="/typography.css?v=titles">
-  <script src="script.js?v=20261201d" defer></script>
+  <script src="script.js?v=20261206b" defer></script>
 </head>
 <body class="interior-page">
   <a class="skip-link" href="/about#content">Skip to content</a>
-  <header class="site-header" data-header>
+  <header class="site-header">
     <a class="brand" href="/" aria-label="DeepLense home"><span class="brand-mark" aria-hidden="true"><i></i></span><span>DeepLense</span></a>
-    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle><span></span><span></span></button>
-    <nav class="site-nav" aria-label="Primary navigation" data-nav><a href="/">Home</a><a href="/research">Research</a><a href="/software">Software</a><a class="active" href="/about">People &amp; About</a><a href="/news">News</a><a class="nav-parent-link" href="https://ml4sci.org/" target="_blank" rel="noreferrer">ML4SCI <span aria-hidden="true">↗</span></a></nav>
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle><span></span><span></span></button>
+    <nav id="primary-nav" class="site-nav" aria-label="Primary navigation" data-nav><a href="/">Home</a><a href="/research">Research</a><a href="/software">Software</a><a class="active" aria-current="page" href="/about">People &amp; About</a><a href="/news">News</a><a class="nav-parent-link" href="https://ml4sci.org/" target="_blank" rel="noreferrer">ML4SCI <span aria-hidden="true">↗</span></a></nav>
     <div class="header-actions">
       <a class="header-parent-link" href="https://ml4sci.org/" target="_blank" rel="noreferrer">ML4SCI <span aria-hidden="true">↗</span></a>
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" data-theme-toggle><span class="theme-icon" aria-hidden="true"></span></button>
@@ -136,7 +136,6 @@
     </section>
 
     <section class="section contact-section" id="contact">
-      <div class="contact-orbit" aria-hidden="true"><span></span></div>
       <div class="reveal"><p class="section-kicker">Collaborate</p><h2>How to work with DeepLense.</h2></div>
       <div class="reveal" data-delay="1"><p>Most DeepLense repositories contain code released with specific papers and are maintained as research artifacts rather than general-purpose community projects. If you have a research idea or would like to contribute, email <a class="inline-link in-copy" href="mailto:ml4-sci@cern.ch">ml4-sci@cern.ch</a> before opening a pull request. Briefly describe your idea, the research area or repository it relates to, and how you would like to contribute. We can then connect you with the appropriate authors or suggest a suitable project.</p><div class="hero-actions"><a class="button primary" href="mailto:ml4-sci@cern.ch">Email the group ↗</a><a class="button secondary" href="https://github.com/ML4SCI/DeepLense" target="_blank" rel="noreferrer">Browse research code ↗</a><a class="button text-button" href="https://ml4sci.org/" target="_blank" rel="noreferrer">Visit ML4SCI ↗</a></div></div>
     </section>

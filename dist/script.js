@@ -283,24 +283,33 @@ function setupTheme() {
 }
 
 function setupNavigation() {
-  const header = document.querySelector('[data-header]');
   const toggle = document.querySelector('[data-nav-toggle]');
   const nav = document.querySelector('[data-nav]');
-  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 20);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-  toggle?.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
+  if (!toggle || !nav) return;
+
+  function setOpen(open) {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    nav?.classList.toggle('open', open);
+    nav.classList.toggle('open', open);
     document.body.classList.toggle('nav-open', open);
+  }
+
+  toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) setOpen(false);
   });
-  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    toggle?.setAttribute('aria-expanded', 'false');
-    nav.classList.remove('open');
-    document.body.classList.remove('nav-open');
-  }));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  function closeOutside(event) {
+    if (nav.classList.contains('open') && !nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+  }
+  document.addEventListener('focusin', closeOutside);
+  document.addEventListener('pointerdown', closeOutside);
+  matchMedia('(max-width: 980px)').addEventListener('change', () => setOpen(false));
 }
 
 function setupReveals() {
@@ -317,6 +326,7 @@ function setupReveals() {
       }
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  document.documentElement.classList.add('reveal-ready');
   items.forEach(item => observer.observe(item));
 }
 
@@ -391,7 +401,7 @@ function setupPublications() {
   search?.addEventListener('input', applyFilters);
   filters.forEach(button => button.addEventListener('click', () => {
     activeFilter = button.dataset.filter;
-    filters.forEach(item => item.classList.toggle('active', item === button));
+    filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     applyFilters();
   }));
 }

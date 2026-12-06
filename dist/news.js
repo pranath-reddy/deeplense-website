@@ -126,12 +126,12 @@ function renderArchive() {
 
 if (filterRoot) {
   const years = [...new Set(blogPosts.map(post => post.year))].sort((a, b) => b - a);
-  filterRoot.innerHTML = ['all', ...years].map(year => `<button class="filter-chip${year === 'all' ? ' active' : ''}" type="button" data-blog-year="${year}">${year === 'all' ? 'All years' : year}</button>`).join('');
+  filterRoot.innerHTML = ['all', ...years].map(year => `<button class="filter-chip" type="button" aria-pressed="${year === 'all'}" data-blog-year="${year}">${year === 'all' ? 'All years' : year}</button>`).join('');
   filterRoot.addEventListener('click', event => {
     const button = event.target.closest('[data-blog-year]');
     if (!button) return;
     activeYear = button.dataset.blogYear;
-    filterRoot.querySelectorAll('[data-blog-year]').forEach(item => item.classList.toggle('active', item === button));
+    filterRoot.querySelectorAll('[data-blog-year]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     renderArchive();
   });
 }
