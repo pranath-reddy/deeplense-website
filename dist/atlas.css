@@ -3,15 +3,38 @@
 .atlas .section, .atlas .research-highlights, .atlas .site-footer { width: min(calc(100% - 2 * var(--gutter)), var(--max)); }
 .atlas .page-masthead, .atlas .not-found { width: min(calc(100% - 2 * var(--gutter)), var(--max)); }
 .atlas [id] { scroll-margin-top: 92px; }
-.atlas .site-header { inset: 14px 0 auto; width: min(calc(100% - 32px), 1060px); margin: auto; height: 58px; padding: 0 8px 0 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 38px; }
-.atlas .brand-mark { width: 24px; height: 24px; }
-.atlas .brand { font-size: 16px; }
+.atlas .site-header {
+  inset: 14px 0 auto;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  margin: auto;
+  height: 58px;
+  padding: 0 8px 0 18px;
+  grid-template-columns: repeat(3, auto);
+  column-gap: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 38px;
+}
+.atlas .site-header:has(> .brand:only-child) { grid-template-columns: auto; padding-inline: 18px; }
+@supports ((-webkit-backdrop-filter: blur(18px)) or (backdrop-filter: blur(18px))) {
+  .atlas .site-header {
+    background: color-mix(in srgb, var(--paper) 80%, transparent);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .atlas .site-header { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.atlas .site-header .brand-mark { width: 24px; height: 24px; }
+.atlas .site-header .brand { font-size: 16px; }
 .atlas .theme-toggle, .atlas .header-cta, .atlas .nav-toggle { border-radius: 50px; }
 .atlas .header-cta { background: var(--ink); color: var(--paper); padding-inline: 17px; }
 .atlas .header-actions { gap: 8px; }
 @media(min-width:981px) {
   .atlas .site-nav { align-self: center; gap: 0; }
-  .atlas .site-nav a { min-height: 40px; padding: 0 14px; border: 0; border-radius: 24px; font-weight: 550; }
+  .atlas .site-nav a { min-height: 40px; padding: 0 12px; border: 0; border-radius: 24px; color: var(--ink-2); font-weight: 550; }
   .atlas .site-nav a.active { background: var(--hero-surface); color: var(--accent-ink); }
 }
 .opening { padding-top: clamp(108px, 9vw, 136px); }
@@ -53,7 +76,6 @@
 .atlas-index .final-cta { border-radius: 4px; }
 .atlas-index .final-cta h2 { max-width: 18ch; }
 .atlas .site-footer { padding-block: 24px; }
-.atlas .footer-brand { font: 400 clamp(1.5rem,2.1vw,2rem)/1.1 var(--serif); }
 
 /* Featured research projects */
 .atlas .lab-showcase { margin-top: 0; padding: clamp(24px, 3vw, 44px); background: var(--paper-2); border-radius: 6px; }
@@ -69,7 +91,10 @@
 .atlas .ecosystem-section { padding-top: calc(var(--section-space) / 2); }
 
 @media (max-width:980px) {
-  .atlas .site-header { inset-block-start: 8px; padding-inline: 16px 6px; height: 56px; }
+  .atlas .site-header { inset-block-start: 8px; padding-inline: 16px 6px; height: 56px; column-gap: 6px; }
+  .atlas .site-header > .brand { margin-inline-end: 12px; }
+  .atlas .site-header > .brand:only-child { margin-inline-end: 0; }
+  .atlas .header-actions { margin-right: 0; }
   .atlas .site-nav { margin-top: 4px; border: 1px solid var(--line); border-radius: 20px; max-height: calc(100dvh - 76px); }
 }
 @media (max-width:800px) {
