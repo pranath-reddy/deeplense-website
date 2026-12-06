@@ -17,11 +17,11 @@
   border-radius: 38px;
 }
 .atlas .site-header:has(> .brand:only-child) { grid-template-columns: auto; padding-inline: 18px; }
-@supports ((-webkit-backdrop-filter: blur(18px)) or (backdrop-filter: blur(18px))) {
+@supports ((-webkit-backdrop-filter: blur(22px)) or (backdrop-filter: blur(22px))) {
   .atlas .site-header {
-    background: color-mix(in srgb, var(--paper) 80%, transparent);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
+    background: color-mix(in srgb, var(--paper) 75%, transparent);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
   }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
