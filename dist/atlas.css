@@ -226,3 +226,44 @@
     }
   }
 }
+
+/* Pointer feedback for the paired simulation images and linked cards. */
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lens-image { position: relative; overflow: hidden; }
+  :is(.map-node, .software-preview-card, .news-card, .blog-entry) { position: relative; }
+  .pointer-detail {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .pointer-detail.is-visible { opacity: 1; animation: detail-appear 130ms ease-out; }
+  @keyframes detail-appear { from { opacity: 0; } }
+  .pointer-reticle {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #a5edc9;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / .5);
+  }
+  .pointer-reticle::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 2px;
+    height: 2px;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 50%;
+  }
+  .pointer-edge {
+    top: 0;
+    width: 44px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent-ink);
+  }
+  :is(.map-node-agent,.software-preview-dark) .pointer-edge { background: #91e3ae; }
+}
