@@ -32,7 +32,11 @@
     } };
   }
 
-  const targets = '.lens-image, .map-node, .software-preview-card, .news-card, .blog-entry';
+  const ridges = main.querySelector('.relief-ridges');
+  const light = ridges?.querySelector('.relief-light');
+  const relief = ridges?.parentElement;
+  const cardsAndPanels = '.lens-image, .map-node, .software-preview-card, .news-card, .blog-entry';
+  const targets = light ? cardsAndPanels + ', .relief-screen' : cardsAndPanels;
   let surface, effect, frame, pointerX, pointerY;
   let waitForMovement = false;
 
@@ -40,6 +44,7 @@
     if (!surface) return;
     cancelAnimationFrame(frame);
     frame = 0;
+    if (surface === relief) ridges.classList.remove('is-lit');
     effect?.elements.forEach(el => el.remove());
     effect = surface = null;
   }
@@ -48,6 +53,13 @@
     const rect = surface.getBoundingClientRect();
     const u = (pointerX - rect.left) / rect.width, v = (pointerY - rect.top) / rect.height;
     if (!(u >= 0 && u <= 1 && v >= 0 && v <= 1)) return clear();
+    if (surface === relief) {
+      const x = u * surface.clientWidth;
+      const y = v * surface.clientHeight;
+      light.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      ridges.classList.add('is-ready', 'is-lit');
+      return;
+    }
     if (!effect) {
       effect = surface.matches('.lens-image') ? comparison(surface) : edge(surface);
       effect.elements.forEach(el => el.classList.add('is-visible'));
