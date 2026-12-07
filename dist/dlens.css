@@ -38,8 +38,28 @@
   box-shadow: none;
 }
 
+.dlens-workflow-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.dlens-playback {
+  min-height: 28px;
+  min-width: 54px;
+  padding: 2px 8px;
+  border: 1px solid var(--workflow-node-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--workflow-ink);
+  font: inherit;
+  font-size: .8125rem;
+  cursor: pointer;
+}
+.dlens-playback:focus-visible { outline: 2px solid var(--workflow-accent); outline-offset: 2px; }
 .dlens-workflow h3 {
-  margin: 0 0 20px;
+  margin: 0;
   font-size: clamp(1rem, 1.65vw, 1.25rem);
   font-weight: 650;
 }
@@ -157,14 +177,19 @@
     border: 1px solid var(--workflow-accent); border-radius: inherit; opacity: 0;
     animation: dlens-visit var(--workflow-period) ease-out var(--workflow-delay, 0s) both;
   }
+  .playing .dlens-cycle .dlens-node::before { animation-iteration-count: infinite; }
   .playing .dlens-feed > span::before {
     animation: dlens-handoff var(--workflow-period) ease-out .5s both;
   }
   .playing .dlens-step:not(:last-child)::after {
-    animation: dlens-arrow var(--workflow-period) ease-out calc(var(--workflow-delay) + .48s) both;
+    animation: dlens-arrow var(--workflow-period) ease-out calc(var(--workflow-delay) + .48s) infinite both;
   }
   .playing .dlens-feedback::after {
-    animation: dlens-handoff var(--workflow-period) ease-out 3.5s both;
+    animation: dlens-handoff var(--workflow-period) ease-out 3.5s infinite both;
+  }
+  .playing.is-paused :is(.dlens-node, .dlens-feed > span)::before,
+  .playing.is-paused :is(.dlens-step:not(:last-child), .dlens-feedback)::after {
+    animation-play-state: paused;
   }
 }
 

@@ -34,14 +34,12 @@
 
     // All scroll entrances are one-shot. Let the browser detect visibility and
     // composite the animation without running a JavaScript loop during scrolling.
-    const diagram = main.querySelector('.dlens-workflow');
     const profile = main.querySelector('.symposium-profile');
     const targets = [...main.querySelectorAll('section')].map(section => section.querySelector('h2'))
       .filter(heading => heading && heading.getBoundingClientRect().top >= innerHeight &&
         !heading.closest('.symposium-note'));
     targets.push(...main.querySelectorAll('.pipeline-icon, .venue-list svg'));
     if (profile) targets.push(profile);
-    if (diagram) targets.push(diagram);
 
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -56,6 +54,36 @@
       if (!seen.has(target)) observer.observe(target);
     }
 
+    const diagram = main.querySelector('.dlens-workflow');
+    const playback = diagram?.querySelector('.dlens-playback');
+    let stopDiagram;
+    if (playback) {
+      let inView = false;
+      const updateDiagram = () => diagram.classList.toggle('playing', inView && !document.hidden);
+      const diagramObserver = new IntersectionObserver(entries => {
+        const entry = entries[entries.length - 1];
+        inView = entry.isIntersecting && entry.intersectionRatio >= 0.05;
+        updateDiagram();
+      }, { threshold: 0.05 });
+      const togglePlayback = () => {
+        const paused = diagram.classList.toggle('is-paused');
+        const action = paused ? 'Resume' : 'Pause';
+        playback.textContent = action;
+        playback.setAttribute('aria-label', action + ' diagram animation');
+      };
+      playback.hidden = false;
+      playback.addEventListener('click', togglePlayback);
+      diagramObserver.observe(diagram);
+      document.addEventListener('visibilitychange', updateDiagram);
+      stopDiagram = () => {
+        diagramObserver.disconnect();
+        document.removeEventListener('visibilitychange', updateDiagram);
+        playback.removeEventListener('click', togglePlayback);
+        playback.hidden = true;
+        diagram.classList.remove('playing');
+      };
+    }
+
     // Switching projects changes the content in place. Keep focus on the radio controls.
     const picker = main.querySelector('.hero-switch');
     context.add('showProject', event => {
@@ -67,6 +95,7 @@
     picker?.addEventListener('change', context.showProject);
 
     return () => {
+      stopDiagram?.();
       observer.disconnect();
       for (const target of targets) target.classList.remove('playing');
       profile?.classList.remove('trace-ready');
