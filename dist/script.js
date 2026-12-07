@@ -1,5 +1,14 @@
 const publications = [
   {
+    year: 2027,
+    title: "PhysLensDiff: Physics-Constrained Generative Emulation of Strong Gravitational Lensing",
+    authors: "Bryan Chen, Pranath Reddy, Hamees Sayed, Lucca Paris, Michael W. Toomey & Sergei Gleyzer",
+    summary: "PhysLensDiff generates a source galaxy and a lens mass distribution, then applies the lens equation to produce the image. Paired images with and without dark matter subhalos isolate the effect of those subhalos.",
+    tags: ["physics", "generation", "dark-matter"],
+    labels: ["AAAI 2027 AI2ASE Workshop · Accepted", "Strong lensing"],
+    href: "papers/2027_ai2ase_physlensdiff.pdf"
+  },
+  {
     year: 2026,
     title: "A Polar Coordinate Prior for Self-Supervised Strong-Lens Representations",
     authors: "Karthik Gaur, Pranath Reddy, Michael W. Toomey & Sergei Gleyzer",
