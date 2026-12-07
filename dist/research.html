@@ -53,8 +53,14 @@
           <p class="page-masthead-lede">We develop AI for science, from neural operators for physical simulation to foundation models for astronomy and agents that run experiments. Strong gravitational lensing is a major focus of our work.</p>
         </div>
         <figure class="masthead-visual">
-          <div class="masthead-plate masthead-webb">
-            <img src="assets/webb-jewelled-ring.jpg" width="1062" height="1059" alt="Webb infrared image of a blue gravitational lens with bright quasar images along the arc" fetchpriority="high">
+          <!-- The inline preview uses the same crop as the full image on slow connections. -->
+          <div class="masthead-plate masthead-webb" style="background: #08090c url('data:image/webp;base64,UklGRgYEAABXRUJQVlA4IPoDAADwIgCdASoAAf8APm02mUmkIyKkITcYOIANiWdu3dWqWHe5jDQtfzfoi9yZ6mbeQsilBqq5JYBcMdYAKbVNtlr5sJ1WumWUnisi20zGOfOTYTAFwdAtO2OMpFvSQ0cPIzEJq/oG2VwvVty9hqP/1+ywAaHIlfoMPPjJMwYxYHr1SrxmM+bq6uFsCYwVIdJanB0JeIqJ9ITphgrJSgo+ERshY5Lgktwu1Qy23tnXjQvLBoFNH7GulxzVYh1uzluUP6HjLuad+GC8pFar8nDc6m6kU3qSn7TwWptG9nBoReRkv0UV5D1fzEsXyxw0+Ck0IOOjsVejI77uy5ux2axrSedlZ9QZgx/o/115V9pFDAAfDEdbSdAJj8w2ix+On2GLVMAA/vt5LlfmSmrMS+UDWdQc+EyE4tkU/9MbaD+KGE6YFAWOAW7z9h1VoEx5iLmgRZIb+UgMqqeNU4nxLsHIpuxx5ndVMhIi2xwfdUm8ST52Kcv59o41ujWj6hsjay/qhr7pwI+G7MsrAdk06H6JKxKiE5f7DuDiVKCIhf5Zn2fe/HVNnnkMpDdvDs70i0pLcAdgp7TMHsjORjEUFiZlehjmJb1V69M8ZUAMN3tzi1qh3eM6UZu7qrdrc1cVIhaSsjZtbIxhLUejv3kkSK+8KpzccpROMhagXpa3NVs9zaK5PurrxeEdnbfL6yaJAv2rvovnQA0mjPSC5SN2HX24JuP1CQgp1p40Ht2e34mmc+5YXW+Eb3GOqz4W2g2EyJuwdpemtoy5Hah6wj7pX8QnDGUzCXQwZXR3+UswNVD6wDvBu1KZY/ad5KGiLTyojM9Rcu5XL+dhcaol9rI2VPPSBP5g/zJiERZ2ldQ1g4S+G/Ck6vmgyqm3QG/N4aBLoje5xncjrMqktYr5QSGzq8D1yOH4MURD3Z7rzzqkiA56ZHPvOMzdWO6pO5TL7nw1cmZ+58PDHT53hveJYksOxizC8niTVp7JYaZOEuX5pliboO2L+IpuDCMSZFThkRTK9f4GkpNiYykf3Hrvp+34EUcnXkNktiVDWoiP/stEMsm1IjtMJY1CE+ygjhqAgpW+194Hb6b8QgSupv0gSdBru3xG917rBbs4EOP0nF8P2zK6c8pvRETooouTKso5gMfko8mv1aPR+40KKkD9tHPBqCiKM3nrMBpdESUcOBlKpl+hWs6xbU4iCBJhzxDPapaYpBrouyacTuI+/rpulV0rpLhkWedG4iW/51X2mAhoDFtmIzOxRJcT3/wC65HV2QJSgCl3ZNvd9zk+434Z6VjhJ7wu6vr7a2MmDMGyy8EUZGPXidSM+NwoCa73oIyR8MhQYZRfZIaq5aOBh7aAAAAA') center / cover no-repeat">
+            <picture>
+              <source type="image/webp"
+                srcset="assets/webb-jewelled-ring-768.webp 768w, assets/webb-jewelled-ring-1062.webp 1062w"
+                sizes="(max-width: 360px) calc(100vw - 36px), (max-width: 720px) 90vw, min(45.9vw, 612px)">
+              <img src="assets/webb-jewelled-ring.jpg" width="1062" height="1059" alt="Webb infrared image of a blue gravitational lens with bright quasar images along the arc" fetchpriority="high">
+            </picture>
           </div>
           <figcaption>
             <a href="https://esawebb.org/images/potm2406a/">Webb’s Jewelled Ring</a> · RX J1131-1231<br>
