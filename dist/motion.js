@@ -55,9 +55,8 @@
     }
 
     const diagram = main.querySelector('.dlens-workflow');
-    const playback = diagram?.querySelector('.dlens-playback');
     let stopDiagram;
-    if (playback) {
+    if (diagram) {
       let inView = false;
       const updateDiagram = () => diagram.classList.toggle('playing', inView && !document.hidden);
       const diagramObserver = new IntersectionObserver(entries => {
@@ -65,21 +64,11 @@
         inView = entry.isIntersecting && entry.intersectionRatio >= 0.05;
         updateDiagram();
       }, { threshold: 0.05 });
-      const togglePlayback = () => {
-        const paused = diagram.classList.toggle('is-paused');
-        const action = paused ? 'Resume' : 'Pause';
-        playback.textContent = action;
-        playback.setAttribute('aria-label', action + ' diagram animation');
-      };
-      playback.hidden = false;
-      playback.addEventListener('click', togglePlayback);
       diagramObserver.observe(diagram);
       document.addEventListener('visibilitychange', updateDiagram);
       stopDiagram = () => {
         diagramObserver.disconnect();
         document.removeEventListener('visibilitychange', updateDiagram);
-        playback.removeEventListener('click', togglePlayback);
-        playback.hidden = true;
         diagram.classList.remove('playing');
       };
     }
