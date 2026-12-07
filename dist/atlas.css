@@ -51,13 +51,19 @@
 .atlas-actions .solid-action { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .atlas-actions .icon-action { width: 44px; height: 44px; padding: 0; }
 .relief { margin: 24px auto 0; max-width: 1640px; }
-.relief-screen { height: clamp(208px, 24vw, 384px); background: url("assets/arc-light.webp") center / 100% 100% no-repeat; }
-:root[data-theme="dark"] .relief-screen { background-image: url("assets/arc-dark.webp"); }
+.relief-screen {
+  height: clamp(208px, 24vw, 384px);
+  background-image: url("assets/arc-light.webp?v=2"), var(--relief-preview, none);
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+:root[data-theme="dark"] .relief-screen { background-image: url("assets/arc-dark.webp?v=2"), var(--relief-preview, none); }
 .relief-ridges { display: none; }
 @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
   @supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
     .relief-screen { position: relative; }
-    .relief-ridges.is-ready {
+    .relief-ridges {
       display: block;
       position: absolute;
       inset: 0;
@@ -166,7 +172,7 @@
   .opening-copy > p { max-width: 38ch; }
   .relief { margin-top: 20px; }
   .relief-screen { height: clamp(195px,40vw,265px); background-size: cover; }
-  .relief-ridges.is-ready { -webkit-mask-size: cover; mask-size: cover; }
+  .relief-ridges { -webkit-mask-size: cover; mask-size: cover; }
   .atlas .lab-showcase { padding: 22px 16px; }
   .atlas .hero-switch label > span { padding-inline: 8px; }
   .atlas-index .final-cta { gap: 24px; }

@@ -50,5 +50,5 @@ for mode,palette in [('light',['#f4f6f2','#e6efe8','#a1c9ab','#517b65','#173c39'
    d.polygon(pts,fill=tuple(color.astype(int)))
    lc=color*(1-.45*f)+pal[-1]*.45*f
    d.line((pts[2],pts[3]),fill=tuple(lc.astype(int)),width=1)
- im.save(out/f'arc-{mode}.webp',quality=93,method=6)
+ im.save(out/f'arc-{mode}.webp',quality=82,method=6)
  print(mode,im.size)

@@ -57,7 +57,7 @@
       const x = u * surface.clientWidth;
       const y = v * surface.clientHeight;
       light.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      ridges.classList.add('is-ready', 'is-lit');
+      ridges.classList.add('is-lit');
       return;
     }
     if (!effect) {

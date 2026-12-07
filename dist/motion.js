@@ -19,13 +19,9 @@
       intro.from(opening.children, {
         y: 6, opacity: 0.76, stagger: { amount: 0.10, ease: 'power1.out' }
       });
-      const relief = main.querySelector('.relief-screen');
       const plate = main.querySelector('.masthead-plate img');
       const steps = main.querySelectorAll('.masthead-workflow li');
-      if (relief) {
-        intro.from(relief, { scaleY: 0.96, transformOrigin: 'center bottom', opacity: 0.65,
-          duration: 0.64, clearProps: 'transform,transformOrigin,opacity' }, 0.08);
-      } else if (plate) {
+      if (plate) {
         intro.from(plate, { scale: 1.015, duration: 0.5 }, 0.04);
       } else if (steps.length) {
         intro.from(steps, { x: -4, opacity: 0.78, stagger: 0.045 }, 0.04);
