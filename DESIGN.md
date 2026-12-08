@@ -1,0 +1,146 @@
+---
+name: DeepLense
+description: Visual identity for the DeepLense research website and publication graphics.
+colors:
+  forest: "#102D2C"
+  paper: "#F4F6F2"
+  paper-dark: "#0B1110"
+  paper-2: "#ECEFE9"
+  white: "#FFFFFF"
+  ink: "#102120"
+  ink-dark: "#EDF4F0"
+  mint: "#A8EFC0"
+  accent-ink: "#2B6C52"
+  poster-paper: "#F3F4EB"
+  poster-feature: "#B1E4C6"
+typography:
+  headline:
+    fontFamily: "Instrument Serif, Georgia, serif"
+    fontSize: "clamp(2.125rem, 3.65vw, 3.5rem)"
+    fontWeight: 400
+    lineHeight: 1.03
+    letterSpacing: "-.025em"
+  body:
+    fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif'
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.5
+rounded:
+  venue: "4px"
+  spotlight: "6px"
+  panel: "8px"
+spacing:
+  action-gap: "10px"
+  page-gutter: "clamp(18px, 5vw, 76px)"
+  section: "clamp(40px, 4.5vw, 64px)"
+components:
+  button-primary:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "28px"
+    padding: "10px 16px"
+  venue-card:
+    backgroundColor: "{colors.paper-2}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.venue}"
+  event-spotlight:
+    backgroundColor: "{colors.forest}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.spotlight}"
+---
+
+# DeepLense design guide
+
+## Overview
+
+DeepLense is an open-source research group within ML4SCI. Its most recognizable visual is a gravitational lens. On the homepage, the ridges of RX J1131−1231 translate brightness in a Webb observation into height. On the research poster, a figure from each paper does the same job as a good abstract illustration. Start a new feature by asking which observation, simulation or result the reader should see.
+
+For a website change, find the closest component in the page HTML and reuse its markup and CSS variables. The base stylesheet defines both themes. The final stylesheet, `atlas.css`, supplies the current grid, title treatments and interactive states. For a poster, start with the [research roundup layout](#research-roundup-poster).
+
+| Working on | Start here |
+| --- | --- |
+| Site colors, global controls, archive rows | [Base and theme styles](dist/styles.css) · [Final shared styles](dist/atlas.css) |
+| Titles and first paint | [Embedded title face](dist/typography.css) · [Licensed font files](dist/assets/fonts/) |
+| Homepage features and figures | [Homepage](dist/index.html) · [Homepage styles](dist/home.css) · [DLens diagram](dist/dlens.css) |
+| Papers, software, people or news | [Research](dist/research.html) · [Software](dist/software.html) · [About](dist/about.html) · [News](dist/news.html) |
+| Motion and pointer feedback | [Entrances and diagram loop](dist/motion.js) · [Pointer interactions](dist/pointer.js) |
+| Tool-readable component samples | [Impeccable design data](.impeccable/design.json) |
+
+## Colors
+
+![Light and dark versions of the DeepLense mark and five web color roles shown side by side.](design/web-palette.svg)
+
+The component examples in the frontmatter use light mode. On the web, choose the CSS variable by its role. For example, a year label uses `var(--accent-ink)` so it stays readable on both paper and near-black. The website follows the device theme on first visit and remembers an explicit choice.
+
+| CSS variable | Light | Dark | Role |
+| --- | --- | --- | --- |
+| `--paper` | `#F4F6F2` | `#0B1110` | Page background |
+| `--paper-2` | `#ECEFE9` | `#151D1B` | Quiet inset surfaces and venue cards |
+| `--hero-surface` | `#E6EFE8` | `#172922` | Interior masthead surface |
+| `--ink` | `#102120` | `#EDF4F0` | Titles and primary reading text |
+| `--ink-2` | `#213532` | `#CAD8D3` | Supporting copy |
+| `--muted` | `#52635E` | `#9CAAA6` | Dates, counts, captions and credits |
+| `--accent-ink` | `#2B6C52` | `#91E3AE` | Accent text, archive years and links |
+| `--forest` | `#102D2C` | `#123330` | Deep feature surface |
+| `--mint` | `#A8EFC0` | `#91E3AE` | Linework and filled actions on forest |
+| `--line` | `rgba(16,33,32,.16)` | `rgba(235,244,240,.15)` | Thin dividers and card edges |
+
+Green identifies the lab. A scientific figure can keep its own color scale and a partner can keep its identity colors. Use the poster palette below for fixed-color artwork. Its ivory is warmer than the website canvas.
+
+## Typography
+
+Use **Instrument Serif Regular** for selected display titles and the **system sans** for reading, navigation, paper metadata and the DeepLense wordmark. On the homepage, the opening line is sans and the emphasized phrase is serif. Interior page titles can use the serif for the whole heading. On Research, the masthead is serif and the archive section headings stay sans. Give new pages a descriptive title such as “Research” or “Software.” Keep the embedded font and its Georgia fallback together so titles are ready at first paint. [Title styles](dist/typography.css) · [Font license](dist/assets/fonts/instrument-serif-OFL.txt)
+
+| Role | Website reference |
+| --- | --- |
+| Homepage opening | 3.35–6rem on desktop and 3.1–4.6rem at 650px and below, with 0.99 line height. The serif phrase is 1.07em within that title. |
+| Featured section title | Fluid 2.125–3.5rem serif at 1.03 line height on sections such as “Inside the lab.” |
+| Venue card | Fluid 1.5–1.75rem serif at 1.08. Allow a long venue name to wrap. |
+| Body | 1rem system sans at 1.5. The homepage introduction uses a 57ch reading measure, reduced to 38ch on small screens. |
+| Figure label and credit | The relief's object ID uses 13px monospace. Its source credit sits directly below in 12px sans. |
+
+## Layout
+
+Align section headings, figures and cards on the shared `.atlas` grid. Content tops out at **1200px** with fluid **18–76px** side gutters. Shared sections use **40–64px** vertical padding. The homepage relief can extend to **1640px** while its caption returns to the reading grid. This gives the observation room without making its credit hard to find. [Layout rules](dist/atlas.css)
+
+Give each published venue its own cell. The venue grid moves from four columns to two at 58rem, then to one at 34rem. Keep the name clear of the linework at all three widths. An additional venue gets another cell in reading order. On Research and News, align the year and count with the first item in each group. Years stick at 112px on desktop and return to normal flow at 980px and below. [Venue grid and archive rules](dist/styles.css)
+
+## Elevation & Depth
+
+Use surface color and thin rules to separate content. The floating navigation is the main translucent surface. Its 58px desktop capsule uses the theme's paper at 75% opacity over a 22px backdrop blur. It becomes 56px tall at the compact breakpoint. Preserve the opaque fallback for browsers without blur and for reduced transparency, higher contrast or forced colors. Keep text and focus indicators legible as the nav crosses bright imagery. [Navigation styles](dist/atlas.css)
+
+## Shapes
+
+Use the existing **ring, open inner arc and single point** for the lab mark. The point sits at the upper right. Spell the name **DeepLense**, including the final e. The horizontal lockup pairs it with a bold sans “DeepLense.” On the site the mark is 24px in the nav and 28px in the footer, with a 10px wordmark gap. Use forest on light surfaces and the site's mint mark (`#8FDDB8`) on dark. Use the dedicated small-size favicon for browser tabs. [Mark](dist/assets/deeplense-mark.svg) · [Wordmark lockup](dist/assets/deeplense-logo.svg) · [Favicon](dist/assets/favicon.svg)
+
+Website panels use restrained corners. Venue cards are 4px, the event spotlight is 6px, and the shared panel radius is 8px. Action pills and the floating nav are fully rounded. Poster tiles have square corners so rows read as a single sheet.
+
+## Components
+
+**Actions.** Give the primary action a solid fill and secondary actions an outline or quiet surface. On the homepage, “Explore research” leads and “Software” sits beside it. In the event spotlight, “View the event” leads and “Get started” opens the repository. Both groups highlight the button surface on hover and keyboard focus. Inline source links retain their visible underline. Use the 44px control size and an accessible name for standalone icon actions such as Hugging Face or the theme switch. [Homepage markup](dist/index.html) · [Shared interaction states](dist/atlas.css)
+
+**Archives and people.** Research shows a paper count below each green year. News uses the same pattern with an entry count. Keep the count in sync with filtered results and use the singular for one item. The people directory sets the leads together on a quiet tinted background, with names, affiliations and profile links sharing the same alignment. [Publications and people](dist/script.js) · [News archive](dist/news.js)
+
+**Scientific images.** Identify what the image shows and how to read it. The homepage relief caption names the object, links to the original Webb image, and credits the image makers and license underneath. The venue cards use different line profiles derived from FlowLensing simulations, with one shared source note explaining that peak height represents brightness. Keep a decorative trace hidden from screen readers when the caption already carries its meaning. Give an informative figure its own text alternative. [Homepage figures and credits](dist/index.html) · [Venue linework](dist/assets/lens-profiles.svg)
+
+**Motion.** A heading can rise 5px and settle once when it enters view. Existing entrances run about 280–320ms and button highlights take 150ms. Reuse the site's easing and observer. Keep important content visible before scripts run, limit pointer accents to fine pointers that support hover, and honor reduced motion. The DLens workflow can loop while visible and pauses when the document is hidden. [Motion implementation](dist/motion.js) · [Pointer behavior](dist/pointer.js)
+
+### Research roundup poster
+
+Design at **1080 × 1350** (4∶5) and export a **2160 × 2700 PNG**. Use a forest ground `#102D2C`, ivory paper tiles `#F3F4EB`, and mint `#9FE2BB` for the year and mark. The working layout with a featured paper uses 38px side margins, 28px at the top, 24px at the bottom and 10px between tiles. Place the DeepLense lockup at upper left. Put the relevant partner marks at upper right. For the GSoC treatment, use the full-color horizontal PNG with transparency so the forest shows through.
+
+Use three columns for the nine regular papers. Lead each tile with the venue in 15px sans. Follow with the short title in 33px Instrument Serif, an optional subject line, a figure or table from the manuscript, and the first author credit in 16px sans. Keep meaningful axes, legends, units and aspect ratios intact. A subtitle can say “physics-informed lens simulation” while the publication record retains the full PhysLensDiff title. In the 2026 edition the RPS and DiffuLM tiles come first, followed by ML4PS and then AAAI. Use the venue's actual relationship to the conference in publication copy.
+
+![Nine paper tiles from the 2026 roundup. Each has a venue, serif title, research figure or table, and author credit.](design/paper-grid.webp)
+
+For one featured main-track paper, reserve a larger mint square above the grid (`#B1E4C6`, 397px in the working layout). For two, use equal 364px squares with equal title weight. A local planning proof can label a square “Decision pending.” Use confirmed titles, author credits and venue status in a public export.
+
+## Do's and Don'ts
+
+Before sharing a change, check the parts a static desktop screenshot can miss.
+
+- Switch between light and dark on desktop and a narrow phone. Read the smallest credit, longest venue name and year count in both.
+- Tab through navigation, filters and actions. Check focus, selected state and screen-reader names. Try reduced motion and reduced transparency.
+- Reload with an empty cache. Preserve the embedded title face, theme-matched relief preview, reserved image dimensions and responsive masthead sources. Use lazy loading for images below the fold. [Homepage loading setup](dist/index.html) · [Research image markup](dist/research.html)
+- Read a poster at feed size. Verify each venue, author and scientific figure against the paper, then check the exported PNG for clipped labels and opaque boxes behind partner marks.
+- When a shared design decision changes, update this guide and the relevant source in the same change. Keep edition-specific poster numbers scoped to the poster.

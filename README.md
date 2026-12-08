@@ -6,6 +6,8 @@ The public website for [DeepLense](https://deeplense.org), an open-source resear
 
 **Live site:** [https://deeplense.org](https://deeplense.org)
 
+For website changes and publication graphics, start with the [DeepLense design guide](DESIGN.md). It includes theme colors, typography, component examples, and the research poster layout.
+
 ## Architecture
 
 The website is intentionally simple and build-free. It uses plain HTML, CSS, and JavaScript and is deployed as a static site through GitHub Pages.
@@ -21,8 +23,8 @@ The website is intentionally simple and build-free. It uses plain HTML, CSS, and
 .
 ├── .github/workflows/deploy-pages.yml  # GitHub Pages deployment
 ├── dist/
-│   ├── index.html                      # Redirect from the domain root to /home
-│   ├── home.html                       # Homepage, featured research, and news
+│   ├── index.html                      # Homepage, featured research, and news
+│   ├── home.html                       # Legacy redirect to the domain root
 │   ├── about.html                      # Mission, team, support, and contact
 │   ├── research.html                   # Research thesis and publication index
 │   ├── software.html                   # Open-source software stack and repositories
@@ -35,6 +37,7 @@ The website is intentionally simple and build-free. It uses plain HTML, CSS, and
 │   ├── styles.css                      # Design system and responsive layout
 │   ├── assets/                         # Logos, favicon, event photography, and visual assets
 │   └── papers/                         # Locally hosted research PDFs
+├── DESIGN.md                           # Website and research poster design guide
 └── README.md
 ```
 
@@ -46,7 +49,7 @@ From the repository root, start a static server:
 python3 -m http.server 4173 --directory dist
 ```
 
-Then open [http://127.0.0.1:4173/home.html](http://127.0.0.1:4173/home.html). Stop the server with `Ctrl+C`.
+Then open [http://127.0.0.1:4173/](http://127.0.0.1:4173/). Stop the server with `Ctrl+C`.
 
 Opening the HTML files directly with a `file://` URL is not recommended because browser behavior can differ from the deployed site.
 
@@ -66,7 +69,7 @@ Edit the `people` array in `dist/script.js`. Each entry supplies the person's na
 }
 ```
 
-Add `lead: true` only when the subtle **Research lead** marker should appear.
+Set `lead: true` to show the person in the tinted research leads group.
 
 Principal investigators are maintained directly in `dist/about.html` because their cards contain longer biographies and multiple profile links.
 
@@ -92,11 +95,11 @@ The publication filters on the Research page are derived from the record tags, s
 
 ### GSoC cohort
 
-Edit `cohort2026` in `dist/script.js` to update the current contributor cohort. If the program year changes, update both the array name and the associated headings and links in `dist/about.html` and `dist/home.html`.
+Edit `cohort2026` in `dist/script.js` to update the current contributor cohort. If the program year changes, update both the array name and the associated headings and links in `dist/about.html` and `dist/index.html`.
 
 ### Homepage, news, partners, and contact
 
-- Homepage copy, featured papers, news preview, and partner links: `dist/home.html`
+- Homepage copy, featured papers, news preview, and partner links: `dist/index.html`
 - Event features and page framing: `dist/news.html`
 - Student blog metadata, archive filters, and the RIPPLe series: `dist/news.js`
 - Event photography: `dist/assets/news/`
@@ -115,7 +118,7 @@ The HTML pages append a small version string to `styles.css` and `script.js`, fo
 <script src="script.js?v=20261008b" defer></script>
 ```
 
-When changing CSS or JavaScript, increment the version consistently in `home.html`, `about.html`, `research.html`, `software.html`, `news.html`, and `404.html` where applicable. This prevents visitors from receiving stale assets after a deployment.
+When changing CSS or JavaScript, increment the version consistently in `index.html`, `about.html`, `research.html`, `software.html`, `news.html`, and `404.html` where applicable. This prevents visitors from receiving stale assets after a deployment.
 
 ### Brand assets
 

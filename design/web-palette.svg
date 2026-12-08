@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 184" role="img" aria-labelledby="title desc">
+  <title id="title">DeepLense light and dark website palettes</title>
+  <desc id="desc">The ring mark and sans wordmark sit above five labeled samples of the page, panel, text, accent text and mint colors in each theme.</desc>
+  <defs>
+    <!-- Geometry from dist/assets/deeplense-mark.svg. -->
+    <g id="mark">
+      <circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M21.31 15.69A7.5 7.5 0 1 1 15.69 6.69" fill="none" stroke="currentColor"/>
+      <circle cx="23.83" cy="6.08" r="2.5" fill="currentColor"/>
+    </g>
+    <g id="labels" font-size="13" fill="currentColor">
+      <text x="0" y="0">Page</text><text x="72" y="0">Panel</text><text x="144" y="0">Ink</text>
+      <text x="216" y="0">Accent ink</text><text x="288" y="0">Mint</text>
+    </g>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+    <rect width="400" height="184" fill="#F4F6F2"/>
+    <rect x="400" width="400" height="184" fill="#0B1110"/>
+    <g transform="translate(24 24)">
+      <use href="#mark" color="#102D2C"/>
+      <text x="39" y="22" fill="#102120" font-size="22" font-weight="700" letter-spacing="-.6">DeepLense</text>
+      <text x="352" y="20" fill="#52635E" font-size="14" text-anchor="end">Light</text>
+      <path d="M0 49H352" stroke="#102120" stroke-opacity=".16"/>
+      <g stroke="#102120" stroke-opacity=".16">
+        <rect y="70" width="62" height="38" rx="4" fill="#F4F6F2"/>
+        <rect x="72" y="70" width="62" height="38" rx="4" fill="#ECEFE9"/>
+        <rect x="144" y="70" width="62" height="38" rx="4" fill="#102120"/>
+        <rect x="216" y="70" width="62" height="38" rx="4" fill="#2B6C52"/>
+        <rect x="288" y="70" width="62" height="38" rx="4" fill="#A8EFC0"/>
+      </g>
+      <use href="#labels" y="132" color="#213532"/>
+    </g>
+    <g transform="translate(424 24)">
+      <use href="#mark" color="#8FDDB8"/>
+      <text x="39" y="22" fill="#EDF4F0" font-size="22" font-weight="700" letter-spacing="-.6">DeepLense</text>
+      <text x="352" y="20" fill="#9CAAA6" font-size="14" text-anchor="end">Dark</text>
+      <path d="M0 49H352" stroke="#EBF4F0" stroke-opacity=".15"/>
+      <g stroke="#EBF4F0" stroke-opacity=".15">
+        <rect y="70" width="62" height="38" rx="4" fill="#0B1110"/>
+        <rect x="72" y="70" width="62" height="38" rx="4" fill="#151D1B"/>
+        <rect x="144" y="70" width="62" height="38" rx="4" fill="#EDF4F0"/>
+        <rect x="216" y="70" width="62" height="38" rx="4" fill="#91E3AE"/>
+        <rect x="288" y="70" width="62" height="38" rx="4" fill="#91E3AE"/>
+      </g>
+      <use href="#labels" y="132" color="#CAD8D3"/>
+    </g>
+  </g>
+</svg>
