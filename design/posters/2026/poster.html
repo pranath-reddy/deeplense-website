@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DeepLense 2026 research roundup</title>
+  <link rel="stylesheet" href="../../../dist/typography.css">
+  <link rel="stylesheet" href="poster.css">
+  <script defer src="papers.js"></script>
+  <script defer src="poster.js"></script>
+</head>
+<body>
+  <main id="poster">
+    <header class="mast">
+      <div class="brand">
+        <svg viewBox="-1 -1 30 30" aria-hidden="true" focusable="false">
+          <circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M21.31 15.69A7.5 7.5 0 1 1 15.69 6.69" fill="none" stroke="currentColor"/>
+          <circle cx="23.83" cy="6.08" r="2.5" fill="currentColor"/>
+        </svg>
+        DeepLense
+      </div>
+      <div class="partners">
+        <span class="group">ML4SCI</span>
+        <span class="program"><img src="assets/gsoc-horizontal.png" alt="Google Summer of Code"></span>
+      </div>
+    </header>
+
+    <section class="lead" aria-labelledby="edition-title">
+      <div class="edition">
+        <span class="year"></span>
+        <h1 id="edition-title">Research<br>roundup</h1>
+      </div>
+    </section>
+    <section class="paper-grid" aria-label="Research papers"></section>
+    <footer><span>DeepLense · ML4SCI</span><b>deeplense.org/research</b></footer>
+  </main>
+
+  <template id="feature-template">
+    <article class="feature">
+      <p class="feature-venue"></p>
+      <div class="feature-main">
+        <h2></h2>
+        <p class="feature-subtitle"></p>
+        <p class="feature-author"></p>
+      </div>
+      <div class="status"></div>
+    </article>
+  </template>
+  <template id="paper-template">
+    <article class="paper">
+      <header class="venue"></header>
+      <div class="card-title"><h2></h2><p></p></div>
+      <div class="plate"><img alt=""></div>
+      <p class="author"></p>
+    </article>
+  </template>
+</body>
+</html>

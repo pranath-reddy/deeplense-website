@@ -1,0 +1,218 @@
+:root {
+  --forest: #102d2c;
+  --ivory: #f3f4eb;
+  --mint: #9fe2bb;
+  --feature: #b1e4c6;
+  --display: "Instrument Serif", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #edf3e9;
+  background: var(--forest);
+  font: 16px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+#poster {
+  display: flex;
+  flex-direction: column;
+  width: 1080px;
+  height: 1350px;
+  padding: 28px 38px 24px;
+  background: var(--forest);
+}
+
+.mast, .brand, .partners, .program, footer {
+  display: flex;
+  align-items: center;
+}
+
+.mast {
+  justify-content: space-between;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #628278;
+}
+
+.brand {
+  gap: 12px;
+  font-size: 30px;
+  font-weight: 670;
+  letter-spacing: -1.2px;
+}
+
+.brand svg { width: 32px; height: 32px; color: var(--mint); }
+.partners { gap: 18px; }
+
+.group {
+  padding-right: 18px;
+  border-right: 1px solid #64877d;
+  color: #c1d2c7;
+  font-size: 19px;
+  line-height: 25px;
+}
+
+.program { padding: 5px 10px; }
+.program img { display: block; width: auto; height: 33px; }
+
+.lead {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 22px 0 18px;
+}
+
+.edition { align-self: center; padding-left: 3px; }
+
+.year {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--mint);
+  font: 400 69px/.96 var(--display);
+  letter-spacing: -2.2px;
+}
+
+h1 {
+  margin: 0;
+  font: 400 112px/.82 var(--display);
+  letter-spacing: -3px;
+}
+
+.feature {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: end;
+  width: 397px;
+  height: 397px;
+  padding: 31px;
+  background: var(--feature);
+  color: var(--forest);
+  overflow-wrap: anywhere;
+}
+
+.feature-main { flex: none; margin: auto 0; }
+
+.feature h2 {
+  margin: 0;
+  font: 400 112px/.92 var(--display);
+  letter-spacing: -2px;
+  white-space: pre-line;
+}
+
+.feature p {
+  margin: 8px 0 0;
+  font-size: 27px;
+  line-height: 1.15;
+  letter-spacing: -.6px;
+}
+
+.feature .feature-venue { margin: 0; font-weight: 620; font-size: 22px; }
+.feature .feature-author { font-size: 21px; }
+.feature p:empty, .status:empty { display: none; }
+
+.status {
+  flex: none;
+  padding-top: 14px;
+  border-top: 1.5px solid #679381;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+[data-featured="2"] .lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 364px 364px;
+  gap: 12px;
+  padding: 27px 0 20px;
+}
+
+[data-featured="2"] .edition { padding: 0; }
+[data-featured="2"] h1 { font-size: 77px; line-height: .89; letter-spacing: -2px; }
+[data-featured="2"] .year { font-size: 54px; margin-bottom: 16px; }
+[data-featured="2"] .feature { width: 364px; height: 364px; padding: 25px; }
+[data-featured="2"] .feature h2 { font-size: 78px; }
+
+.paper-grid {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.paper {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 16px 11px;
+  background: var(--ivory);
+  color: var(--forest);
+}
+
+.venue {
+  display: flex;
+  align-items: center;
+  color: #396355;
+  font-size: 15px;
+  line-height: 17px;
+  font-weight: 650;
+  letter-spacing: .1px;
+}
+
+.card-title { flex-shrink: 0; height: 101px; padding: 7px 0 4px; }
+
+.card-title h2 {
+  margin: 0;
+  font: 400 33px/.97 var(--display);
+  letter-spacing: -.35px;
+  white-space: pre-line;
+}
+
+.card-title p {
+  margin: 3px 0 0;
+  color: #42584e;
+  font-size: 16px;
+  font-weight: 475;
+  line-height: 1.2;
+}
+
+.card-title p:empty { display: none; }
+
+.plate {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.author {
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px solid #bdc9bc;
+  font-size: 16px;
+  line-height: 18px;
+  font-weight: 540;
+  letter-spacing: -.3px;
+}
+
+footer {
+  justify-content: space-between;
+  padding-top: 14px;
+  color: #d9e6db;
+  font-size: 18px;
+}
+
+footer b { color: var(--mint); font-weight: 600; }

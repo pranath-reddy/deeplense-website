@@ -1,0 +1,103 @@
+// Use plain text throughout. A newline in a title sets an intentional line break.
+const posterEdition = {
+  year: "2026",
+  featured: {
+    1: [
+      {
+        venue: "",
+        title: "ICLR",
+        subtitle: "Main-track submission",
+        author: "",
+        status: "Decision pending",
+      },
+    ],
+    2: [
+      {
+        venue: "ICLR main track",
+        title: "Paper 01",
+        subtitle: "",
+        author: "",
+        status: "Decision pending",
+      },
+      {
+        venue: "ICLR main track",
+        title: "Paper 02",
+        subtitle: "",
+        author: "",
+        status: "Decision pending",
+      },
+    ],
+  },
+  papers: [
+    {
+      venue: "RPS at NeurIPS",
+      title: "Lens-LeJEPA",
+      subtitle: "Learning lensing invariances",
+      author: "Arnesh Batra et al.",
+      figure: "assets/lens-lejepa.png",
+      alt: "Simulated lenses from three classes.",
+    },
+    {
+      venue: "DiffuLM at NeurIPS",
+      title: "Trace–answer\ncompatibility",
+      subtitle: "Diffusion language models",
+      author: "Ashutosh Ojha et al.",
+      figure: "assets/trace-answer.png",
+      alt: "Heat maps of AUC by model layer and token position.",
+    },
+    {
+      venue: "ML4PS",
+      title: "A polar prior for\nstrong-lens learning",
+      author: "Karthik Gaur et al.",
+      figure: "assets/polar-prior.png",
+      alt: "A centered lens resampled into polar coordinates.",
+    },
+    {
+      venue: "ML4PS",
+      title: "VELA",
+      subtitle: "Label-efficient lens representations",
+      author: "Karthik Gaur et al.",
+      figure: "assets/vela.png",
+      alt: "Label efficiency of frozen representations.",
+    },
+    {
+      venue: "ML4PS",
+      title: "BiC₄-NO",
+      subtitle: "Covariant neural operators",
+      author: "Sushmanth Reddy Mereddy et al.",
+      figure: "assets/bic4-no.png",
+      alt: "Examples of reconstructed lensing fields.",
+    },
+    {
+      venue: "ML4PS",
+      title: "What pooling discards\nin Darcy flow",
+      author: "Paras Balani et al.",
+      figure: "assets/darcy-flow.png",
+      alt: "A qualitative comparison of Darcy-flow predictions.",
+    },
+    {
+      venue: "AAAI Fall Symposium",
+      title: "Quantum–classical\nlens classification",
+      subtitle: "D₄-equivariant learning",
+      author: "Sushmanth Reddy Mereddy et al.",
+      figure: "assets/quantum-classical.png",
+      alt: "Circuit diagram of the decomposed quantum head.",
+    },
+    {
+      venue: "AAAI Fall Symposium",
+      title: "DLens",
+      subtitle: "Closed-loop scientific agents",
+      author: "Aatmaj Amol Salunke et al.",
+      figure: "assets/dlens.png",
+      alt: "Confusion matrix for the model found by DLens.",
+    },
+    {
+      venue: "AAAI AI2ASE 2027 · Accepted",
+      title: "PhysLensDiff",
+      subtitle: "physics-informed lens simulation",
+      author: "Bryan Chen et al.",
+      figure: "assets/physlensdiff.png",
+      alt: "Three simulator images above their deflection-field reconstructions.",
+    },
+  ],
+};

@@ -127,6 +127,8 @@ Website panels use restrained corners. Venue cards are 4px, the event spotlight 
 
 ### Research roundup poster
 
+Use the [editable 2026 poster templates and render instructions](design/posters/2026/README.md) when the featured papers or lower grid change.
+
 Design at **1080 × 1350** (4∶5) and export a **2160 × 2700 PNG**. Use a forest ground `#102D2C`, ivory paper tiles `#F3F4EB`, and mint `#9FE2BB` for the year and mark. The working layout with a featured paper uses 38px side margins, 28px at the top, 24px at the bottom and 10px between tiles. Place the DeepLense lockup at upper left. Put the relevant partner marks at upper right. For the GSoC treatment, use the full-color horizontal PNG with transparency so the forest shows through.
 
 Use three columns for the nine regular papers. Lead each tile with the venue in 15px sans. Follow with the short title in 33px Instrument Serif, an optional subject line, a figure or table from the manuscript, and the first author credit in 16px sans. Keep meaningful axes, legends, units and aspect ratios intact. A subtitle can say “physics-informed lens simulation” while the publication record retains the full PhysLensDiff title. In the 2026 edition the RPS and DiffuLM tiles come first, followed by ML4PS and then AAAI. Use the venue's actual relationship to the conference in publication copy.

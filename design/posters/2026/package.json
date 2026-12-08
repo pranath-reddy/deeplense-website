@@ -1,0 +1,13 @@
+{
+  "name": "deeplense-2026-research-posters",
+  "private": true,
+  "scripts": {
+    "render": "node render.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

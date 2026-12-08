@@ -6,7 +6,7 @@ The public website for [DeepLense](https://deeplense.org), an open-source resear
 
 **Live site:** [https://deeplense.org](https://deeplense.org)
 
-For website changes and publication graphics, start with the [DeepLense design guide](DESIGN.md). It includes theme colors, typography, component examples, and the research poster layout.
+For website changes and publication graphics, start with the [DeepLense design guide](DESIGN.md). It includes theme colors, typography, component examples, and the research poster layout. The [editable poster templates and PNG renderer](design/posters/2026/README.md) support one or two featured papers.
 
 ## Architecture
 
