@@ -1,3 +1,33 @@
+/* Match the line breaks and vertical metrics of the two opening headlines
+   while Instrument Serif decodes. Recheck the widths if the copy changes. */
+@font-face {
+  font-family: "Discovery Fallback";
+  src: local("Georgia"), local("Roboto"), local("Liberation Sans");
+  size-adjust: 75.325%;
+  ascent-override: 131.43%;
+  descent-override: 41.155%;
+  line-gap-override: 0%;
+}
+
+.opening h1 em {
+  --serif: "Instrument Serif", "Discovery Fallback", Georgia, serif;
+  /* Give the serif line its own baseline, independent of the sans-serif line. */
+  display: block;
+}
+
+@font-face {
+  font-family: "Symposium Fallback";
+  src: local("Georgia"), local("Roboto"), local("Liberation Sans");
+  size-adjust: 73.1%;
+  ascent-override: 135.43%;
+  descent-override: 42.41%;
+  line-gap-override: 0%;
+}
+
+.symposium-note h2 {
+  --serif: "Instrument Serif", "Symposium Fallback", Georgia, serif;
+}
+
 .lab-showcase {
   --showcase-height: clamp(480px, 63svh, 630px);
   --hero-inset: clamp(28px, 5vw, 72px);
