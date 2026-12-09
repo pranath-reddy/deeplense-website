@@ -1,6 +1,6 @@
 # 2026 research roundup posters
 
-The one-paper layout places a 397px featured square beside the edition title. The two-paper layout uses two equal 364px squares. Both share the same nine-paper grid, partner marks and 4∶5 canvas. The featured squares currently say “Decision pending.”
+The one-paper layout places a 397px featured square beside the edition title. The two-paper layout uses two equal 364px squares. Both 4∶5 layouts use the website’s palette, with a deep navy background, lavender featured squares and ice-blue accents. They share a nine-paper grid, the Google Summer of Code logo and the ML4SCI footer. The featured squares currently say “Decision pending.”
 
 ## Update after the decisions
 

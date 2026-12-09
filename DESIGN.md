@@ -13,9 +13,6 @@ colors:
   accent-ink: "#554892"
   ice-blue: "#ABC9F6"
   label-on-navy: "#DCD5FF"
-  poster-forest: "#102D2C"
-  poster-paper: "#F3F4EB"
-  poster-feature: "#B1E4C6"
 typography:
   headline:
     fontFamily: "Instrument Serif, Georgia, serif"
@@ -91,7 +88,7 @@ The component examples in the frontmatter use light mode. On the web, choose the
 | `--label-on-navy` | `#DCD5FF` | `#DCD5FF` | Small labels on deep surfaces and the dark-mode publication link |
 | `--line` | `rgba(20,33,62,.16)` | `rgba(246,246,255,.15)` | Thin dividers and card edges |
 
-Navy anchors the website. Use lavender for actions on navy and ice blue for the linework beside them. Keep scientific color scales and partner identities intact. The 2026 poster templates use their own forest and ivory palette.
+The website and [research roundup posters](#research-roundup-poster) share a navy and lavender palette. Use lavender for actions on navy and ice blue for the linework beside them. Keep scientific color scales and partner identities intact.
 
 ## Typography
 
@@ -137,13 +134,17 @@ To rebuild the [Webb relief](design/render-relief.py) and its inline previews to
 
 Use the [editable 2026 poster templates and render instructions](design/posters/2026/README.md) when the featured papers or lower grid change.
 
-Design at **1080 × 1350** (4∶5) and export a **2160 × 2700 PNG**. Use a forest ground `#102D2C`, ivory paper tiles `#F3F4EB`, and mint `#9FE2BB` for the year and mark. The working layout with a featured paper uses 38px side margins, 28px at the top, 24px at the bottom and 10px between tiles. Place the DeepLense lockup at upper left. Put the relevant partner marks at upper right. For the GSoC treatment, use the full-color horizontal PNG with transparency so the forest shows through.
+Design at **1080 × 1350** (4∶5) and export a **2160 × 2700 PNG**. Both layouts use 38px side margins, 28px at the top, 19px at the bottom and 10px between regular tiles.
+
+Use navy `#14213E` for the background, paper titles and author credits, off-white `#F6F6FF` for the heading and wordmark, and ice blue `#ABC9F6` for the DeepLense mark, year and research URL. Set the nine paper tiles on `#F5F5FA` and reserve lavender `#CDC6EF` for the featured squares.
+
+Place the DeepLense lockup at upper left and the transparent, full-color Google Summer of Code PNG at upper right. Set “Machine Learning for Science (ML4SCI)” at lower left and “deeplense.org/research” at lower right.
 
 Use three columns for the nine regular papers. Lead each tile with the venue in 15px sans. Follow with the short title in 33px Instrument Serif, an optional subject line, a figure or table from the manuscript, and the first author credit in 16px sans. Keep meaningful axes, legends, units and aspect ratios intact. A subtitle can say “physics-informed lens simulation” while the publication record retains the full PhysLensDiff title. In the 2026 edition the RPS and DiffuLM tiles come first, followed by ML4PS and then AAAI. Use the venue's actual relationship to the conference in publication copy.
 
 ![Nine paper tiles from the 2026 roundup. Each has a venue, serif title, research figure or table, and author credit.](design/paper-grid.webp)
 
-For one featured main-track paper, reserve a larger mint square above the grid (`#B1E4C6`, 397px in the working layout). For two, use equal 364px squares with equal title weight. A local planning proof can label a square “Decision pending.” Use confirmed titles, author credits and venue status in a public export.
+For one featured main-track paper, place a 397px square beside the edition title. For two, use two 364px squares with equal title weight. A local planning proof can label a square “Decision pending.” Use confirmed titles, author credits and venue status in a public export.
 
 ## Do's and Don'ts
 

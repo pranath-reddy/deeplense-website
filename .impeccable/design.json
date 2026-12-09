@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T15:23:42Z",
+  "generatedAt": "2026-12-09T15:44:57Z",
   "title": "Design System: DeepLense",
   "extensions": {
     "typographyMeta": {
@@ -217,48 +217,6 @@
           "oklch(72% 0.0576 292.8)",
           "oklch(84% 0.0576 292.8)",
           "oklch(95% 0.0576 292.8)"
-        ]
-      },
-      "poster-forest": {
-        "role": "neutral",
-        "displayName": "Poster forest",
-        "tonalRamp": [
-          "oklch(15% 0.0348 192.3)",
-          "oklch(26% 0.0348 192.3)",
-          "oklch(38% 0.0348 192.3)",
-          "oklch(49% 0.0348 192.3)",
-          "oklch(61% 0.0348 192.3)",
-          "oklch(72% 0.0348 192.3)",
-          "oklch(84% 0.0348 192.3)",
-          "oklch(95% 0.0348 192.3)"
-        ]
-      },
-      "poster-paper": {
-        "role": "neutral",
-        "displayName": "Poster paper",
-        "tonalRamp": [
-          "oklch(15% 0.0119 111.8)",
-          "oklch(26% 0.0119 111.8)",
-          "oklch(38% 0.0119 111.8)",
-          "oklch(49% 0.0119 111.8)",
-          "oklch(61% 0.0119 111.8)",
-          "oklch(72% 0.0119 111.8)",
-          "oklch(84% 0.0119 111.8)",
-          "oklch(95% 0.0119 111.8)"
-        ]
-      },
-      "poster-feature": {
-        "role": "accent",
-        "displayName": "Poster feature",
-        "tonalRamp": [
-          "oklch(15% 0.0669 158.8)",
-          "oklch(26% 0.0669 158.8)",
-          "oklch(38% 0.0669 158.8)",
-          "oklch(49% 0.0669 158.8)",
-          "oklch(61% 0.0669 158.8)",
-          "oklch(72% 0.0669 158.8)",
-          "oklch(84% 0.0669 158.8)",
-          "oklch(95% 0.0669 158.8)"
         ]
       }
     }

@@ -1,8 +1,9 @@
 :root {
-  --forest: #102d2c;
-  --ivory: #f3f4eb;
-  --mint: #9fe2bb;
-  --feature: #b1e4c6;
+  --deep-navy: #14213e;
+  --paper: #f5f5fa;
+  --ice-blue: #abc9f6;
+  --lavender: #cdc6ef;
+  --ink-dark: #f6f6ff;
   --display: "Instrument Serif", Georgia, serif;
 }
 
@@ -10,8 +11,8 @@
 
 body {
   margin: 0;
-  color: #edf3e9;
-  background: var(--forest);
+  color: var(--ink-dark);
+  background: var(--deep-navy);
   font: 16px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
 }
 
@@ -20,11 +21,11 @@ body {
   flex-direction: column;
   width: 1080px;
   height: 1350px;
-  padding: 28px 38px 24px;
-  background: var(--forest);
+  padding: 28px 38px 19px;
+  background: var(--deep-navy);
 }
 
-.mast, .brand, .partners, .program, footer {
+.mast, .brand, footer {
   display: flex;
   align-items: center;
 }
@@ -32,7 +33,7 @@ body {
 .mast {
   justify-content: space-between;
   padding-bottom: 13px;
-  border-bottom: 1px solid #628278;
+  border-bottom: 1px solid #566786;
 }
 
 .brand {
@@ -42,19 +43,8 @@ body {
   letter-spacing: -1.2px;
 }
 
-.brand svg { width: 32px; height: 32px; color: var(--mint); }
-.partners { gap: 18px; }
-
-.group {
-  padding-right: 18px;
-  border-right: 1px solid #64877d;
-  color: #c1d2c7;
-  font-size: 19px;
-  line-height: 25px;
-}
-
-.program { padding: 5px 10px; }
-.program img { display: block; width: auto; height: 33px; }
+.brand svg { width: 32px; height: 32px; color: var(--ice-blue); }
+.program { height: 43px; padding-block: 5px; filter: brightness(1.2); }
 
 .lead {
   display: flex;
@@ -69,7 +59,7 @@ body {
 .year {
   display: block;
   margin-bottom: 18px;
-  color: var(--mint);
+  color: var(--ice-blue);
   font: 400 69px/.96 var(--display);
   letter-spacing: -2.2px;
 }
@@ -88,8 +78,8 @@ h1 {
   width: 397px;
   height: 397px;
   padding: 31px;
-  background: var(--feature);
-  color: var(--forest);
+  background: var(--lavender);
+  color: var(--deep-navy);
   overflow-wrap: anywhere;
 }
 
@@ -116,7 +106,7 @@ h1 {
 .status {
   flex: none;
   padding-top: 14px;
-  border-top: 1.5px solid #679381;
+  border-top: 1.5px solid #8e87b4;
   font-size: 20px;
   font-weight: 600;
 }
@@ -148,14 +138,14 @@ h1 {
   min-width: 0;
   min-height: 0;
   padding: 12px 16px 11px;
-  background: var(--ivory);
-  color: var(--forest);
+  background: var(--paper);
+  color: var(--deep-navy);
 }
 
 .venue {
   display: flex;
   align-items: center;
-  color: #396355;
+  color: #515785;
   font-size: 15px;
   line-height: 17px;
   font-weight: 650;
@@ -173,7 +163,7 @@ h1 {
 
 .card-title p {
   margin: 3px 0 0;
-  color: #42584e;
+  color: #47536a;
   font-size: 16px;
   font-weight: 475;
   line-height: 1.2;
@@ -201,7 +191,7 @@ h1 {
 .author {
   margin: 0;
   padding-top: 6px;
-  border-top: 1px solid #bdc9bc;
+  border-top: 1px solid #c7cbdb;
   font-size: 16px;
   line-height: 18px;
   font-weight: 540;
@@ -210,9 +200,9 @@ h1 {
 
 footer {
   justify-content: space-between;
-  padding-top: 14px;
-  color: #d9e6db;
+  padding-top: 19px;
+  color: #d8dff1;
   font-size: 18px;
 }
 
-footer b { color: var(--mint); font-weight: 600; }
+footer b { color: var(--ice-blue); font-weight: 600; }
