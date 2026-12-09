@@ -69,6 +69,9 @@
       };
     }
 
+    const mark = document.querySelector('.home-page .footer-brand .brand-mark');
+    const stopMark = mark && !seen.has(mark) ? watchFooterMark(mark) : null;
+
     // Switching projects changes the content in place. Keep focus on the radio controls.
     const picker = main.querySelector('.hero-switch');
     context.add('showProject', event => {
@@ -80,6 +83,7 @@
     picker?.addEventListener('change', context.showProject);
 
     return () => {
+      stopMark?.();
       stopDiagram?.();
       observer.disconnect();
       for (const target of targets) target.classList.remove('playing');
@@ -87,4 +91,125 @@
       picker?.removeEventListener('change', context.showProject);
     };
   });
+
+  function watchFooterMark(mark) {
+    let delay, frame, restore;
+    const observer = new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
+      if (seen.has(mark)) {
+        if (!entry.isIntersecting) stop();
+        return;
+      }
+      if (entry.intersectionRatio < 0.9) return;
+      seen.add(mark);
+      document.addEventListener('visibilitychange', onVisibility);
+      delay = setTimeout(play, location.hash === '#footer' ? 680 : 120);
+    }, { threshold: [0, 0.9] });
+    observer.observe(mark);
+    return stop;
+
+    function onVisibility() {
+      if (document.hidden) stop();
+    }
+
+    function stop() {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      clearTimeout(delay);
+      cancelAnimationFrame(frame);
+      restore?.();
+      restore = null;
+    }
+
+    function play() {
+      if (document.hidden) return stop();
+      const arcs = [...mark.querySelectorAll('path')];
+      const point = mark.querySelector('circle + circle');
+      const radius = point.getAttribute('r');
+      const paths = arcs.map(arc => arc.getAttribute('d'));
+      const shapes = paths.map(prepareArc);
+      restore = () => {
+        arcs.forEach((arc, i) => {
+          arc.setAttribute('d', paths[i]);
+          arc.removeAttribute('fill');
+        });
+        point.setAttribute('r', radius);
+        point.removeAttribute('fill');
+      };
+
+      // Compress the GIF's 2320ms of motion into one 1600ms pass, without the hold.
+      const start = performance.now();
+      const tint = amount => 'color-mix(in srgb, currentColor, var(--accent-ink) ' + (amount * 90).toFixed(1) + '%)';
+      function tick(now) {
+        const ms = (now - start) * 1.45;
+        if (ms >= 2320) return stop();
+        arcs.forEach((arc, i) => {
+          const t = ms - i * 80;
+          if (t <= 0 || t >= 1960) {
+            arc.setAttribute('d', paths[i]);
+            arc.removeAttribute('fill');
+            return;
+          }
+          const focus = glide(t / 800);
+          const spread = 0.81 * (1 - focus) + glide((t - 760) / 840);
+          const blend = 1 - focus + glide((t - 1240) / 720);
+          arc.setAttribute('d', shapes[i](spread, blend));
+          arc.setAttribute('fill', tint(glide((t - 80) / 720) * (1 - glide((t - 1040) / 720))));
+        });
+        const pulse = glide((ms - 1410) / 450) * (1 - glide((ms - 1860) / 460));
+        point.setAttribute('r', (+radius + 0.31 * pulse).toFixed(3));
+        point.setAttribute('fill', tint(pulse));
+        frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  // Match the logo animation's cubic-bezier(.77, 0, .175, 1).
+  function glide(t) {
+    if (t <= 0 || t >= 1) return Math.min(1, Math.max(0, t));
+    let low = 0, high = 1;
+    for (let i = 0; i < 16; i++) {
+      const u = (low + high) / 2;
+      const x = 3 * (1 - u) * u * (0.77 * (1 - u) + 0.175 * u) + u ** 3;
+      if (x < t) low = u;
+      else high = u;
+    }
+    const u = (low + high) / 2;
+    return u * u * (3 - 2 * u);
+  }
+
+  // Each tapered outline is an M followed by cubic segments and Z. Sample both
+  // edges once at playback, then bend each point source back into that outline.
+  function prepareArc(path, index) {
+    const { sin, cos, PI } = Math;
+    const coords = path.match(/-?[\d.]+/g).map(Number);
+    const segments = (coords.length - 2) / 6;
+    const side = index ? -1 : 1;
+    const center = PI * (index ? 0.445 : -0.55);
+    const width = index ? 1.32 : 1.57;
+    const radius = index ? 7.02 : 7.58;
+    const samples = Array.from({ length: 48 }, (_, i) => {
+      const position = segments * i / 48;
+      const offset = 6 * Math.floor(position);
+      const t = position % 1, s = 1 - t;
+      const cubic = j => s ** 3 * coords[j] + 3 * s * s * t * coords[j + 2] +
+        3 * s * t * t * coords[j + 4] + t ** 3 * coords[j + 6];
+      const angle = PI * Math.min(i, 48 - i) / 24;
+      return { x: cubic(offset), y: cubic(offset + 1), edge: i <= 24 ? side : -side,
+        along: -side * cos(angle), taper: sin(angle) };
+    });
+    return (spread, blend) => {
+      const points = samples.map(({ x, y, edge, along, taper }) => {
+        const a = center + width * spread * along;
+        const thick = (1.38 - 0.46 * spread) * taper * (1 + (taper - 1) * spread);
+        const r = radius + edge * thick;
+        const tangent = along * 1.38 * (1 - spread);
+        const px = 14 + cos(a) * r - sin(a) * tangent;
+        const py = 14 + sin(a) * r + cos(a) * tangent;
+        return (px + (x - px) * blend).toFixed(3) + ' ' + (py + (y - py) * blend).toFixed(3);
+      });
+      return 'M' + points.join('L') + 'Z';
+    };
+  }
 })();

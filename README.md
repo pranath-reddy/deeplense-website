@@ -131,6 +131,8 @@ Reusable DeepLense logo files are stored in `dist/assets/`:
 
 All four files use a transparent background and the website's navy (`#14213e`). The website uses ice blue (`#abc9f6`) for the mark in dark mode. Prefer SVG for websites, documents, and large-format output. Use PNG when an application does not support SVG.
 
+For presentations, download the [animated logo](dist/assets/deeplense-logo.gif) (960 × 256) or the [animated mark](dist/assets/deeplense-mark.gif) (400 × 400). Both GIFs loop every 4.4 seconds on a navy background. The homepage animates its inline SVG without loading either GIF.
+
 For print on white or light backgrounds, use the [navy poster logo](dist/assets/deeplense-logo-navy-poster.png). This transparent 4800 × 1080 PNG has a heavier ring and lettering and prints at 16 × 3.6 inches at 300 ppi.
 
 The [browser favicon](dist/assets/favicon.svg) and [Hugging Face avatar](dist/assets/deeplense-huggingface.svg) use slightly thicker arcs on navy. Upload the [1024 × 1024 avatar PNG](dist/assets/deeplense-huggingface.png) to the DeepLense organization profile. See the [design guide](DESIGN.md#shapes) for sizing and padding.

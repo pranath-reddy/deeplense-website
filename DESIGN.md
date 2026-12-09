@@ -118,6 +118,8 @@ The [DeepLense mark](dist/assets/deeplense-mark.svg) has **two tapered arcs insi
 
 The [horizontal lockup](dist/assets/deeplense-logo.svg) pairs the mark with **DeepLense** in bold sans serif. Keep the final e. On the website, use a 24px mark in the navigation and a 28px mark in the footer, each with a 10px gap to the wordmark. Use navy (`#14213E`) on light surfaces and ice blue (`#ABC9F6`) on dark surfaces.
 
+**Animated logo.** In the homepage footer, the two arcs contract into points and stretch back into place. The dot on the rim briefly brightens. Play once over 1.6 seconds when the mark enters view. Keep the ring and wordmark still, and show the original SVG when reduced motion is enabled. Keep the navigation and favicon static. For presentations, use the [horizontal GIF](dist/assets/deeplense-logo.gif) or [mark GIF](dist/assets/deeplense-mark.gif). Both loop every 4.4 seconds on navy.
+
 **Printed posters.** Use the [navy poster logo](dist/assets/deeplense-logo-navy-poster.png) on light backgrounds. The heavier ring and lettering help the name read at a distance. The transparent PNG is 4800 × 1080 pixels. Scale it proportionally and allow up to 16 inches of width for 300 ppi.
 
 The [browser favicon](dist/assets/favicon.svg) and [Hugging Face avatar](dist/assets/deeplense-huggingface.svg) use slightly thicker arcs to keep both visible at small sizes. The favicon has rounded corners. The avatar has extra padding and a solid navy square so Hugging Face can apply its own rounding. Upload the [1024 × 1024 PNG](dist/assets/deeplense-huggingface.png) and check it at 80px in the profile header and 14px beside a repository name. The homepage link uses the [Hugging Face icon](dist/assets/hugging-face.svg).
