@@ -116,6 +116,8 @@ Use surface color and thin rules to separate content. The floating navigation is
 
 Use the existing **ring, open inner arc and single point** for the lab mark. The point sits at the upper right. Spell the name **DeepLense**, including the final e. The horizontal lockup pairs it with a bold sans “DeepLense.” On the site the mark is 24px in the nav and 28px in the footer, with a 10px wordmark gap. Use navy on light surfaces and the site's ice-blue mark (`#ABC9F6`) on dark. Use the dedicated small-size favicon for browser tabs. [Mark](dist/assets/deeplense-mark.svg) · [Wordmark lockup](dist/assets/deeplense-logo.svg) · [Favicon](dist/assets/favicon.svg)
 
+**Hugging Face organization avatar.** Upload the [1024 × 1024 PNG](dist/assets/deeplense-huggingface.png). The [editable SVG](dist/assets/deeplense-huggingface.svg) gives the favicon’s ice-blue rings (`#ABC9F6`) extra space on a solid navy square (`#14213E`). Keep the corners square so Hugging Face can apply its own rounding. Check the mark at 80px in the profile header and 14px beside a repository name. The homepage link uses the [Hugging Face icon](dist/assets/hugging-face.svg).
+
 Website panels use restrained corners. Venue cards are 4px, the event spotlight is 6px, and the shared panel radius is 8px. Action pills and the floating nav are fully rounded. Poster tiles have square corners so rows read as a single sheet.
 
 ## Components

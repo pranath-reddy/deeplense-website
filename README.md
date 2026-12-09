@@ -131,6 +131,8 @@ Reusable DeepLense logo files are stored in `dist/assets/`:
 
 All four files use a transparent background and the website's navy (`#14213e`). The website uses ice blue (`#abc9f6`) for the mark in dark mode. Prefer SVG for websites, documents, and large-format output. Use PNG when an application does not support SVG.
 
+For the DeepLense organization on Hugging Face, use the [1024 × 1024 avatar PNG](dist/assets/deeplense-huggingface.png). Its [SVG source](dist/assets/deeplense-huggingface.svg) includes the navy background. See the [design guide](DESIGN.md#shapes) for sizing and padding.
+
 ## Quality checklist
 
 Before publishing:
