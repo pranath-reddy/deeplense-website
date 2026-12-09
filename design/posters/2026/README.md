@@ -8,7 +8,7 @@ The one-paper layout places a 397px featured square beside the edition title. Th
 2. For changes to the lower grid, edit the `papers` list once. Its order is the reading order for both posters. Use plain text, with `\n` for an intentional title break, and place replacement figure crops in [assets](assets/).
 3. Check the exported PNG at feed size. For long paper titles, use a recognizable short display title and put the lead author's name in the author field. Check the venue, status, names and scientific figure against the manuscript.
 
-The page structure is in [poster.html](poster.html). The shared grid and the two featured layouts are in [poster.css](poster.css). The typeface comes from the website's [Instrument Serif files](../../../dist/assets/fonts/).
+Both layouts share the header in [poster.html](poster.html). Its inline SVG uses the [DeepLense paired arcs](../../../dist/assets/deeplense-mark.svg) in ice blue on navy. The grid and featured layouts are in [poster.css](poster.css). The typeface comes from the website's [Instrument Serif files](../../../dist/assets/fonts/).
 
 ## Render
 

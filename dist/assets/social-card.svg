@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
   <title id="title">DeepLense | Machine Learning for Strong Gravitational Lensing</title>
-  <desc id="desc">DeepLense brand card with lensing rings and the statement Machine learning for strong gravitational lensing.</desc>
+  <desc id="desc">DeepLense brand card with the paired-arcs mark and the statement Machine learning for strong gravitational lensing.</desc>
   <rect width="1200" height="630" fill="#f5f5fa"/>
   <path d="M0 525C240 430 420 660 690 515S1040 300 1200 385V630H0Z" fill="#e3e6f5"/>
   <g fill="none" stroke="#14213e" opacity=".14">
@@ -14,7 +14,10 @@
   <circle cx="1062" cy="136" r="5" fill="#cdc6ef"/>
   <g transform="translate(72 62)" fill="none" stroke="#14213e">
     <circle cx="34" cy="34" r="31" stroke-width="5"/>
-    <path d="M51.5 38.1A18 18 0 1 1 38.1 16.5" stroke-width="2.8"/>
+    <g fill="#14213e" stroke="none" transform="translate(.4 .4) scale(2.4) rotate(-32 14 14)">
+      <path d="M4.6 14C5 8.7 8.9 5.6 14 5.6C18 5.6 21.3 7.9 22 11.5C19.9 8.8 17 7.4 13.7 7.7C9.9 8 6.8 10 4.6 14Z"/>
+      <path d="M8.3 18.2C12.2 20.9 18.4 20.8 22.5 15.7C21.3 22.5 12.1 24.1 8.3 18.2Z"/>
+    </g>
     <circle cx="57.6" cy="15" r="6" fill="#14213e" stroke="none"/>
   </g>
   <text x="156" y="108" fill="#14213e" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="-1.6">DeepLense</text>

@@ -124,14 +124,14 @@ When changing CSS or JavaScript, increment the version consistently in `index.ht
 
 Reusable DeepLense logo files are stored in `dist/assets/`:
 
-- `deeplense-mark.svg` — standalone vector mark
+- [`deeplense-mark.svg`](dist/assets/deeplense-mark.svg) — two tapered arcs inside a ring with a point on the upper-right rim
 - `deeplense-mark.png` — standalone mark at 1024 × 1024 pixels
 - `deeplense-logo.svg` — horizontal vector mark and wordmark
 - `deeplense-logo.png` — horizontal lockup at 2800 × 800 pixels
 
 All four files use a transparent background and the website's navy (`#14213e`). The website uses ice blue (`#abc9f6`) for the mark in dark mode. Prefer SVG for websites, documents, and large-format output. Use PNG when an application does not support SVG.
 
-For the DeepLense organization on Hugging Face, use the [1024 × 1024 avatar PNG](dist/assets/deeplense-huggingface.png). Its [SVG source](dist/assets/deeplense-huggingface.svg) includes the navy background. See the [design guide](DESIGN.md#shapes) for sizing and padding.
+The [browser favicon](dist/assets/favicon.svg) and [Hugging Face avatar](dist/assets/deeplense-huggingface.svg) use slightly thicker arcs on navy. Upload the [1024 × 1024 avatar PNG](dist/assets/deeplense-huggingface.png) to the DeepLense organization profile. See the [design guide](DESIGN.md#shapes) for sizing and padding.
 
 ## Quality checklist
 

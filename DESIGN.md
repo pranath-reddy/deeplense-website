@@ -114,9 +114,11 @@ Use surface color and thin rules to separate content. The floating navigation is
 
 ## Shapes
 
-Use the existing **ring, open inner arc and single point** for the lab mark. The point sits at the upper right. Spell the name **DeepLense**, including the final e. The horizontal lockup pairs it with a bold sans “DeepLense.” On the site the mark is 24px in the nav and 28px in the footer, with a 10px wordmark gap. Use navy on light surfaces and the site's ice-blue mark (`#ABC9F6`) on dark. Use the dedicated small-size favicon for browser tabs. [Mark](dist/assets/deeplense-mark.svg) · [Wordmark lockup](dist/assets/deeplense-logo.svg) · [Favicon](dist/assets/favicon.svg)
+The [DeepLense mark](dist/assets/deeplense-mark.svg) has **two tapered arcs inside a ring** and a single point on the upper-right rim. The arcs echo images formed by gravitational lensing. Keep the longer arc at upper left, the shorter one at lower right and both gaps open.
 
-**Hugging Face organization avatar.** Upload the [1024 × 1024 PNG](dist/assets/deeplense-huggingface.png). The [editable SVG](dist/assets/deeplense-huggingface.svg) gives the favicon’s ice-blue rings (`#ABC9F6`) extra space on a solid navy square (`#14213E`). Keep the corners square so Hugging Face can apply its own rounding. Check the mark at 80px in the profile header and 14px beside a repository name. The homepage link uses the [Hugging Face icon](dist/assets/hugging-face.svg).
+The [horizontal lockup](dist/assets/deeplense-logo.svg) pairs the mark with **DeepLense** in bold sans serif. Keep the final e. On the website, use a 24px mark in the navigation and a 28px mark in the footer, each with a 10px gap to the wordmark. Use navy (`#14213E`) on light surfaces and ice blue (`#ABC9F6`) on dark surfaces.
+
+The [browser favicon](dist/assets/favicon.svg) and [Hugging Face avatar](dist/assets/deeplense-huggingface.svg) use slightly thicker arcs to keep both visible at small sizes. The favicon has rounded corners. The avatar has extra padding and a solid navy square so Hugging Face can apply its own rounding. Upload the [1024 × 1024 PNG](dist/assets/deeplense-huggingface.png) and check it at 80px in the profile header and 14px beside a repository name. The homepage link uses the [Hugging Face icon](dist/assets/hugging-face.svg).
 
 Website panels use restrained corners. Venue cards are 4px, the event spotlight is 6px, and the shared panel radius is 8px. Action pills and the floating nav are fully rounded. Poster tiles have square corners so rows read as a single sheet.
 
@@ -140,7 +142,7 @@ Design at **1080 × 1350** (4∶5) and export a **2160 × 2700 PNG**. Both layou
 
 Use navy `#14213E` for the background, paper titles and author credits, off-white `#F6F6FF` for the heading and wordmark, and ice blue `#ABC9F6` for the DeepLense mark, year and research URL. Set the nine paper tiles on `#F5F5FA` and reserve lavender `#CDC6EF` for the featured squares.
 
-Place the DeepLense lockup at upper left and the transparent, full-color Google Summer of Code PNG at upper right. Set “Machine Learning for Science (ML4SCI)” at lower left and “deeplense.org/research” at lower right.
+Place the paired arcs and DeepLense wordmark at upper left and the transparent, full-color Google Summer of Code PNG at upper right. Set “Machine Learning for Science (ML4SCI)” at lower left and “deeplense.org/research” at lower right.
 
 Use three columns for the nine regular papers. Lead each tile with the venue in 15px sans. Follow with the short title in 33px Instrument Serif, an optional subject line, a figure or table from the manuscript, and the first author credit in 16px sans. Keep meaningful axes, legends, units and aspect ratios intact. A subtitle can say “physics-informed lens simulation” while the publication record retains the full PhysLensDiff title. In the 2026 edition the RPS and DiffuLM tiles come first, followed by ML4PS and then AAAI. Use the venue's actual relationship to the conference in publication copy.
 
