@@ -118,6 +118,8 @@ The [DeepLense mark](dist/assets/deeplense-mark.svg) has **two tapered arcs insi
 
 The [horizontal lockup](dist/assets/deeplense-logo.svg) pairs the mark with **DeepLense** in bold sans serif. Keep the final e. On the website, use a 24px mark in the navigation and a 28px mark in the footer, each with a 10px gap to the wordmark. Use navy (`#14213E`) on light surfaces and ice blue (`#ABC9F6`) on dark surfaces.
 
+**Printed posters.** Use the [navy poster logo](dist/assets/deeplense-logo-navy-poster.png) on light backgrounds. The heavier ring and lettering help the name read at a distance. The transparent PNG is 4800 × 1080 pixels. Scale it proportionally and allow up to 16 inches of width for 300 ppi.
+
 The [browser favicon](dist/assets/favicon.svg) and [Hugging Face avatar](dist/assets/deeplense-huggingface.svg) use slightly thicker arcs to keep both visible at small sizes. The favicon has rounded corners. The avatar has extra padding and a solid navy square so Hugging Face can apply its own rounding. Upload the [1024 × 1024 PNG](dist/assets/deeplense-huggingface.png) and check it at 80px in the profile header and 14px beside a repository name. The homepage link uses the [Hugging Face icon](dist/assets/hugging-face.svg).
 
 **ML4SCI project icon.** The [600 × 600 PNG](design/ml4sci/deeplense-stacked.png) stacks the paired arcs above the DeepLense wordmark on navy. At the 100px display size, the corners have a 7px radius. Preserve their transparency when exporting the [SVG source](design/ml4sci/deeplense-stacked.svg). When ML4SCI adds the 2027 GSoC project list, use a new filename for this icon so earlier lists retain their original image.
