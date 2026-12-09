@@ -69,8 +69,8 @@
       };
     }
 
-    const mark = document.querySelector('.home-page .footer-brand .brand-mark');
-    const stopMark = mark && !seen.has(mark) ? watchFooterMark(mark) : null;
+    const mark = document.querySelector('.footer-brand .brand-mark');
+    const stopMark = mark && watchFooterMark(mark);
 
     // Switching projects changes the content in place. Keep focus on the radio controls.
     const picker = main.querySelector('.hero-switch');
@@ -93,56 +93,59 @@
   });
 
   function watchFooterMark(mark) {
-    let delay, frame, restore;
+    const arcs = [...mark.querySelectorAll('path')];
+    const point = mark.querySelector('circle + circle');
+    const radius = point.getAttribute('r');
+    const paths = arcs.map(arc => arc.getAttribute('d'));
+    const tint = amount => 'color-mix(in srgb, currentColor, var(--accent-ink) ' + (amount * 90).toFixed(1) + '%)';
+    let inView = false, delay, frame, shapes;
     const observer = new IntersectionObserver(entries => {
       const entry = entries[entries.length - 1];
-      if (seen.has(mark)) {
-        if (!entry.isIntersecting) stop();
-        return;
-      }
-      if (entry.intersectionRatio < 0.9) return;
-      seen.add(mark);
-      document.addEventListener('visibilitychange', onVisibility);
-      delay = setTimeout(play, location.hash === '#footer' ? 680 : 120);
-    }, { threshold: [0, 0.9] });
+      const visible = entry.isIntersecting && entry.intersectionRatio >= 0.9;
+      if (inView === visible) return;
+      inView = visible;
+      update();
+    }, { threshold: 0.9 });
     observer.observe(mark);
-    return stop;
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', update);
+      stop();
+    };
 
-    function onVisibility() {
-      if (document.hidden) stop();
+    function update() {
+      stop();
+      if (inView && !document.hidden) {
+        delay = setTimeout(play, location.hash === '#footer' ? 680 : 120);
+      }
     }
 
     function stop() {
-      observer.disconnect();
-      document.removeEventListener('visibilitychange', onVisibility);
       clearTimeout(delay);
+      if (frame === undefined) return;
       cancelAnimationFrame(frame);
-      restore?.();
-      restore = null;
+      frame = undefined;
+      arcs.forEach((arc, i) => {
+        arc.setAttribute('d', paths[i]);
+        arc.removeAttribute('fill');
+      });
+      point.setAttribute('r', radius);
+      point.removeAttribute('fill');
     }
 
     function play() {
-      if (document.hidden) return stop();
-      const arcs = [...mark.querySelectorAll('path')];
-      const point = mark.querySelector('circle + circle');
-      const radius = point.getAttribute('r');
-      const paths = arcs.map(arc => arc.getAttribute('d'));
-      const shapes = paths.map(prepareArc);
-      restore = () => {
-        arcs.forEach((arc, i) => {
-          arc.setAttribute('d', paths[i]);
-          arc.removeAttribute('fill');
-        });
-        point.setAttribute('r', radius);
-        point.removeAttribute('fill');
-      };
-
-      // Compress the GIF's 2320ms of motion into one 1600ms pass, without the hold.
+      if (!inView || document.hidden) return;
+      shapes ??= paths.map(prepareArc);
       const start = performance.now();
-      const tint = amount => 'color-mix(in srgb, currentColor, var(--accent-ink) ' + (amount * 90).toFixed(1) + '%)';
       function tick(now) {
         const ms = (now - start) * 1.45;
-        if (ms >= 2320) return stop();
+        if (ms >= 2320) {
+          // Keep the GIF's 4.4s cadence. No frames run during the 2.8s hold.
+          stop();
+          delay = setTimeout(play, 2800);
+          return;
+        }
         arcs.forEach((arc, i) => {
           const t = ms - i * 80;
           if (t <= 0 || t >= 1960) {

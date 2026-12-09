@@ -118,7 +118,7 @@ The [DeepLense mark](dist/assets/deeplense-mark.svg) has **two tapered arcs insi
 
 The [horizontal lockup](dist/assets/deeplense-logo.svg) pairs the mark with **DeepLense** in bold sans serif. Keep the final e. On the website, use a 24px mark in the navigation and a 28px mark in the footer, each with a 10px gap to the wordmark. Use navy (`#14213E`) on light surfaces and ice blue (`#ABC9F6`) on dark surfaces.
 
-**Animated logo.** In the homepage footer, the two arcs contract into points and stretch back into place. The dot on the rim briefly brightens. Play once over 1.6 seconds when the mark enters view. Keep the ring and wordmark still, and show the original SVG when reduced motion is enabled. Keep the navigation and favicon static. For presentations, use the [horizontal GIF](dist/assets/deeplense-logo.gif) or [mark GIF](dist/assets/deeplense-mark.gif). Both loop every 4.4 seconds on navy.
+**Animated logo.** In every site footer, the two arcs contract into points and stretch back into place. The dot on the rim briefly brightens. While the mark is in view, alternate 1.6 seconds of motion with 2.8 seconds at rest. Stop when the mark leaves view or the tab is hidden. Keep the ring and wordmark still, and show the original SVG when reduced motion is enabled. Keep the navigation and favicon static. For presentations, use the [horizontal GIF](dist/assets/deeplense-logo.gif) or [mark GIF](dist/assets/deeplense-mark.gif). Both loop every 4.4 seconds on navy.
 
 **Printed posters.** Use the [navy poster logo](dist/assets/deeplense-logo-navy-poster.png) on light backgrounds. The heavier ring and lettering help the name read at a distance. The transparent PNG is 4800 × 1080 pixels. Scale it proportionally and allow up to 16 inches of width for 300 ppi.
 
