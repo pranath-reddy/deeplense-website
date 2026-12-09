@@ -124,7 +124,9 @@ The [horizontal lockup](dist/assets/deeplense-logo.svg) pairs the mark with **De
 
 The [browser favicon](dist/assets/favicon.svg) and [Hugging Face avatar](dist/assets/deeplense-huggingface.svg) use slightly thicker arcs to keep both visible at small sizes. The favicon has rounded corners. The avatar has extra padding and a solid navy square so Hugging Face can apply its own rounding. Upload the [1024 × 1024 PNG](dist/assets/deeplense-huggingface.png) and check it at 80px in the profile header and 14px beside a repository name. The homepage link uses the [Hugging Face icon](dist/assets/hugging-face.svg).
 
-**ML4SCI project icon.** The [600 × 600 PNG](design/ml4sci/deeplense-stacked.png) stacks the paired arcs above the DeepLense wordmark on navy. At the 100px display size, the corners have a 7px radius. Preserve their transparency when exporting the [SVG source](design/ml4sci/deeplense-stacked.svg). When ML4SCI adds the 2027 GSoC project list, use a new filename for this icon so earlier lists retain their original image.
+**ML4SCI project icon.** When ML4SCI adds the 2027 GSoC project list, use the [animated WebP](design/ml4sci/deeplense-stacked.webp) for its smooth, transparent corners. Keep the [GIF](design/ml4sci/deeplense-stacked.gif) as an alternative. Both are 300 × 300 pixels and loop every six seconds. The paired arcs and rim point animate above a stationary DeepLense wordmark on navy. Use a new filename on ML4SCI so earlier lists retain their original image.
+
+Display the icon at 100px wide with a 7px corner radius. Preserve the transparent corners when exporting from the [SVG source](design/ml4sci/deeplense-stacked.svg). Use the [600 × 600 PNG](design/ml4sci/deeplense-stacked.png) for a static version.
 
 Website panels use restrained corners. Venue cards are 4px, the event spotlight is 6px, and the shared panel radius is 8px. Action pills and the floating nav are fully rounded. Poster tiles have square corners so rows read as a single sheet.
 
