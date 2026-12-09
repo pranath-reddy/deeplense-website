@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <title>DeepLense</title>
-  <rect width="32" height="32" rx="8" fill="#102d2c"/>
-  <g fill="none" stroke="#8fddb8">
+  <rect width="32" height="32" rx="8" fill="#14213e"/>
+  <g fill="none" stroke="#abc9f6">
     <circle cx="16" cy="16" r="12" stroke-width="2.4"/>
     <path d="M22.6 17.5a6.75 6.75 0 1 1-5.1-8.1" stroke-width="1.8" stroke-linecap="round"/>
   </g>
-  <circle cx="25.3" cy="8.5" r="2.8" fill="#8fddb8"/>
+  <circle cx="25.3" cy="8.5" r="2.8" fill="#abc9f6"/>
 </svg>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T07:36:29Z",
+  "generatedAt": "2026-12-09T15:23:42Z",
   "title": "Design System: DeepLense",
   "extensions": {
     "typographyMeta": {
@@ -65,60 +65,60 @@
       }
     ],
     "colorMeta": {
-      "forest": {
+      "navy": {
         "role": "primary",
-        "displayName": "Forest",
+        "displayName": "Navy",
         "tonalRamp": [
-          "oklch(15% 0.0348 192.3)",
-          "oklch(26% 0.0348 192.3)",
-          "oklch(38% 0.0348 192.3)",
-          "oklch(49% 0.0348 192.3)",
-          "oklch(61% 0.0348 192.3)",
-          "oklch(72% 0.0348 192.3)",
-          "oklch(84% 0.0348 192.3)",
-          "oklch(95% 0.0348 192.3)"
+          "oklch(15% 0.0579 264.4)",
+          "oklch(26% 0.0579 264.4)",
+          "oklch(38% 0.0579 264.4)",
+          "oklch(49% 0.0579 264.4)",
+          "oklch(61% 0.0579 264.4)",
+          "oklch(72% 0.0579 264.4)",
+          "oklch(84% 0.0579 264.4)",
+          "oklch(95% 0.0579 264.4)"
         ]
       },
       "paper": {
         "role": "neutral",
         "displayName": "Paper",
         "tonalRamp": [
-          "oklch(15% 0.0057 128.5)",
-          "oklch(26% 0.0057 128.5)",
-          "oklch(38% 0.0057 128.5)",
-          "oklch(49% 0.0057 128.5)",
-          "oklch(61% 0.0057 128.5)",
-          "oklch(72% 0.0057 128.5)",
-          "oklch(84% 0.0057 128.5)",
-          "oklch(95% 0.0057 128.5)"
+          "oklch(15% 0.0066 286.3)",
+          "oklch(26% 0.0066 286.3)",
+          "oklch(38% 0.0066 286.3)",
+          "oklch(49% 0.0066 286.3)",
+          "oklch(61% 0.0066 286.3)",
+          "oklch(72% 0.0066 286.3)",
+          "oklch(84% 0.0066 286.3)",
+          "oklch(95% 0.0066 286.3)"
         ]
       },
       "paper-dark": {
         "role": "neutral",
         "displayName": "Dark paper",
         "tonalRamp": [
-          "oklch(15% 0.0096 183.9)",
-          "oklch(26% 0.0096 183.9)",
-          "oklch(38% 0.0096 183.9)",
-          "oklch(49% 0.0096 183.9)",
-          "oklch(61% 0.0096 183.9)",
-          "oklch(72% 0.0096 183.9)",
-          "oklch(84% 0.0096 183.9)",
-          "oklch(95% 0.0096 183.9)"
+          "oklch(15% 0.0342 267.4)",
+          "oklch(26% 0.0342 267.4)",
+          "oklch(38% 0.0342 267.4)",
+          "oklch(49% 0.0342 267.4)",
+          "oklch(61% 0.0342 267.4)",
+          "oklch(72% 0.0342 267.4)",
+          "oklch(84% 0.0342 267.4)",
+          "oklch(95% 0.0342 267.4)"
         ]
       },
       "paper-2": {
         "role": "neutral",
         "displayName": "Inset paper",
         "tonalRamp": [
-          "oklch(15% 0.0086 128.6)",
-          "oklch(26% 0.0086 128.6)",
-          "oklch(38% 0.0086 128.6)",
-          "oklch(49% 0.0086 128.6)",
-          "oklch(61% 0.0086 128.6)",
-          "oklch(72% 0.0086 128.6)",
-          "oklch(84% 0.0086 128.6)",
-          "oklch(95% 0.0086 128.6)"
+          "oklch(15% 0.0136 277.1)",
+          "oklch(26% 0.0136 277.1)",
+          "oklch(38% 0.0136 277.1)",
+          "oklch(49% 0.0136 277.1)",
+          "oklch(61% 0.0136 277.1)",
+          "oklch(72% 0.0136 277.1)",
+          "oklch(84% 0.0136 277.1)",
+          "oklch(95% 0.0136 277.1)"
         ]
       },
       "white": {
@@ -139,56 +139,98 @@
         "role": "neutral",
         "displayName": "Ink",
         "tonalRamp": [
-          "oklch(15% 0.0229 190.9)",
-          "oklch(26% 0.0229 190.9)",
-          "oklch(38% 0.0229 190.9)",
-          "oklch(49% 0.0229 190.9)",
-          "oklch(61% 0.0229 190.9)",
-          "oklch(72% 0.0229 190.9)",
-          "oklch(84% 0.0229 190.9)",
-          "oklch(95% 0.0229 190.9)"
+          "oklch(15% 0.0579 264.4)",
+          "oklch(26% 0.0579 264.4)",
+          "oklch(38% 0.0579 264.4)",
+          "oklch(49% 0.0579 264.4)",
+          "oklch(61% 0.0579 264.4)",
+          "oklch(72% 0.0579 264.4)",
+          "oklch(84% 0.0579 264.4)",
+          "oklch(95% 0.0579 264.4)"
         ]
       },
       "ink-dark": {
         "role": "neutral",
         "displayName": "Ink on dark paper",
         "tonalRamp": [
-          "oklch(15% 0.0091 161.4)",
-          "oklch(26% 0.0091 161.4)",
-          "oklch(38% 0.0091 161.4)",
-          "oklch(49% 0.0091 161.4)",
-          "oklch(61% 0.0091 161.4)",
-          "oklch(72% 0.0091 161.4)",
-          "oklch(84% 0.0091 161.4)",
-          "oklch(95% 0.0091 161.4)"
+          "oklch(15% 0.0119 286.2)",
+          "oklch(26% 0.0119 286.2)",
+          "oklch(38% 0.0119 286.2)",
+          "oklch(49% 0.0119 286.2)",
+          "oklch(61% 0.0119 286.2)",
+          "oklch(72% 0.0119 286.2)",
+          "oklch(84% 0.0119 286.2)",
+          "oklch(95% 0.0119 286.2)"
         ]
       },
-      "mint": {
+      "lavender": {
         "role": "accent",
-        "displayName": "Mint",
+        "displayName": "Lavender",
         "tonalRamp": [
-          "oklch(15% 0.0960 155.0)",
-          "oklch(26% 0.0960 155.0)",
-          "oklch(38% 0.0960 155.0)",
-          "oklch(49% 0.0960 155.0)",
-          "oklch(61% 0.0960 155.0)",
-          "oklch(72% 0.0960 155.0)",
-          "oklch(84% 0.0960 155.0)",
-          "oklch(95% 0.0960 155.0)"
+          "oklch(15% 0.0570 293.0)",
+          "oklch(26% 0.0570 293.0)",
+          "oklch(38% 0.0570 293.0)",
+          "oklch(49% 0.0570 293.0)",
+          "oklch(61% 0.0570 293.0)",
+          "oklch(72% 0.0570 293.0)",
+          "oklch(84% 0.0570 293.0)",
+          "oklch(95% 0.0570 293.0)"
         ]
       },
       "accent-ink": {
         "role": "accent",
         "displayName": "Accent ink",
         "tonalRamp": [
-          "oklch(15% 0.0792 164.2)",
-          "oklch(26% 0.0792 164.2)",
-          "oklch(38% 0.0792 164.2)",
-          "oklch(49% 0.0792 164.2)",
-          "oklch(61% 0.0792 164.2)",
-          "oklch(72% 0.0792 164.2)",
-          "oklch(84% 0.0792 164.2)",
-          "oklch(95% 0.0792 164.2)"
+          "oklch(15% 0.1173 288.9)",
+          "oklch(26% 0.1173 288.9)",
+          "oklch(38% 0.1173 288.9)",
+          "oklch(49% 0.1173 288.9)",
+          "oklch(61% 0.1173 288.9)",
+          "oklch(72% 0.1173 288.9)",
+          "oklch(84% 0.1173 288.9)",
+          "oklch(95% 0.1173 288.9)"
+        ]
+      },
+      "ice-blue": {
+        "role": "accent",
+        "displayName": "Ice blue",
+        "tonalRamp": [
+          "oklch(15% 0.0714 258.4)",
+          "oklch(26% 0.0714 258.4)",
+          "oklch(38% 0.0714 258.4)",
+          "oklch(49% 0.0714 258.4)",
+          "oklch(61% 0.0714 258.4)",
+          "oklch(72% 0.0714 258.4)",
+          "oklch(84% 0.0714 258.4)",
+          "oklch(95% 0.0714 258.4)"
+        ]
+      },
+      "label-on-navy": {
+        "role": "accent",
+        "displayName": "Label on navy",
+        "tonalRamp": [
+          "oklch(15% 0.0576 292.8)",
+          "oklch(26% 0.0576 292.8)",
+          "oklch(38% 0.0576 292.8)",
+          "oklch(49% 0.0576 292.8)",
+          "oklch(61% 0.0576 292.8)",
+          "oklch(72% 0.0576 292.8)",
+          "oklch(84% 0.0576 292.8)",
+          "oklch(95% 0.0576 292.8)"
+        ]
+      },
+      "poster-forest": {
+        "role": "neutral",
+        "displayName": "Poster forest",
+        "tonalRamp": [
+          "oklch(15% 0.0348 192.3)",
+          "oklch(26% 0.0348 192.3)",
+          "oklch(38% 0.0348 192.3)",
+          "oklch(49% 0.0348 192.3)",
+          "oklch(61% 0.0348 192.3)",
+          "oklch(72% 0.0348 192.3)",
+          "oklch(84% 0.0348 192.3)",
+          "oklch(95% 0.0348 192.3)"
         ]
       },
       "poster-paper": {
@@ -227,7 +269,7 @@
       "kind": "button",
       "description": "Homepage action linking to the research index.",
       "html": "<a class=\"ds-action\" href=\"/research\">Explore research <span aria-hidden=\"true\">↗</span></a>",
-      "css": ".ds-action { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; position:relative; gap:10px; min-height:var(--control-size,44px); padding:10px 16px; border:1px solid var(--line,rgba(16,33,32,.16)); border-radius:28px; font:580 .9rem/1.5 -apple-system,BlinkMacSystemFont,\"SF Pro Display\",\"SF Pro Text\",\"Helvetica Neue\",Arial,sans-serif; text-decoration:none; color:var(--paper,#f4f6f2); background:var(--ink,#102120); border-color:var(--ink,#102120); } .ds-action::before { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); opacity:0; } @media (prefers-reduced-motion:no-preference) { .ds-action::before { transition:opacity 150ms ease; } } @media (hover:hover) and (pointer:fine) { .ds-action:hover::before { opacity:1; } } .ds-action:focus-visible { outline:2px solid var(--accent-ink,#2b6c52); outline-offset:2px; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); }",
+      "css": ".ds-action { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; position:relative; gap:10px; min-height:var(--control-size,44px); padding:10px 16px; border:1px solid var(--line,rgba(20,33,62,.16)); border-radius:28px; font:580 .9rem/1.5 -apple-system,BlinkMacSystemFont,\"SF Pro Display\",\"SF Pro Text\",\"Helvetica Neue\",Arial,sans-serif; text-decoration:none; color:var(--paper,#f5f5fa); background:var(--ink,#14213E); border-color:var(--ink,#14213E); } .ds-action::before { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); opacity:0; } @media (prefers-reduced-motion:no-preference) { .ds-action::before { transition:opacity 150ms ease; } } @media (hover:hover) and (pointer:fine) { .ds-action:hover::before { opacity:1; } } .ds-action:focus-visible { outline:2px solid var(--accent-ink,#554892); outline-offset:2px; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); }",
       "refersTo": "button-primary"
     },
     {
@@ -235,35 +277,35 @@
       "kind": "button",
       "description": "Companion action linking to the software index.",
       "html": "<a class=\"ds-action\" href=\"/software\">Software <span aria-hidden=\"true\">→</span></a>",
-      "css": ".ds-action { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; position:relative; gap:10px; min-height:var(--control-size,44px); padding:10px 16px; border:1px solid var(--line,rgba(16,33,32,.16)); border-radius:28px; font:580 .9rem/1.5 -apple-system,BlinkMacSystemFont,\"SF Pro Display\",\"SF Pro Text\",\"Helvetica Neue\",Arial,sans-serif; text-decoration:none; color:var(--ink,#102120); background:transparent; } .ds-action::before { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); opacity:0; } @media (prefers-reduced-motion:no-preference) { .ds-action::before { transition:opacity 150ms ease; } } @media (hover:hover) and (pointer:fine) { .ds-action:hover::before { opacity:1; } } .ds-action:focus-visible { outline:2px solid var(--accent-ink,#2b6c52); outline-offset:2px; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); }"
+      "css": ".ds-action { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; position:relative; gap:10px; min-height:var(--control-size,44px); padding:10px 16px; border:1px solid var(--line,rgba(20,33,62,.16)); border-radius:28px; font:580 .9rem/1.5 -apple-system,BlinkMacSystemFont,\"SF Pro Display\",\"SF Pro Text\",\"Helvetica Neue\",Arial,sans-serif; text-decoration:none; color:var(--ink,#14213E); background:transparent; } .ds-action::before { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); opacity:0; } @media (prefers-reduced-motion:no-preference) { .ds-action::before { transition:opacity 150ms ease; } } @media (hover:hover) and (pointer:fine) { .ds-action:hover::before { opacity:1; } } .ds-action:focus-visible { outline:2px solid var(--accent-ink,#554892); outline-offset:2px; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); }"
     },
     {
       "name": "Frosted navigation",
       "kind": "nav",
       "description": "Desktop navigation specimen showing the current research page.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Primary navigation\"><a href=\"/\">Home</a><a href=\"/research\" aria-current=\"page\">Research</a><a href=\"/software\">Software</a></nav>",
-      "css": ".ds-nav { box-sizing:border-box; display:inline-flex; flex-wrap:wrap; align-items:center; min-height:58px; padding:0 8px; border:1px solid var(--line,rgba(16,33,32,.16)); border-radius:38px; background:var(--paper,#f4f6f2); } .ds-nav a { display:inline-flex; align-items:center; position:relative; min-height:40px; padding:0 12px; text-decoration:none; border-radius:24px; color:var(--ink-2,#213532); font:550 .875rem/1.5 -apple-system,BlinkMacSystemFont,\"SF Pro Display\",\"SF Pro Text\",\"Helvetica Neue\",Arial,sans-serif; } .ds-nav a[aria-current] { color:var(--accent-ink,#2b6c52); background:color-mix(in srgb,currentColor 11%,transparent); } @supports ((-webkit-backdrop-filter:blur(22px)) or (backdrop-filter:blur(22px))) { .ds-nav { background:color-mix(in srgb,var(--paper,#f4f6f2) 75%,transparent); -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); } } @media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) { .ds-nav { background:var(--paper,#f4f6f2); -webkit-backdrop-filter:none; backdrop-filter:none; } } .ds-nav a::before { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); opacity:0; } @media (prefers-reduced-motion:no-preference) { .ds-nav a::before { transition:opacity 150ms ease; } } @media (hover:hover) and (pointer:fine) { .ds-nav a:hover::before { opacity:1; } } .ds-nav a:focus-visible { outline:2px solid var(--accent-ink,#2b6c52); outline-offset:2px; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); } .ds-nav a:focus-visible { outline-offset:-3px; }"
+      "css": ".ds-nav { box-sizing:border-box; display:inline-flex; flex-wrap:wrap; align-items:center; min-height:58px; padding:0 8px; border:1px solid var(--line,rgba(20,33,62,.16)); border-radius:38px; background:var(--paper,#f5f5fa); } .ds-nav a { display:inline-flex; align-items:center; position:relative; min-height:40px; padding:0 12px; text-decoration:none; border-radius:24px; color:var(--ink-2,#2D3A58); font:550 .875rem/1.5 -apple-system,BlinkMacSystemFont,\"SF Pro Display\",\"SF Pro Text\",\"Helvetica Neue\",Arial,sans-serif; } .ds-nav a[aria-current] { color:var(--accent-ink,#554892); background:color-mix(in srgb,currentColor 11%,transparent); } @supports ((-webkit-backdrop-filter:blur(22px)) or (backdrop-filter:blur(22px))) { .ds-nav { background:color-mix(in srgb,var(--paper,#f5f5fa) 75%,transparent); -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); } } @media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) { .ds-nav { background:var(--paper,#f5f5fa); -webkit-backdrop-filter:none; backdrop-filter:none; } } .ds-nav a::before { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); opacity:0; } @media (prefers-reduced-motion:no-preference) { .ds-nav a::before { transition:opacity 150ms ease; } } @media (hover:hover) and (pointer:fine) { .ds-nav a:hover::before { opacity:1; } } .ds-nav a:focus-visible { outline:2px solid var(--accent-ink,#554892); outline-offset:2px; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); } .ds-nav a:focus-visible { outline-offset:-3px; }"
     },
     {
       "name": "Publication search",
       "kind": "input",
       "description": "A named search field for titles, methods and publication years.",
       "html": "<label class=\"ds-search\"><span class=\"ds-hidden\">Search publications</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-4-4\"/></svg><input type=\"search\" placeholder=\"Search title, method, or year\"></label>",
-      "css": ".ds-search { position:relative; display:block; max-width:340px; color:var(--ink,#102120); } .ds-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; } .ds-search svg { position:absolute; left:14px; top:50%; width:18px; transform:translateY(-50%); fill:none; stroke:currentColor; stroke-width:1.7; pointer-events:none; } .ds-search input { width:100%; box-sizing:border-box; min-height:var(--control-size,44px); padding:0 16px 0 42px; border:1px solid var(--line,rgba(16,33,32,.16)); border-radius:var(--control-radius,8px); background:rgba(255,255,255,.6); color:inherit; font:1rem/1.5 -apple-system,BlinkMacSystemFont,\"SF Pro Display\",\"SF Pro Text\",\"Helvetica Neue\",Arial,sans-serif; } :host-context([data-theme=\"dark\"]) .ds-search input { background:rgba(255,255,255,.055); } .ds-search input:focus { outline:0; border-color:var(--forest,#102d2c); box-shadow:0 0 0 3px rgba(16,45,44,.09); } :host-context([data-theme=\"dark\"]) .ds-search input:focus { border-color:var(--mint,#91e3ae); box-shadow:0 0 0 3px rgba(145,227,174,.12); } @media (forced-colors:active) { .ds-search input:focus-visible { outline:2px solid Highlight; } }"
+      "css": ".ds-search { position:relative; display:block; max-width:340px; color:var(--ink,#14213E); } .ds-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; } .ds-search svg { position:absolute; left:14px; top:50%; width:18px; transform:translateY(-50%); fill:none; stroke:currentColor; stroke-width:1.7; pointer-events:none; } .ds-search input { width:100%; box-sizing:border-box; min-height:var(--control-size,44px); padding:0 16px 0 42px; border:1px solid var(--line,rgba(20,33,62,.16)); border-radius:var(--control-radius,8px); background:rgba(255,255,255,.6); color:inherit; font:1rem/1.5 -apple-system,BlinkMacSystemFont,\"SF Pro Display\",\"SF Pro Text\",\"Helvetica Neue\",Arial,sans-serif; } .ds-search input::placeholder { color:var(--muted,#535f79); opacity:1; } :host-context([data-theme=\"dark\"]) .ds-search input { background:rgba(255,255,255,.055); } .ds-search input:focus { outline:0; border-color:var(--navy,#14213e); box-shadow:0 0 0 3px rgba(20,33,62,.09); } :host-context([data-theme=\"dark\"]) .ds-search input:focus { border-color:var(--lavender,#cdc6ef); box-shadow:0 0 0 3px rgba(205,198,239,.12); } @media (forced-colors:active) { .ds-search input:focus-visible { outline:2px solid Highlight; } }"
     },
     {
       "name": "Publication filters",
       "kind": "chip",
       "description": "Archive facets. The filled chip shows the current filter.",
       "html": "<div class=\"ds-filters\" role=\"group\" aria-label=\"Filter publications\"><button type=\"button\" aria-pressed=\"true\">All</button><button type=\"button\" aria-pressed=\"false\">Dark matter</button></div>",
-      "css": ".ds-filters { display:flex; flex-wrap:wrap; gap:7px; } .ds-filters button { position:relative; min-height:var(--control-size,44px); padding:8px 11px; border:1px solid var(--line,rgba(16,33,32,.16)); border-radius:var(--control-radius,8px); background:transparent; color:var(--muted,#52635e); font:.8125rem/1.5 -apple-system,BlinkMacSystemFont,\"SF Pro Display\",\"SF Pro Text\",\"Helvetica Neue\",Arial,sans-serif; cursor:pointer; } .ds-filters button[aria-pressed=\"true\"] { background:var(--accent-ink,#2b6c52); border-color:var(--accent-ink,#2b6c52); color:var(--paper,#f4f6f2); } @media (prefers-reduced-motion:no-preference) { .ds-filters button:active { transform:scale(.97); } } .ds-filters button::before { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); opacity:0; } @media (prefers-reduced-motion:no-preference) { .ds-filters button::before { transition:opacity 150ms ease; } } @media (hover:hover) and (pointer:fine) { .ds-filters button:hover::before { opacity:1; } } .ds-filters button:focus-visible { outline:2px solid var(--accent-ink,#2b6c52); outline-offset:2px; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); }"
+      "css": ".ds-filters { display:flex; flex-wrap:wrap; gap:7px; } .ds-filters button { position:relative; min-height:var(--control-size,44px); padding:8px 11px; border:1px solid var(--line,rgba(20,33,62,.16)); border-radius:var(--control-radius,8px); background:transparent; color:var(--muted,#535f79); font:.8125rem/1.5 -apple-system,BlinkMacSystemFont,\"SF Pro Display\",\"SF Pro Text\",\"Helvetica Neue\",Arial,sans-serif; cursor:pointer; } .ds-filters button[aria-pressed=\"true\"] { background:var(--accent-ink,#554892); border-color:var(--accent-ink,#554892); color:var(--paper,#f5f5fa); } @media (prefers-reduced-motion:no-preference) { .ds-filters button:active { transform:scale(.97); } } .ds-filters button::before { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); opacity:0; } @media (prefers-reduced-motion:no-preference) { .ds-filters button::before { transition:opacity 150ms ease; } } @media (hover:hover) and (pointer:fine) { .ds-filters button:hover::before { opacity:1; } } .ds-filters button:focus-visible { outline:2px solid var(--accent-ink,#554892); outline-offset:2px; box-shadow:inset 0 0 0 1px currentColor,inset 0 0 0 8rem color-mix(in srgb,currentColor 12%,transparent); }"
     },
     {
       "name": "Venue cell",
       "kind": "card",
       "description": "Individual publication venue with a brightness-profile drawing derived from the FlowLensing comparison.",
       "html": "<ul class=\"ds-venues\" role=\"list\" aria-label=\"Published and presented at\"><li><span>The Astrophysical Journal</span><svg viewBox=\"0 0 320 146\" preserveAspectRatio=\"xMaxYMin slice\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M76.5,131.5 166.5,112.6 172.5,110.6 183.0,108.4 189.0,106.5 196.5,104.9 216.0,100.9 220.5,100.4 226.5,99.2 231.0,98.9 237.0,97.0 243.0,96.6 312.0,82.1 M72.0,128.8 147.0,113.0 190.5,99.3 201.0,97.8 205.5,96.6 211.5,95.6 223.5,94.4 244.5,91.9 250.5,90.7 255.0,90.4 307.5,79.4 M67.5,126.1 126.0,113.8 142.5,108.4 159.0,101.8 169.5,95.8 175.5,94.0 186.0,89.4 192.0,88.4 202.5,85.7 208.5,85.6 229.5,88.0 235.5,88.0 250.5,87.0 256.5,86.4 304.5,76.4 M64.5,123.1 111.0,113.3 123.0,109.6 133.5,105.3 150.0,95.7 154.5,92.6 175.5,74.0 181.5,69.4 192.0,64.3 193.5,64.0 198.0,64.2 204.0,67.7 208.5,71.0 225.0,80.1 231.0,81.6 241.5,83.0 252.0,82.9 264.0,81.2 300.0,73.7 M60.0,120.4 96.0,112.9 102.0,111.1 114.0,106.9 118.5,104.8 129.0,98.6 145.5,85.7 156.0,76.6 166.5,66.7 177.0,55.6 184.5,46.2 189.0,41.2 193.5,40.6 195.0,41.1 199.5,44.7 216.0,66.0 220.5,70.3 226.5,74.5 237.0,78.5 243.0,79.4 259.5,78.5 295.5,71.0 M55.5,117.7 87.0,111.1 93.0,109.4 103.5,105.4 109.5,102.5 120.0,95.8 130.5,86.6 141.0,79.9 147.0,77.2 153.0,76.0 157.5,74.1 M207.0,53.3 217.5,64.1 222.0,67.8 228.0,71.3 232.5,73.3 238.5,74.9 244.5,75.5 249.0,75.5 261.0,74.6 292.5,67.9 M52.5,114.7 78.0,109.3 88.5,106.2 94.5,103.8 105.0,97.9 121.5,85.2 127.5,83.0 132.0,82.2 136.5,82.3 M219.0,64.7 223.5,66.7 229.5,70.0 240.0,72.4 246.0,72.7 256.5,71.9 288.0,65.2 M48.0,112.0 69.0,107.5 85.5,102.1 90.0,100.3 96.0,97.1 106.5,88.7 112.5,84.8 118.5,83.1 123.0,82.9 124.5,83.2 M216.0,62.1 225.0,66.3 231.0,68.1 237.0,69.3 241.5,69.5 253.5,68.8 283.5,62.5 M43.5,109.3 69.0,103.9 75.0,101.9 85.5,96.6 91.5,93.0 103.5,84.1 108.0,82.2 114.0,81.8 117.0,82.7 M225.0,65.6 232.5,66.8 237.0,67.1 249.0,66.1 280.5,59.5 M40.5,106.3 60.0,102.2 76.5,96.4 87.0,89.9 99.0,81.0 103.5,79.3 109.5,78.9 114.0,80.2 118.5,82.1 M219.0,63.0 228.0,64.4 234.0,64.3 244.5,63.4 276.0,56.8 M36.0,103.6 61.5,98.2 73.5,93.2 78.0,91.1 84.0,87.5 94.5,78.3 99.0,75.4 100.5,74.6 105.0,73.4 111.0,73.2 132.0,75.9 138.0,74.7 142.5,74.4 150.0,76.2 M217.5,62.0 225.0,62.5 235.5,61.7 271.5,54.1 M31.5,100.9 52.5,96.5 69.0,91.4 79.5,85.9 85.5,81.4 96.0,72.5 102.0,68.2 106.5,65.7 117.0,62.0 123.0,58.6 129.0,53.9 133.5,52.4 135.0,53.2 139.5,57.0 144.0,62.2 145.5,63.4 150.0,65.9 156.0,65.6 160.5,66.0 162.0,65.7 166.5,64.5 171.0,61.6 M214.5,60.3 220.5,60.2 231.0,59.0 268.5,51.1 M28.5,97.9 54.0,92.5 60.0,90.7 75.0,85.0 81.0,81.4 91.5,73.8 103.5,62.2 108.0,58.5 112.5,53.9 114.0,52.1 118.5,43.8 124.5,31.8 129.0,30.0 130.5,30.6 132.0,32.6 141.0,46.4 145.5,50.8 147.0,51.6 151.5,53.1 157.5,54.1 162.0,54.0 168.0,52.3 172.5,51.6 178.5,51.5 M213.0,57.9 222.0,57.2 264.0,48.4 M24.0,95.1 55.5,88.5 61.5,86.7 72.0,82.8 82.5,78.0 87.0,75.5 93.0,70.6 99.0,64.4 105.0,57.0 117.0,39.7 120.0,35.9 123.0,33.9 M133.5,34.3 142.5,40.4 147.0,42.6 157.5,46.2 163.5,48.9 171.0,50.9 M210.0,55.8 259.5,45.7 M19.5,92.4 57.0,84.6 79.5,77.1 84.0,75.2 93.0,70.0 M208.5,52.8 256.5,42.7 M16.5,89.4 58.5,80.6 79.5,74.5 93.0,69.7 M205.5,49.7 252.0,40.0 M12.0,86.7 70.5,74.4 76.5,72.4 87.0,70.2 94.5,67.9 M202.5,46.7 247.5,37.3 M7.5,84.0 97.5,65.1 M171.0,49.7 183.0,47.2 M199.5,43.7 244.5,34.3\"/></svg></li></ul>",
-      "css": ".ds-venues { margin:0; padding:0; list-style:none; max-width:18.2rem; } .ds-venues li { display:flex; flex-direction:column; justify-content:space-between; min-height:8.25rem; overflow:hidden; border:1px solid var(--line,rgba(16,33,32,.16)); border-radius:4px; background:var(--paper-2,#ecefe9); color:var(--ink,#102120); } .ds-venues span { padding:16px 20px 0; font:400 clamp(1.5rem,2.2vw,1.75rem)/1.08 var(--serif,\"Instrument Serif\",Georgia,serif); text-wrap:balance; } .ds-venues svg { align-self:end; width:85%; height:3.375rem; color:color-mix(in srgb,var(--accent-ink,#2b6c52) 68%,var(--paper-2,#ecefe9)); stroke-width:1; } @media (max-width:58rem) { .ds-venues li { display:grid; grid-template-columns:minmax(0,1fr) 28%; align-items:center; min-height:5rem; } .ds-venues span { padding:12px 4px 12px 16px; } .ds-venues svg { width:100%; height:100%; align-self:stretch; } } @media (max-width:34rem) { .ds-venues li { min-height:3.5rem; } .ds-venues span { padding-block:10px; font-size:1.375rem; } }",
+      "css": ".ds-venues { margin:0; padding:0; list-style:none; max-width:18.2rem; } .ds-venues li { display:flex; flex-direction:column; justify-content:space-between; min-height:8.25rem; overflow:hidden; border:1px solid var(--line,rgba(20,33,62,.16)); border-radius:4px; background:var(--paper-2,#ebedf7); color:var(--ink,#14213E); } .ds-venues span { padding:16px 20px 0; font:400 clamp(1.5rem,2.2vw,1.75rem)/1.08 var(--serif,\"Instrument Serif\",Georgia,serif); text-wrap:balance; } .ds-venues svg { align-self:end; width:85%; height:3.375rem; color:color-mix(in srgb,var(--accent-ink,#554892) 68%,var(--paper-2,#ebedf7)); stroke-width:1; } @media (max-width:58rem) { .ds-venues li { display:grid; grid-template-columns:minmax(0,1fr) 28%; align-items:center; min-height:5rem; } .ds-venues span { padding:12px 4px 12px 16px; } .ds-venues svg { width:100%; height:100%; align-self:stretch; } } @media (max-width:34rem) { .ds-venues li { min-height:3.5rem; } .ds-venues span { padding-block:10px; font-size:1.375rem; } }",
       "refersTo": "venue-card"
     }
   ],
@@ -271,7 +313,7 @@
     "northStar": "Start with the observation, simulation or result the reader should see.",
     "overview": "DeepLense is an open-source research group within ML4SCI. Its most recognizable visual is a gravitational lens. On the homepage, the ridges of RX J1131−1231 translate brightness in a Webb observation into height. On the research poster, a figure from each paper does the same job as a good abstract illustration. Start a new feature by asking which observation, simulation or result the reader should see.",
     "keyCharacteristics": [
-      "Theme-aware paper, ink and green accents",
+      "Navy and lavender with ice-blue linework and bright labels on dark surfaces",
       "Serif titles with system sans for reading and controls",
       "Scientific imagery with source and interpretation",
       "Individual venues and identifiable paper figures"

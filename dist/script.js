@@ -270,7 +270,7 @@ function setupTheme() {
     button?.setAttribute('aria-pressed', String(theme === 'dark'));
     button?.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
     button?.setAttribute('title', `Switch to ${nextTheme} mode`);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b1110' : '#f4f6f2');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0c1222' : '#f5f5fa');
     if (notify) window.dispatchEvent(new CustomEvent('deeplense:themechange', { detail: { theme } }));
   };
 
@@ -449,13 +449,13 @@ function setupLensCanvas() {
     const cy = height * pointer.y;
     const base = Math.min(width, height) * .31;
     const dark = document.documentElement.dataset.theme === 'dark';
-    const ringRgb = dark ? '145,227,174' : '16,45,44';
+    const ringRgb = dark ? '205,198,239' : '20,33,62';
 
     const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, base * .75);
-    glow.addColorStop(0, dark ? 'rgba(217,246,165,.7)' : 'rgba(244,240,168,.82)');
-    glow.addColorStop(.07, dark ? 'rgba(217,246,165,.22)' : 'rgba(244,240,168,.3)');
-    glow.addColorStop(.46, dark ? 'rgba(145,227,174,.1)' : 'rgba(168,239,192,.08)');
-    glow.addColorStop(1, dark ? 'rgba(145,227,174,0)' : 'rgba(168,239,192,0)');
+    glow.addColorStop(0, dark ? 'rgba(221,229,255,.7)' : 'rgba(181,214,255,.82)');
+    glow.addColorStop(.07, dark ? 'rgba(221,229,255,.22)' : 'rgba(181,214,255,.3)');
+    glow.addColorStop(.46, dark ? 'rgba(205,198,239,.1)' : 'rgba(205,198,239,.08)');
+    glow.addColorStop(1, 'rgba(205,198,239,0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, width, height);
 
@@ -463,13 +463,13 @@ function setupLensCanvas() {
       const r = base * (.42 + i * .085);
       arc(cx, cy, r, r * (.48 + i * .012), -.48 + i * .075, -.08, Math.PI * 1.43, `rgba(${ringRgb},${(dark ? .26 : .32) - i * .014})`, i % 4 === 0 ? 1.4 : .75);
     }
-    arc(cx, cy, base * .72, base * .33, .55, Math.PI * .72, Math.PI * 1.88, dark ? 'rgba(145,227,174,.64)' : 'rgba(16,45,44,.76)', 2.1);
+    arc(cx, cy, base * .72, base * .33, .55, Math.PI * .72, Math.PI * 1.88, dark ? 'rgba(205,198,239,.64)' : 'rgba(20,33,62,.76)', 2.1);
     arc(cx, cy, base * .52, base * .23, -.72, Math.PI * 1.08, Math.PI * 2.18, dark ? 'rgba(255,255,255,.48)' : 'rgba(255,255,255,.72)', 1.6);
-    arc(cx, cy, base * .92, base * .39, .18, Math.PI * 1.2, Math.PI * 1.72, dark ? 'rgba(202,216,211,.42)' : 'rgba(16,45,44,.55)', 4.2);
+    arc(cx, cy, base * .92, base * .39, .18, Math.PI * 1.2, Math.PI * 1.72, dark ? 'rgba(212,218,238,.42)' : 'rgba(20,33,62,.55)', 4.2);
 
-    ctx.fillStyle = dark ? '#91e3ae' : '#102d2c';
+    ctx.fillStyle = dark ? '#cdc6ef' : '#14213e';
     ctx.beginPath(); ctx.arc(cx, cy, 5.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = dark ? '#d9f6a5' : '#a8efc0';
+    ctx.fillStyle = dark ? '#dde5ff' : '#cdc6ef';
     [[-.88,-.08,4], [.73,-.52,3], [.42,.74,2.5], [-.44,.63,2]].forEach(([x,y,r]) => {
       ctx.beginPath(); ctx.arc(cx + base*x, cy + base*y, r, 0, Math.PI*2); ctx.fill();
     });

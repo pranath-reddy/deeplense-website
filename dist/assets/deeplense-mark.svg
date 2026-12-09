@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 40 40" role="img" aria-labelledby="title desc">
   <title id="title">DeepLense mark</title>
   <desc id="desc">Two offset lensing rings and a point of light.</desc>
-  <circle cx="14" cy="14" r="13" fill="none" stroke="#102d2c" stroke-width="2"/>
-  <path d="M21.31 15.69A7.5 7.5 0 1 1 15.69 6.69" fill="none" stroke="#102d2c" stroke-width="1"/>
-  <circle cx="23.83" cy="6.08" r="2.5" fill="#102d2c"/>
+  <circle cx="14" cy="14" r="13" fill="none" stroke="#14213e" stroke-width="2"/>
+  <path d="M21.31 15.69A7.5 7.5 0 1 1 15.69 6.69" fill="none" stroke="#14213e" stroke-width="1"/>
+  <circle cx="23.83" cy="6.08" r="2.5" fill="#14213e"/>
 </svg>

@@ -129,7 +129,7 @@ Reusable DeepLense logo files are stored in `dist/assets/`:
 - `deeplense-logo.svg` — horizontal vector mark and wordmark
 - `deeplense-logo.png` — horizontal lockup at 2800 × 800 pixels
 
-All four files use a transparent background and the website's forest color (`#102d2c`). Prefer SVG for websites, documents, and large-format output; use PNG when an application does not support SVG.
+All four files use a transparent background and the website's navy (`#14213e`). The website uses ice blue (`#abc9f6`) for the mark in dark mode. Prefer SVG for websites, documents, and large-format output. Use PNG when an application does not support SVG.
 
 ## Quality checklist
 

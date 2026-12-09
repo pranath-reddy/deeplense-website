@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 184" role="img" aria-labelledby="title desc">
   <title id="title">DeepLense light and dark website palettes</title>
-  <desc id="desc">The ring mark and sans wordmark sit above five labeled samples of the page, panel, text, accent text and mint colors in each theme.</desc>
+  <desc id="desc">The ring mark and sans wordmark sit above five labeled samples of the page, panel, text, accent text and ice blue colors in each theme.</desc>
   <defs>
     <!-- Geometry from dist/assets/deeplense-mark.svg. -->
     <g id="mark">
@@ -10,39 +10,39 @@
     </g>
     <g id="labels" font-size="13" fill="currentColor">
       <text x="0" y="0">Page</text><text x="72" y="0">Panel</text><text x="144" y="0">Ink</text>
-      <text x="216" y="0">Accent ink</text><text x="288" y="0">Mint</text>
+      <text x="216" y="0">Accent ink</text><text x="288" y="0">Ice blue</text>
     </g>
   </defs>
   <g font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
-    <rect width="400" height="184" fill="#F4F6F2"/>
-    <rect x="400" width="400" height="184" fill="#0B1110"/>
+    <rect width="400" height="184" fill="#F5F5FA"/>
+    <rect x="400" width="400" height="184" fill="#0C1222"/>
     <g transform="translate(24 24)">
-      <use href="#mark" color="#102D2C"/>
-      <text x="39" y="22" fill="#102120" font-size="22" font-weight="700" letter-spacing="-.6">DeepLense</text>
-      <text x="352" y="20" fill="#52635E" font-size="14" text-anchor="end">Light</text>
-      <path d="M0 49H352" stroke="#102120" stroke-opacity=".16"/>
-      <g stroke="#102120" stroke-opacity=".16">
-        <rect y="70" width="62" height="38" rx="4" fill="#F4F6F2"/>
-        <rect x="72" y="70" width="62" height="38" rx="4" fill="#ECEFE9"/>
-        <rect x="144" y="70" width="62" height="38" rx="4" fill="#102120"/>
-        <rect x="216" y="70" width="62" height="38" rx="4" fill="#2B6C52"/>
-        <rect x="288" y="70" width="62" height="38" rx="4" fill="#A8EFC0"/>
+      <use href="#mark" color="#14213E"/>
+      <text x="39" y="22" fill="#14213E" font-size="22" font-weight="700" letter-spacing="-.6">DeepLense</text>
+      <text x="352" y="20" fill="#535F79" font-size="14" text-anchor="end">Light</text>
+      <path d="M0 49H352" stroke="#14213E" stroke-opacity=".16"/>
+      <g stroke="#14213E" stroke-opacity=".16">
+        <rect y="70" width="62" height="38" rx="4" fill="#F5F5FA"/>
+        <rect x="72" y="70" width="62" height="38" rx="4" fill="#EBEDF7"/>
+        <rect x="144" y="70" width="62" height="38" rx="4" fill="#14213E"/>
+        <rect x="216" y="70" width="62" height="38" rx="4" fill="#554892"/>
+        <rect x="288" y="70" width="62" height="38" rx="4" fill="#ABC9F6"/>
       </g>
-      <use href="#labels" y="132" color="#213532"/>
+      <use href="#labels" y="132" color="#2D3A58"/>
     </g>
     <g transform="translate(424 24)">
-      <use href="#mark" color="#8FDDB8"/>
-      <text x="39" y="22" fill="#EDF4F0" font-size="22" font-weight="700" letter-spacing="-.6">DeepLense</text>
-      <text x="352" y="20" fill="#9CAAA6" font-size="14" text-anchor="end">Dark</text>
-      <path d="M0 49H352" stroke="#EBF4F0" stroke-opacity=".15"/>
-      <g stroke="#EBF4F0" stroke-opacity=".15">
-        <rect y="70" width="62" height="38" rx="4" fill="#0B1110"/>
-        <rect x="72" y="70" width="62" height="38" rx="4" fill="#151D1B"/>
-        <rect x="144" y="70" width="62" height="38" rx="4" fill="#EDF4F0"/>
-        <rect x="216" y="70" width="62" height="38" rx="4" fill="#91E3AE"/>
-        <rect x="288" y="70" width="62" height="38" rx="4" fill="#91E3AE"/>
+      <use href="#mark" color="#ABC9F6"/>
+      <text x="39" y="22" fill="#F6F6FF" font-size="22" font-weight="700" letter-spacing="-.6">DeepLense</text>
+      <text x="352" y="20" fill="#A8B3CE" font-size="14" text-anchor="end">Dark</text>
+      <path d="M0 49H352" stroke="#F6F6FF" stroke-opacity=".15"/>
+      <g stroke="#F6F6FF" stroke-opacity=".15">
+        <rect y="70" width="62" height="38" rx="4" fill="#0C1222"/>
+        <rect x="72" y="70" width="62" height="38" rx="4" fill="#151F36"/>
+        <rect x="144" y="70" width="62" height="38" rx="4" fill="#F6F6FF"/>
+        <rect x="216" y="70" width="62" height="38" rx="4" fill="#CDC6EF"/>
+        <rect x="288" y="70" width="62" height="38" rx="4" fill="#ABC9F6"/>
       </g>
-      <use href="#labels" y="132" color="#CAD8D3"/>
+      <use href="#labels" y="132" color="#D4DAEE"/>
     </g>
   </g>
 </svg>

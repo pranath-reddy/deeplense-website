@@ -53,12 +53,12 @@
 .relief { margin: 24px auto 0; max-width: 1640px; }
 .relief-screen {
   height: clamp(208px, 24vw, 384px);
-  background-image: url("assets/arc-light.webp?v=2"), var(--relief-preview, none);
+  background-image: url("assets/arc-light.webp?v=3"), var(--relief-preview, none);
   background-position: center;
   background-size: 100% 100%;
   background-repeat: no-repeat;
 }
-:root[data-theme="dark"] .relief-screen { background-image: url("assets/arc-dark.webp?v=2"), var(--relief-preview, none); }
+:root[data-theme="dark"] .relief-screen { background-image: url("assets/arc-dark.webp?v=3"), var(--relief-preview, none); }
 .relief-ridges { display: none; }
 @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
   @supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
@@ -81,7 +81,7 @@
       left: 0;
       width: clamp(240px, 36vw, 600px);
       aspect-ratio: 1.85;
-      --ridge-light: color-mix(in srgb, var(--accent-ink) 84%, #e4ffe9);
+      --ridge-light: color-mix(in srgb, var(--accent-ink) 84%, #f6f1ff);
       background: radial-gradient(ellipse closest-side, var(--ridge-light) 16%,
         color-mix(in srgb, var(--ridge-light) 63%, transparent) 55%, transparent 100%);
       translate: -50% -50%;
@@ -92,14 +92,15 @@
 .relief-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 0; font-size: .8125rem; line-height: 1.5; }
 .relief-caption strong { color: var(--ink); font: 550 .8125rem/1.5 ui-monospace, Menlo, monospace; white-space: nowrap; }
 .relief-caption a { color: var(--accent-ink); }
+:root[data-theme="dark"] .relief-caption a { color: var(--ice-blue); }
 .plate-credit { margin: 4px 0 0; font-size: .75rem; line-height: 1.5; }
 .relief figcaption a { text-decoration: underline; text-underline-offset: .2em; }
 
 /* The spotlight is a dispatch on the same editorial grid as the venue register. */
 .atlas .research-highlights { margin: clamp(32px,3.5vw,48px) auto 0; }
-.atlas .symposium-note { padding: clamp(24px,3.5vw,48px); border: 0; border-radius: 6px; background: var(--forest); color: var(--white); }
+.atlas .symposium-note { padding: clamp(24px,3.5vw,48px); border: 0; border-radius: 6px; background: var(--deep-navy); color: var(--white); }
 .atlas .symposium-note h2 { color: inherit; font: 400 clamp(2.4rem,4.3vw,4.4rem)/1.02 var(--serif); }
-.atlas .symposium-note :is(.highlight-link,.symposium-profile) { color: var(--mint); }
+.atlas .symposium-note .symposium-profile { color: var(--ice-blue); }
 .symposium-profile { overflow: hidden; }
 .symposium-profile svg { width: 100%; height: 100%; display: block; }
 @media (prefers-reduced-motion: no-preference) {
@@ -119,14 +120,14 @@
 
   /* Move the translucent cover, keeping the detailed SVG itself static. */
   .symposium-profile.trace-ready::after {
-    content: ""; position: absolute; inset: 0; background: var(--forest); opacity: .68;
+    content: ""; position: absolute; inset: 0; background: var(--deep-navy); opacity: .68;
   }
   .symposium-profile.playing::after {
     transform: translateX(100%); animation: trace-across .72s cubic-bezier(.65,0,.35,1);
   }
   @keyframes trace-across { from { transform: translateX(0); } }
 }
-.atlas .symposium-credit, .atlas .symposium-details time { color: #cbded3; }
+.atlas .symposium-credit, .atlas .symposium-details time { color: #d8dff1; }
 .atlas .venue-index { margin-top: 24px; }
 .atlas .venue-list li { border-radius: 4px; }
 .atlas-index .section-heading h2, .intro-copy h2, .bench-title, .atlas-index .final-cta h2 { font: 400 clamp(2.125rem,3.65vw,3.5rem)/1.03 var(--serif); letter-spacing: -.025em; }
@@ -179,16 +180,16 @@
 }
 
 
-.atlas .symposium-details .highlight-link { color: #102120; background: var(--mint); border-radius: 24px; }
+.atlas .symposium-details .highlight-link { color: var(--deep-navy); background: var(--lavender); border-radius: 24px; }
 .atlas .symposium-details .highlight-link::after { content: none; }
-.atlas .symposium-details .repo-action { color: var(--mint); background: transparent; border: 1px solid currentColor; }
+.atlas .symposium-details .repo-action { color: var(--lavender); background: transparent; border: 1px solid currentColor; }
 
 /* Tint the existing surface so filled, outlined and selected controls keep their hierarchy. */
 .atlas {
   --button-highlight: inset 0 0 0 1px currentColor,
     inset 0 0 0 8rem color-mix(in srgb, currentColor 12%, transparent);
 }
-.symposium-note, .software-detail-dark, .series-archive { --button-focus: var(--mint); }
+.symposium-note, .software-detail-dark, .series-archive { --button-focus: var(--lavender); }
 
 .atlas :where(.atlas-actions a, .symposium-details a, .button, .site-nav a,
   .header-cta, .theme-toggle, .nav-toggle, .filter-chip, .publication-link,
@@ -280,7 +281,7 @@
   .pointer-reticle {
     width: 24px;
     height: 24px;
-    border: 1px solid #a5edc9;
+    border: 1px solid var(--ice-blue);
     border-radius: 50%;
     box-shadow: 0 0 0 1px rgb(0 0 0 / .5);
   }
@@ -301,5 +302,5 @@
     border-radius: 2px;
     background: var(--accent-ink);
   }
-  :is(.map-node-agent,.software-preview-dark) .pointer-edge { background: #91e3ae; }
+  :is(.map-node-agent,.software-preview-dark) .pointer-edge { background: var(--lavender); }
 }

@@ -2,12 +2,12 @@
 .dlens-result strong { color: var(--ink); font-weight: 650; }
 
 .dlens-workflow {
-  --workflow-ink: #eef7f1;
-  --workflow-muted: #bacdc2;
-  --workflow-line: #71a18c;
-  --workflow-accent: #a8efc0;
-  --workflow-node: #12261f;
-  --workflow-node-line: #97c9ad59;
+  --workflow-ink: #f6f6ff;
+  --workflow-muted: #bdcbe5;
+  --workflow-line: #97a9df;
+  --workflow-accent: var(--lavender);
+  --workflow-node: #152140;
+  --workflow-node-line: #aebcef59;
   --workflow-gap: clamp(5px, 1vw, 12px);
   --workflow-period: 4s;
   container: experiment-loop / inline-size;
@@ -17,21 +17,21 @@
   justify-self: end;
   margin: 0;
   padding: clamp(14px, 2.2vw, 30px);
-  border: 1px solid #97c9ad44;
+  border: 1px solid #aebcef44;
   border-radius: 18px;
   background:
-    radial-gradient(circle, #c8efda18 1px, transparent 1px) 0 0 / 18px 18px,
-    linear-gradient(145deg, #1a342b, #0b1814 75%);
+    radial-gradient(circle, #d3d0f318 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(145deg, #223560, #101a31 75%);
   color: var(--workflow-ink);
-  box-shadow: 0 16px 40px #0a191f20;
+  box-shadow: 0 16px 40px #09112b20;
 }
 
 :root:not([data-theme="dark"]) .dlens-workflow {
   --workflow-ink: var(--ink);
   --workflow-muted: var(--muted);
-  --workflow-line: #537764;
+  --workflow-line: #606b99;
   --workflow-accent: var(--hero-accent);
-  --workflow-node: #f4f8f4;
+  --workflow-node: #f7f7ff;
   --workflow-node-line: var(--line);
   border-color: var(--line);
   background: var(--hero-surface);

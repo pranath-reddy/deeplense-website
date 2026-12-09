@@ -2,15 +2,18 @@
 name: DeepLense
 description: Visual identity for the DeepLense research website and publication graphics.
 colors:
-  forest: "#102D2C"
-  paper: "#F4F6F2"
-  paper-dark: "#0B1110"
-  paper-2: "#ECEFE9"
+  navy: "#14213E"
+  paper: "#F5F5FA"
+  paper-dark: "#0C1222"
+  paper-2: "#EBEDF7"
   white: "#FFFFFF"
-  ink: "#102120"
-  ink-dark: "#EDF4F0"
-  mint: "#A8EFC0"
-  accent-ink: "#2B6C52"
+  ink: "#14213E"
+  ink-dark: "#F6F6FF"
+  lavender: "#CDC6EF"
+  accent-ink: "#554892"
+  ice-blue: "#ABC9F6"
+  label-on-navy: "#DCD5FF"
+  poster-forest: "#102D2C"
   poster-paper: "#F3F4EB"
   poster-feature: "#B1E4C6"
 typography:
@@ -44,7 +47,7 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.venue}"
   event-spotlight:
-    backgroundColor: "{colors.forest}"
+    backgroundColor: "{colors.navy}"
     textColor: "{colors.white}"
     rounded: "{rounded.spotlight}"
 ---
@@ -70,22 +73,25 @@ For a website change, find the closest component in the page HTML and reuse its 
 
 ![Light and dark versions of the DeepLense mark and five web color roles shown side by side.](design/web-palette.svg)
 
-The component examples in the frontmatter use light mode. On the web, choose the CSS variable by its role. For example, a year label uses `var(--accent-ink)` so it stays readable on both paper and near-black. The website follows the device theme on first visit and remembers an explicit choice.
+The component examples in the frontmatter use light mode. On the web, choose the CSS variable by its role. Archive years use `var(--accent-ink)` on light paper and `var(--ice-blue)` in dark mode. The website follows the device theme on first visit and remembers an explicit choice.
 
 | CSS variable | Light | Dark | Role |
 | --- | --- | --- | --- |
-| `--paper` | `#F4F6F2` | `#0B1110` | Page background |
-| `--paper-2` | `#ECEFE9` | `#151D1B` | Quiet inset surfaces and venue cards |
-| `--hero-surface` | `#E6EFE8` | `#172922` | Interior masthead surface |
-| `--ink` | `#102120` | `#EDF4F0` | Titles and primary reading text |
-| `--ink-2` | `#213532` | `#CAD8D3` | Supporting copy |
-| `--muted` | `#52635E` | `#9CAAA6` | Dates, counts, captions and credits |
-| `--accent-ink` | `#2B6C52` | `#91E3AE` | Accent text, archive years and links |
-| `--forest` | `#102D2C` | `#123330` | Deep feature surface |
-| `--mint` | `#A8EFC0` | `#91E3AE` | Linework and filled actions on forest |
-| `--line` | `rgba(16,33,32,.16)` | `rgba(235,244,240,.15)` | Thin dividers and card edges |
+| `--paper` | `#F5F5FA` | `#0C1222` | Page background |
+| `--paper-2` | `#EBEDF7` | `#151F36` | Quiet inset surfaces and venue cards |
+| `--hero-surface` | `#E9E8F8` | `#1A2847` | Interior masthead surface |
+| `--ink` | `#14213E` | `#F6F6FF` | Titles and primary reading text |
+| `--ink-2` | `#2D3A58` | `#D4DAEE` | Supporting copy |
+| `--muted` | `#535F79` | `#A8B3CE` | Dates, counts, captions and credits |
+| `--accent-ink` | `#554892` | `#CDC6EF` | Accent text and links |
+| `--navy` | `#14213E` | `#19294C` | Deep feature surface |
+| `--deep-navy` | `#14213E` | `#14213E` | Fixed event background and dark text on lavender controls |
+| `--lavender` | `#CDC6EF` | `#CDC6EF` | Filled and outlined actions on navy |
+| `--ice-blue` | `#ABC9F6` | `#ABC9F6` | Spotlight linework, dark-mode mark and archive years |
+| `--label-on-navy` | `#DCD5FF` | `#DCD5FF` | Small labels on deep surfaces and the dark-mode publication link |
+| `--line` | `rgba(20,33,62,.16)` | `rgba(246,246,255,.15)` | Thin dividers and card edges |
 
-Green identifies the lab. A scientific figure can keep its own color scale and a partner can keep its identity colors. Use the poster palette below for fixed-color artwork. Its ivory is warmer than the website canvas.
+Navy anchors the website. Use lavender for actions on navy and ice blue for the linework beside them. Keep scientific color scales and partner identities intact. The 2026 poster templates use their own forest and ivory palette.
 
 ## Typography
 
@@ -111,17 +117,19 @@ Use surface color and thin rules to separate content. The floating navigation is
 
 ## Shapes
 
-Use the existing **ring, open inner arc and single point** for the lab mark. The point sits at the upper right. Spell the name **DeepLense**, including the final e. The horizontal lockup pairs it with a bold sans “DeepLense.” On the site the mark is 24px in the nav and 28px in the footer, with a 10px wordmark gap. Use forest on light surfaces and the site's mint mark (`#8FDDB8`) on dark. Use the dedicated small-size favicon for browser tabs. [Mark](dist/assets/deeplense-mark.svg) · [Wordmark lockup](dist/assets/deeplense-logo.svg) · [Favicon](dist/assets/favicon.svg)
+Use the existing **ring, open inner arc and single point** for the lab mark. The point sits at the upper right. Spell the name **DeepLense**, including the final e. The horizontal lockup pairs it with a bold sans “DeepLense.” On the site the mark is 24px in the nav and 28px in the footer, with a 10px wordmark gap. Use navy on light surfaces and the site's ice-blue mark (`#ABC9F6`) on dark. Use the dedicated small-size favicon for browser tabs. [Mark](dist/assets/deeplense-mark.svg) · [Wordmark lockup](dist/assets/deeplense-logo.svg) · [Favicon](dist/assets/favicon.svg)
 
 Website panels use restrained corners. Venue cards are 4px, the event spotlight is 6px, and the shared panel radius is 8px. Action pills and the floating nav are fully rounded. Poster tiles have square corners so rows read as a single sheet.
 
 ## Components
 
-**Actions.** Give the primary action a solid fill and secondary actions an outline or quiet surface. On the homepage, “Explore research” leads and “Software” sits beside it. In the event spotlight, “View the event” leads and “Get started” opens the repository. Both groups highlight the button surface on hover and keyboard focus. Inline source links retain their visible underline. Use the 44px control size and an accessible name for standalone icon actions such as Hugging Face or the theme switch. [Homepage markup](dist/index.html) · [Shared interaction states](dist/atlas.css)
+**Actions.** Give the primary action a solid fill and secondary actions an outline or quiet surface. On the homepage, “Explore research” leads and “Software” sits beside it. Keep the primary fill tied to `--ink` so it switches from navy to cool white (`#F6F6FF`) in dark mode. In the event spotlight, “View the event” leads and “Get started” opens the repository. Both groups highlight the button surface on hover and keyboard focus. Inline source links retain their visible underline. Use the 44px control size and an accessible name for standalone icon actions such as Hugging Face or the theme switch. [Homepage markup](dist/index.html) · [Shared interaction states](dist/atlas.css)
 
-**Archives and people.** Research shows a paper count below each green year. News uses the same pattern with an entry count. Keep the count in sync with filtered results and use the singular for one item. The people directory sets the leads together on a quiet tinted background, with names, affiliations and profile links sharing the same alignment. [Publications and people](dist/script.js) · [News archive](dist/news.js)
+**Archives and people.** Research shows a paper count below each year. News uses the same pattern with an entry count. Keep the count in sync with filtered results and use the singular for one item. The people directory sets the leads together on a quiet tinted background, with names, affiliations and profile links sharing the same alignment. [Publications and people](dist/script.js) · [News archive](dist/news.js)
 
 **Scientific images.** Identify what the image shows and how to read it. The homepage relief caption names the object, links to the original Webb image, and credits the image makers and license underneath. The venue cards use different line profiles derived from FlowLensing simulations, with one shared source note explaining that peak height represents brightness. Keep a decorative trace hidden from screen readers when the caption already carries its meaning. Give an informative figure its own text alternative. [Homepage figures and credits](dist/index.html) · [Venue linework](dist/assets/lens-profiles.svg)
+
+To rebuild the [Webb relief](design/render-relief.py) and its inline previews together, run `python3 design/render-relief.py dist/assets --index dist/index.html` with NumPy and Pillow installed. Keep the image versions in the homepage preload and `atlas.css` in sync.
 
 **Motion.** A heading can rise 5px and settle once when it enters view. Existing entrances run about 280–320ms and button highlights take 150ms. Reuse the site's easing and observer. Keep important content visible before scripts run, limit pointer accents to fine pointers that support hover, and honor reduced motion. The DLens workflow can loop while visible and pauses when the document is hidden. [Motion implementation](dist/motion.js) · [Pointer behavior](dist/pointer.js)
 
