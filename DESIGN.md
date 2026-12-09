@@ -110,7 +110,7 @@ Give each published venue its own cell. The venue grid moves from four columns t
 
 ## Elevation & Depth
 
-Use surface color and thin rules to separate content. The floating navigation is the main translucent surface. Its 58px desktop capsule uses the theme's paper at 75% opacity over a 22px backdrop blur. It becomes 56px tall at the compact breakpoint. Preserve the opaque fallback for browsers without blur and for reduced transparency, higher contrast or forced colors. Keep text and focus indicators legible as the nav crosses bright imagery. [Navigation styles](dist/atlas.css)
+Use surface color and thin rules to separate content. The floating navigation is the main translucent surface. Its 58px desktop capsule uses the theme's paper at 68% opacity over a 22px backdrop blur. The active page label sits on an opaque, lightly tinted background to preserve contrast over images. It becomes 56px tall at the compact breakpoint. Preserve the opaque fallback for browsers without blur and for reduced transparency, higher contrast or forced colors. Keep text and focus indicators legible as the nav crosses bright imagery. [Navigation styles](dist/atlas.css)
 
 ## Shapes
 

@@ -19,7 +19,7 @@
 .atlas .site-header:has(> .brand:only-child) { grid-template-columns: auto; padding-inline: 18px; }
 @supports ((-webkit-backdrop-filter: blur(22px)) or (backdrop-filter: blur(22px))) {
   .atlas .site-header {
-    background: color-mix(in srgb, var(--paper) 75%, transparent);
+    background: color-mix(in srgb, var(--paper) 68%, transparent);
     -webkit-backdrop-filter: blur(22px);
     backdrop-filter: blur(22px);
   }
@@ -38,7 +38,7 @@
   .atlas .site-nav a.active { position: relative; isolation: isolate; color: var(--accent-ink); }
   .nav-current-mark {
     position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
-    background: color-mix(in srgb, var(--accent-ink) 11%, transparent);
+    background: color-mix(in srgb, var(--accent-ink) 11%, var(--paper));
   }
 }
 .opening { padding-top: clamp(108px, 9vw, 136px); }

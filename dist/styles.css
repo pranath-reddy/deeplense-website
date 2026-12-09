@@ -99,7 +99,7 @@ img { display: block; max-width: 100%; }
 .site-nav .nav-parent-link { display: none; }
 .header-parent-link:active, .header-cta:active, .button:active { transform: scale(.97); }
 .header-actions { justify-self: end; display: flex; align-items: center; gap: 12px; }
-.header-parent-link { padding: 9px 2px; color: var(--muted); font-size: 13px; font-weight: 600; transition: color .2s, transform .12s; }
+.header-parent-link { padding: 9px 2px; color: var(--ink-2); font-size: 13px; font-weight: 600; transition: color .2s, transform .12s; }
 .header-parent-link:hover { color: var(--ink); }
 .theme-toggle { width: var(--control-size); height: var(--control-size); padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--control-radius); background: transparent; color: var(--ink); cursor: pointer; transition: color .2s, background .2s, border-color .2s, transform .12s; }
 a:focus-visible, button:focus-visible, summary:focus-visible {
