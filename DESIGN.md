@@ -122,7 +122,7 @@ The [horizontal lockup](dist/assets/deeplense-logo.svg) pairs the mark with **De
 
 **Printed posters.** Use the [navy poster logo](dist/assets/deeplense-logo-navy-poster.png) on light backgrounds. The heavier ring and lettering help the name read at a distance. The transparent PNG is 4800 × 1080 pixels. Scale it proportionally and allow up to 16 inches of width for 300 ppi.
 
-The [browser favicon](dist/assets/favicon.svg) and [Hugging Face avatar](dist/assets/deeplense-huggingface.svg) use slightly thicker arcs to keep both visible at small sizes. The favicon has rounded corners. The avatar has extra padding and a solid navy square so Hugging Face can apply its own rounding. Upload the [1024 × 1024 PNG](dist/assets/deeplense-huggingface.png) and check it at 80px in the profile header and 14px beside a repository name. The homepage link uses the [Hugging Face icon](dist/assets/hugging-face.svg).
+The [Hugging Face avatar](dist/assets/deeplense-huggingface.svg) uses the same ring, tapered arcs and rim point as the website and profile banner. Center the ice-blue mark on a solid navy square with about 11% padding on each side. Leave corner rounding to Hugging Face. Upload the [1024 × 1024 PNG](dist/assets/deeplense-huggingface.png) and check it at 80px in the profile header and 14px beside a repository name. Reserve the heavier strokes and rounded corners for the [browser favicon](dist/assets/favicon.svg). The homepage link uses the [Hugging Face icon](dist/assets/hugging-face.svg).
 
 **Profile and repository banners.** Only the paired arcs and rim point move. The animation loops every six seconds. Use the static image when readers prefer reduced motion.
 

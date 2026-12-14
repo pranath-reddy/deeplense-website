@@ -135,7 +135,7 @@ For presentations, download the [animated logo](dist/assets/deeplense-logo.gif) 
 
 For print on white or light backgrounds, use the [navy poster logo](dist/assets/deeplense-logo-navy-poster.png). This transparent 4800 × 1080 PNG has a heavier ring and lettering and prints at 16 × 3.6 inches at 300 ppi.
 
-The [browser favicon](dist/assets/favicon.svg) and [Hugging Face avatar](dist/assets/deeplense-huggingface.svg) use slightly thicker arcs on navy. Upload the [1024 × 1024 avatar PNG](dist/assets/deeplense-huggingface.png) to the DeepLense organization profile. See the [design guide](DESIGN.md#shapes) for sizing and padding.
+The [Hugging Face avatar](dist/assets/deeplense-huggingface.svg) uses the website mark on navy. The [browser favicon](dist/assets/favicon.svg) has heavier strokes for small sizes. Upload the [1024 × 1024 avatar PNG](dist/assets/deeplense-huggingface.png) to the DeepLense organization profile. See the [design guide](DESIGN.md#shapes) for sizing and padding.
 
 For the 2027 ML4SCI GSoC project list, use the [animated WebP](design/ml4sci/deeplense-stacked.webp). The [animated GIF](design/ml4sci/deeplense-stacked.gif), [static PNG](design/ml4sci/deeplense-stacked.png) and [SVG source](design/ml4sci/deeplense-stacked.svg) are stored alongside it. These files sit outside the deployed website.
 
