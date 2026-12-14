@@ -15,6 +15,24 @@
   display: block;
 }
 
+.intro-copy > .intro-origin {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.intro-copy .inline-link { margin-top: 24px; }
+
+.atlas-index .intro-copy h2 {
+  margin-top: 8px;
+  color: var(--accent-ink);
+  text-wrap: balance;
+}
+
+@media (max-width: 720px) {
+  .atlas-index .intro-section { gap: 16px; }
+}
+
 @font-face {
   font-family: "Symposium Fallback";
   src: local("Georgia"), local("Roboto"), local("Liberation Sans");
