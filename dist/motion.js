@@ -30,12 +30,12 @@
 
     // All scroll entrances are one-shot. Let the browser detect visibility and
     // composite the animation without running a JavaScript loop during scrolling.
-    const profile = main.querySelector('.symposium-profile');
+    const profiles = main.querySelectorAll('.symposium-profile');
     const targets = [...main.querySelectorAll('section')].map(section => section.querySelector('h2'))
       .filter(heading => heading && heading.getBoundingClientRect().top >= innerHeight &&
         !heading.closest('.symposium-note'));
     targets.push(...main.querySelectorAll('.pipeline-icon, .venue-list svg'));
-    if (profile) targets.push(profile);
+    targets.push(...profiles);
 
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -45,7 +45,9 @@
         entry.target.classList.add('playing');
       }
     }, { rootMargin: '0px 0px -6% 0px' });
-    if (profile && !seen.has(profile)) profile.classList.add('trace-ready');
+    for (const profile of profiles) {
+      if (!seen.has(profile)) profile.classList.add('trace-ready');
+    }
     for (const target of targets) {
       if (!seen.has(target)) observer.observe(target);
     }
@@ -87,7 +89,7 @@
       stopDiagram?.();
       observer.disconnect();
       for (const target of targets) target.classList.remove('playing');
-      profile?.classList.remove('trace-ready');
+      for (const profile of profiles) profile.classList.remove('trace-ready');
       picker?.removeEventListener('change', context.showProject);
     };
   });

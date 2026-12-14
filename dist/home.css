@@ -28,6 +28,83 @@
   --serif: "Instrument Serif", "Symposium Fallback", Georgia, serif;
 }
 
+.home-spotlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.25vw, 16px);
+}
+
+.atlas .home-spotlights .symposium-note {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 2.25vw, 32px);
+  background: var(--spotlight-surface);
+}
+
+.spotlight-ml4ps {
+  --spotlight-surface: #192e50;
+  --spotlight-accent: var(--ice-blue);
+}
+
+.spotlight-aaai {
+  --spotlight-surface: #27294d;
+  --spotlight-accent: var(--lavender);
+}
+
+.spotlight-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -8px 0 10px;
+  color: var(--spotlight-accent);
+  font-size: .875rem;
+  font-weight: 550;
+}
+
+.atlas .spotlight-meta .symposium-profile {
+  position: relative;
+  display: block;
+  inset: auto;
+  z-index: auto;
+  width: 44%;
+  height: auto;
+  aspect-ratio: 320 / 146;
+  stroke-width: 1.15;
+}
+
+.atlas .home-spotlights .symposium-note h2 {
+  max-width: none;
+  font-size: clamp(2rem, 3.15vw, 3rem);
+  text-wrap: wrap;
+}
+
+.home-spotlights .symposium-credit {
+  max-width: none;
+  margin: 8px 0 18px;
+  font-size: .9375rem;
+}
+
+.atlas .home-spotlights .symposium-details {
+  gap: 8px;
+  margin-top: auto;
+}
+
+@media (max-width: 720px) {
+  .home-spotlights { grid-template-columns: minmax(0, 1fr); }
+  .atlas .spotlight-meta .symposium-profile { max-width: 200px; }
+  .spotlight-meta { margin-top: 0; }
+}
+
+@media (min-width: 721px) and (max-width: 840px), (max-width: 390px) {
+  .atlas .home-spotlights .highlight-link { padding-inline: 10px; gap: 4px; font-size: .875rem; }
+}
+
+@media (max-width: 355px) {
+  .atlas .home-spotlights .symposium-note h2 { font-size: 1.75rem; }
+  .atlas .home-spotlights .highlight-link { font-size: .8125rem; padding-inline: 8px; }
+}
+
 .lab-showcase {
   --showcase-height: clamp(480px, 63svh, 630px);
   --hero-inset: clamp(28px, 5vw, 72px);
