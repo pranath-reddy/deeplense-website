@@ -158,14 +158,19 @@
 
 .event-ml4ps .event-links a { gap: 6px; }
 
-.event-gallery.event-gallery-ml4ps {
-  grid-template-columns: 2.4fr 1fr 1fr;
+.event-gallery-ml4ps, .event-gallery-neurips {
   gap: clamp(5px, 1vw, 10px);
   align-items: start;
 }
 
+.event-gallery-ml4ps { grid-template-columns: 2.4fr 1fr 1fr; }
 .event-gallery-ml4ps .event-photo img { aspect-ratio: 15 / 32; }
 .event-gallery-ml4ps .event-photo:first-child img { aspect-ratio: 9 / 8; }
+
+/* Match the height of the 4:3 photo and the two 3:4 portraits. */
+.event-gallery-neurips { grid-template-columns: 16fr 9fr 9fr; align-self: start; }
+.event-gallery-neurips picture { min-width: 0; }
+.event-gallery-neurips figcaption { grid-column: 1 / -1; padding-top: 0; }
 
 @media (max-width:980px) {
   .atlas .site-header { inset-block-start: 8px; padding-inline: 16px 6px; height: 56px; column-gap: 6px; }
