@@ -38,7 +38,7 @@
     :root[data-theme="dark"] .relief-screen { --relief-preview: url("data:image/webp;base64,UklGRiwDAABXRUJQVlA4ICADAACwGQCdASoAAWQAPul0slIpJyUvpphZEfAdCWdu3V4EESpXermfA8TthmrfCgQiQdq917hy/gMG7m3Tx3a+rpLExWuvz/qZU6KjPpaN4vDeDFWMgGmNWNNxwD70DeDtT6t3neBygi9KAZfYWIPBK38Cky9UXfgnWR3MO8m+XVDKSnp5GLvzt/nisEPBd2TbhlwnobiEp3eFpijppqqxlvEUvgpwSTSXbqGQ9mSmJBzPquPn7iABTrCzRxPUomc88TKeW7L1Q4Mt0+h448TOfKRmZzTR7+AAAP7xTmKvPw2Ygg30t/fMlMnQxJd7P3sQGXQLyeBvUQtRhumeSquY6F+E+Fs1NrSSDNEc1717tQVSYtiUtfOT/AmzR9BNYpWY/6GxXS7EzEKZXfLQHax9xXFEIE9d+mPAuJbZxZq8E8bL+HrL0PCfpBIxbIN4PB8cwFzMCehIkkUSM6PdMCVyoASGodRtOWkXrf92DooWykRWhU1/C66o3Qc2uo0h2Gs1BNojWFQaBh09Ury+QzofAiT9vA1CeSOJufQBrBfOS4dCLY6o72BQuxSZf4E72YgdVNiOKqEN6wGbjyq2pFPTqYCifSAdA9QAsSTM1R1SxkYm5PE1VuauOAAELmyY5YYN0stjEK/zxM0M/5s/Jj8h1epwTnHbeSihca+WK/tY/RWVkBVvNcZgID6wCtZxih7O63dD8P7UxPLGpo5bb7DJOigoRztfhk+BloBsxAQ1/Pf4L+HEVSTIpGDCXJ8QQLGwMj4OA+CwvzwUqE2hqhH3bAzEdIAjWwextyb2bonhMYKf01C7MBUvscAupictZL0XspQA/KsnqceBL0ao1lzl0X+H5+Hduhfwv64Y24fcdb6vfWj1fsHpiVfFBfzDk0K3Nnw3pqu0xUc5HbDmK8aGqt0sjlGC7tUgEcotbAgN0WhPjHCKhBcVmj8OqUuybmt+RO37L9cajrxMfIJXcXAK9lW3ZC1ytv+stSBztGFT3mPYcoX0aUB4MaHrOg9XWqagAD5jvuJsEDeqAJbjd9TzOhI8UAWr1NIDy36TgAAAAAAAAA=="); }
   </style>
   <link rel="stylesheet" href="styles.css?v=20261209frost">
-  <link rel="stylesheet" href="home.css?v=20261213sizing">
+  <link rel="stylesheet" href="home.css?v=20261213fig6">
   <link rel="stylesheet" href="dlens.css?v=20261209navy">
   <link rel="stylesheet" href="/typography.css?v=20261206font">
   <link rel="stylesheet" href="/atlas.css?v=20261213gallery">
@@ -46,6 +46,7 @@
   <script defer src="/assets/gsap-3.15.1/gsap.min.js"></script>
   <script defer src="/motion.js?v=20261213cards"></script>
   <script defer src="/pointer.js?v=20261206reliefload"></script>
+  <script defer src="/lab.js?v=20261213fig6"></script>
 </head>
 <body class="atlas atlas-index home-page">
   <a class="skip-link" href="/#content">Skip to content</a>
@@ -221,11 +222,19 @@
         <legend class="sr-only">Featured research project</legend>
         <label>
           <input class="sr-only" type="radio" name="hero-slide" id="hero-dlens" value="dlens" checked>
-          <span>DeepLense AI Scientist</span>
+          <span><span class="project-name">DeepLense AI Scientist</span><span class="project-short">DLens</span></span>
         </label>
         <label>
           <input class="sr-only" type="radio" name="hero-slide" id="hero-flowlensing" value="flowlensing">
           <span>FlowLensing</span>
+        </label>
+        <label>
+          <input class="sr-only" type="radio" name="hero-slide" id="hero-polar" value="polar">
+          <span>Polar Prior</span>
+        </label>
+        <label>
+          <input class="sr-only" type="radio" name="hero-slide" id="hero-physlensdiff" value="physlensdiff">
+          <span>PhysLensDiff</span>
         </label>
       </fieldset>
       <div class="lab-hero">
@@ -247,7 +256,24 @@
             <a class="lab-link" href="https://github.com/ML4SCI/DeepLense-AI-Scientist">View the code</a>
           </div>
         </div>
-        <figure class="lens-study" aria-labelledby="lens-study-title">
+        <div class="lab-hero-copy polar-copy">
+          <p class="lab-affiliation">ML4PS · 2026</p>
+          <h2>Polar Prior</h2>
+          <p class="lab-lede">Unwrapping a lens ring into a band puts points at the same radius on one line. Subtracting the average brightness along each line reveals local features.</p>
+          <div class="lab-actions">
+            <a class="button primary" href="/papers/2026_polar-coordinate-prior_strong-lens-representations.pdf">Read the paper</a>
+          </div>
+        </div>
+        <div class="lab-hero-copy physlens-copy">
+          <p class="lab-affiliation">AAAI AI2ASE Workshop · 2027</p>
+          <h2>PhysLensDiff</h2>
+          <p class="lab-lede">Can we reproduce the arcs in a simulated lens? PhysLensDiff uses the full deflection field, a map of how gravity bends light. The analytic renderer approximates that field.</p>
+          <p class="dlens-result">PhysLensDiff gave a closer match in <strong>433 of 450</strong> test systems.</p>
+          <div class="lab-actions">
+            <a class="button primary" href="/papers/2027_ai2ase_physlensdiff.pdf">Read the paper</a>
+          </div>
+        </div>
+        <figure class="lens-study flow-study" aria-labelledby="lens-study-title">
           <div class="lens-study-header">
             <h2 id="lens-study-title">Simulating strong lenses</h2>
             <span>Research example</span>
@@ -288,6 +314,82 @@
             </div>
           </fieldset>
           <figcaption>The arcs form when a foreground galaxy bends light from a galaxy behind it. <a class="lab-link" href="https://arxiv.org/abs/2510.07878">See the FlowLensing paper</a>.</figcaption>
+        </figure>
+        <figure class="lens-study polar-study" aria-labelledby="polar-title">
+          <div class="lens-study-header">
+            <h3 id="polar-title">Unwrapping a lens</h3>
+            <span>Synthetic example</span>
+          </div>
+          <div class="lens-study-pair">
+            <div class="lens-panel">
+              <div class="lab-plate polar-ring" role="img" aria-label="A circular lens with a bright spot at 324 degrees, near the lower right.">
+                <div class="polar-ray"></div>
+              </div>
+              <span>Lens image</span>
+            </div>
+            <div class="lens-panel">
+              <div class="lab-plate polar-band" role="img" aria-label="The same ring unwrapped from zero to 360 degrees. The bright spot is near the right edge.">
+                <div class="polar-cursor"></div>
+              </div>
+              <span>Polar view</span>
+            </div>
+          </div>
+          <div class="polar-control" hidden>
+            <label for="polar-angle">Angle</label>
+            <input type="range" id="polar-angle" min="0" max="360" value="324" aria-describedby="polar-help">
+            <span aria-hidden="true">324°</span>
+          </div>
+          <figcaption id="polar-help"><span hidden>Trace either image or drag the slider. </span>The bright spot at 324° marks the same point in both views.</figcaption>
+        </figure>
+        <figure class="lens-study physlens-study" aria-labelledby="physlens-title">
+          <div class="lens-study-header">
+            <h3 id="physlens-title">Comparing renderers</h3>
+            <a class="lab-link" href="/papers/2027_ai2ase_physlensdiff.pdf#page=16" aria-label="View Figure 6 in the PhysLensDiff paper">Figure 6 <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="physlens-grid" aria-live="polite" aria-atomic="true">
+            <div class="lens-panel">
+              <div class="lab-plate" role="img" aria-label="Reference image from the lens simulator"></div>
+              <span>Simulation<strong>Reference</strong></span>
+            </div>
+            <div class="lens-panel">
+              <div class="lab-plate" role="img" aria-label="PhysLensDiff rendering using the full deflection field"></div>
+              <span><span class="field-name">PhysLensDiff</span><span class="field-short">Full field</span><strong data-field-score>0.92</strong></span>
+            </div>
+            <div class="lens-panel">
+              <div class="lab-plate" role="img" aria-label="Rendering using the analytic lens model"></div>
+              <span>Analytic<strong data-analytic-score>0.27</strong></span>
+            </div>
+          </div>
+          <fieldset class="lens-samples" aria-describedby="physlens-help" hidden>
+            <legend>Choose a lens system</legend>
+            <div class="lens-sample-options">
+              <label class="lens-sample">
+                <input class="sr-only" type="radio" name="physlens-system" value="1" data-field="0.99" data-analytic="0.98" aria-label="Lens system 1">
+                <span class="lens-thumbnail" aria-hidden="true"></span>
+              </label>
+              <label class="lens-sample">
+                <input class="sr-only" type="radio" name="physlens-system" value="2" data-field="0.98" data-analytic="0.87" aria-label="Lens system 2">
+                <span class="lens-thumbnail" aria-hidden="true"></span>
+              </label>
+              <label class="lens-sample">
+                <input class="sr-only" type="radio" name="physlens-system" value="3" data-field="0.93" data-analytic="0.83" aria-label="Lens system 3">
+                <span class="lens-thumbnail" aria-hidden="true"></span>
+              </label>
+              <label class="lens-sample">
+                <input class="sr-only" type="radio" name="physlens-system" value="4" data-field="0.61" data-analytic="0.52" aria-label="Lens system 4">
+                <span class="lens-thumbnail" aria-hidden="true"></span>
+              </label>
+              <label class="lens-sample">
+                <input class="sr-only" type="radio" name="physlens-system" value="5" data-field="0.98" data-analytic="0.87" aria-label="Lens system 5">
+                <span class="lens-thumbnail" aria-hidden="true"></span>
+              </label>
+              <label class="lens-sample">
+                <input class="sr-only" type="radio" name="physlens-system" value="6" data-field="0.92" data-analytic="0.27" aria-label="Lens system 6" checked>
+                <span class="lens-thumbnail" aria-hidden="true"></span>
+              </label>
+            </div>
+          </fieldset>
+          <figcaption id="physlens-help">Each score is the pixel correlation with the simulation. The closer it is to 1, the better the match.</figcaption>
         </figure>
         <figure class="dlens-workflow" aria-labelledby="dlens-workflow-title">
           <h3 id="dlens-workflow-title">The DLens experiment loop</h3>

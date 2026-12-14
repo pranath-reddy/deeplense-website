@@ -163,6 +163,19 @@
 
 .hero-switch input:checked + span { border-bottom-color: var(--accent-ink); color: var(--ink); }
 .hero-switch input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hero-switch .project-short { display: none; }
+
+@media (max-width: 650px) {
+  .hero-switch .project-name { display: none; }
+  .hero-switch .project-short { display: inline; }
+}
+@media (max-width: 440px) {
+  .atlas-index .lab-showcase .hero-switch {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (min-width: 801px) {
   :root[data-theme="dark"] .lab-showcase:has(#hero-overview:checked) .hero-switch {
@@ -180,10 +193,12 @@
   padding: 86px var(--hero-inset) 32px;
 }
 
-.sky-figure, .flowlensing-copy, .dlens-copy, .lens-study, .dlens-workflow { display: none; }
+.sky-figure, .lab-hero-copy:not(.overview-copy), .lens-study, .dlens-workflow { display: none; }
 
 .lab-showcase:has(:is(#hero-flowlensing, #hero-dlens):checked) .overview-copy { display: none; }
-.lab-showcase:has(#hero-flowlensing:checked) :is(.flowlensing-copy, .lens-study),
+.lab-showcase:has(#hero-flowlensing:checked) :is(.flowlensing-copy, .flow-study),
+.lab-showcase:has(#hero-polar:checked) :is(.polar-copy, .polar-study),
+.lab-showcase:has(#hero-physlensdiff:checked) :is(.physlens-copy, .physlens-study),
 .lab-showcase:has(#hero-dlens:checked) :is(.dlens-copy, .dlens-workflow) { display: block; }
 
 .lab-showcase:has(#hero-overview:checked) .lab-hero {
@@ -349,7 +364,7 @@
   margin-bottom: 16px;
 }
 
-.lens-study-header h2 {
+.lens-study-header :is(h2, h3) {
   margin: 0;
   font-size: clamp(1.05rem, 1.7vw, 1.3rem);
   font-weight: 650;
@@ -389,12 +404,12 @@
 
 .lens-samples { min-width: 0; margin: 16px 0 0; padding: 0; border: 0; }
 .lens-samples legend { margin-bottom: 8px; padding: 0; color: var(--study-muted); font-size: .875rem; }
-.lens-sample-options { display: grid; grid-template-columns: repeat(5, minmax(0, 48px)); gap: 6px; }
-.lens-sample { position: relative; cursor: pointer; }
+.lens-sample-options { display: grid; grid-template-columns: repeat(5, minmax(0, 54px)); margin-inline-start: -3px; }
+.lens-sample { position: relative; display: grid; align-items: center; min-height: 44px; padding-inline: 3px; cursor: pointer; }
 
 .lens-thumbnail {
   display: block;
-  min-height: 44px;
+  width: 100%;
   border: 2px solid transparent;
   border-radius: 6px;
   box-shadow: 0 0 0 1px var(--study-line);
@@ -412,12 +427,148 @@
 
 .lens-study figcaption a { color: var(--study-ink); text-decoration-color: var(--study-muted); }
 
-@media (min-width: 801px) and (max-width: 1024px) {
-  .lab-showcase:has(#hero-dlens:checked) .lab-hero {
-    grid-template-columns: minmax(0, 610px);
-    justify-content: center;
-    gap: 24px;
+/* Paired scientific illustrations. Each project loads one sheet on selection. */
+.lab-plate {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background-color: #070c1b;
+  background-repeat: no-repeat;
+}
+.polar-study .lab-plate {
+  background-image: url("assets/lab-polar.webp");
+  background-size: 200% 100%;
+}
+.polar-band { background-position: right top; }
+.polar-study:has(.polar-control:not([hidden])) .lab-plate {
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+}
+.polar-ray, .polar-cursor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #fff;
+}
+.polar-ray { transform: rotate(36deg); }
+.polar-cursor { transform: translateX(90%); }
+.polar-ray::before, .polar-cursor::before {
+  content: "";
+  position: absolute;
+  opacity: .65;
+}
+.polar-ray::before {
+  top: 50%;
+  left: 50%;
+  width: 44%;
+  border-top: 1px dashed;
+}
+.polar-cursor::before { inset: 6% auto 6% 0; border-left: 1px dashed; }
+.polar-ray::after, .polar-cursor::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 80%;
+  width: clamp(12px, 1.3vw, 18px);
+  aspect-ratio: 1;
+  border: 2px solid;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #070c1b99, inset 0 0 0 1px #070c1b99;
+  transform: translate(-50%, -50%);
+}
+.polar-cursor::after { top: 40%; left: 0; }
+.polar-ring::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: var(--ice-blue);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.polar-control:not([hidden]) {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+  color: var(--study-muted);
+  font-size: .875rem;
+}
+.polar-control input {
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--study-accent);
+}
+@media (forced-colors: none) {
+  .polar-control input {
+    appearance: none;
+    background: linear-gradient(var(--study-line), var(--study-line)) center / 100% 3px no-repeat;
   }
+  .polar-control input::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--study-accent);
+  }
+  .polar-control input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--study-accent);
+  }
+}
+.polar-control span {
+  min-width: 4ch;
+  text-align: right;
+  color: var(--study-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Figure 6, rows 2–4. The static view shows the final column. */
+.physlens-study { container-type: inline-size; }
+.physlens-study .lens-study-header a { color: var(--study-accent); }
+.physlens-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.physlens-study :is(.lab-plate, .lens-thumbnail) {
+  aspect-ratio: 198 / 197;
+  background-image: url("assets/lab-physlensdiff.webp");
+  background-size: 600% 300%;
+  background-position: var(--system, 100%) 0%;
+}
+.physlens-grid .lens-panel:nth-child(2) .lab-plate { background-position-y: 50%; }
+.physlens-grid .lens-panel:nth-child(3) .lab-plate { background-position-y: 100%; }
+.physlens-grid strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--study-ink);
+}
+.physlens-grid .lens-panel:first-child strong { font-size: inherit; line-height: 1.5rem; font-weight: 500; }
+.physlens-grid .field-short { display: none; }
+.physlens-study .lens-sample-options { grid-template-columns: repeat(6, minmax(0, 54px)); }
+@container (max-width: 22rem) {
+  .physlens-grid { gap: 4px; }
+  .physlens-grid .lens-panel > span { padding-inline: 0; font-size: .75rem; }
+}
+@container (max-width: 17rem) {
+  .physlens-grid .field-name { display: none; }
+  .physlens-grid .field-short { display: inline; }
 }
 
 @media (max-width: 800px) {
@@ -527,6 +678,5 @@
     margin-bottom: 8px;
   }
 
-  :root:not([data-theme="dark"]) .lab-showcase .lab-hero { padding-top: 0; }
   :root:not([data-theme="dark"]) .overview-copy { padding-top: 46px; }
 }
