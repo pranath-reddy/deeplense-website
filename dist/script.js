@@ -1,3 +1,5 @@
+const healPinnUrl = "https://openreview.net/pdf?id=uHEzQKTPMg";
+
 const publications = [
   {
     year: 2027,
@@ -106,7 +108,7 @@ const publications = [
     summary: "Joint-embedding predictive learning paired with a lens-equation physical encoder.",
     tags: ["representations", "physics", "dark-matter"],
     labels: ["ML4PS", "JEPA", "Foundation models"],
-    href: "https://ml4physicalsciences.github.io/2025/files/NeurIPS_ML4PS_2025_340.pdf"
+    href: "https://openreview.net/pdf?id=8dSG1MQtez"
   },
   {
     year: 2025,
@@ -115,7 +117,7 @@ const publications = [
     summary: "Geometry-aware windows and lens-equation encoding for sparse-data morphology classification.",
     tags: ["physics", "dark-matter"],
     labels: ["ML4PS", "Swin Transformer", "PINN"],
-    href: "https://ml4physicalsciences.github.io/2025/files/NeurIPS_ML4PS_2025_252.pdf"
+    href: healPinnUrl
   },
   {
     year: 2025,
@@ -124,7 +126,7 @@ const publications = [
     summary: "A direct test of whether better-looking reconstructions also improve downstream physical estimates.",
     tags: ["generation", "dark-matter"],
     labels: ["ML4PS", "Super-resolution", "LSST-like"],
-    href: "https://ml4physicalsciences.github.io/2025/files/NeurIPS_ML4PS_2025_317.pdf"
+    href: "https://openreview.net/pdf?id=uf6xLqnqn4"
   },
   {
     year: 2025,
@@ -151,7 +153,7 @@ const publications = [
     summary: "A ViT physical encoder and lens-equation inversion improve compact morphology classifiers.",
     tags: ["physics", "dark-matter"],
     labels: ["ML4PS", "PINN", "Vision Transformer"],
-    href: "https://ml4physicalsciences.github.io/2024/files/NeurIPS_ML4PS_2024_78.pdf"
+    href: "https://openreview.net/pdf?id=C4wB1XiqUM"
   },
   {
     year: 2024,
@@ -160,7 +162,7 @@ const publications = [
     summary: "Adaptive loop unrolling learns from sparse pairs when the observing operator is not exactly known.",
     tags: ["generation", "physics"],
     labels: ["ML4PS", "Semi-supervision", "Inverse problems"],
-    href: "https://ml4physicalsciences.github.io/2024/files/NeurIPS_ML4PS_2024_110.pdf"
+    href: "https://openreview.net/pdf?id=nOcyJ1aSRv"
   },
   {
     year: 2024,
@@ -169,7 +171,7 @@ const publications = [
     summary: "The lens equation supplies supervision when high-resolution targets are unavailable.",
     tags: ["generation", "physics"],
     labels: ["ML4PS", "Unsupervised", "Super-resolution"],
-    href: "https://ml4physicalsciences.github.io/2024/files/NeurIPS_ML4PS_2024_124.pdf"
+    href: "https://openreview.net/pdf?id=1NwurwywW4"
   },
   {
     year: 2023,
@@ -243,7 +245,7 @@ const people = [
   { initials: "PU", name: "Prajwal Uday", affiliation: "RWTH Aachen University", focus: "Physics-informed unsupervised super-resolution of strong-lensing images.", links: [["GSoC project", "https://summerofcode.withgoogle.com/programs/2026/organizations/machine-learning-for-science-ml4sci"]] },
   { initials: "JC", name: "Jen-Yu Chang", affiliation: "NYCU, Taiwan", focus: "Hybrid quantum-classical representation learning for dark-matter substructure.", links: [["GSoC project", "https://summerofcode.withgoogle.com/programs/2026/organizations/machine-learning-for-science-ml4sci"]] },
   { initials: "BC", name: "Bryan Chen", affiliation: "Ecole Polytechnique", focus: "Physics-guided machine learning for gravitational lensing.", links: [["GitHub", "https://github.com/BryanBradfo"]] },
-  { initials: "DS", name: "Dhruv Srivastava", affiliation: "UIUC", focus: "HEAL-PINN, sparse-data learning, and gravitational-lens finding.", links: [["Research", "https://ml4physicalsciences.github.io/2025/files/NeurIPS_ML4PS_2025_252.pdf"]] },
+  { initials: "DS", name: "Dhruv Srivastava", affiliation: "UIUC", focus: "HEAL-PINN, sparse-data learning, and gravitational-lens finding.", links: [["Research", healPinnUrl]] },
   { initials: "KM", name: "Kartik Mandar", affiliation: "University of Catania", focus: "DeepLense data-processing pipelines for LSST-scale observations.", links: [["Website", "https://www.kartikmandar.com/"]] },
   { initials: "SN", name: "Susmit Neogi", affiliation: "IIT Bombay", focus: "Physics-guided machine learning on real gravitational-lensing images.", links: [["GSoC project", "https://summerofcode.withgoogle.com/programs/2026/organizations/machine-learning-for-science-ml4sci"]] },
   { initials: "MJ", name: "Michael Jiao", affiliation: "Harvard", focus: "Machine learning for gravitational-lens finding.", links: [["GSoC project", "https://summerofcode.withgoogle.com/programs/2026/organizations/machine-learning-for-science-ml4sci"]] }
