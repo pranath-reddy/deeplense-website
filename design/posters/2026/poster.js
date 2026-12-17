@@ -56,7 +56,15 @@ async function renderPoster() {
 
   const poster = document.querySelector("#poster");
   poster.dataset.featured = count;
-  poster.querySelector(".year").textContent = posterEdition.year;
+  const year = poster.querySelector(".year");
+  year.textContent = posterEdition.year;
+  if (count === "1") {
+    const separator = document.createElement("span");
+    separator.className = "separator";
+    separator.textContent = " • ";
+    year.append(separator, `${entries.length + posterEdition.papers.length} papers`);
+  }
+
   const features = entries.map(createFeature);
   poster.querySelector(".lead").append(...features);
   poster.querySelector(".paper-grid").append(...posterEdition.papers.map(createPaper));

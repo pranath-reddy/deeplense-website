@@ -4,6 +4,8 @@ The **2026 roundup** features [HF-Skip](https://openreview.net/forum?id=nuVGOPrE
 
 ## Edit the poster
 
+The single-ICLR template displays **2026 • 10 papers** above “Research roundup” in ice blue. It counts the featured paper and all nine grid entries automatically. The alternate template shows only the year.
+
 1. Open [papers.js](papers.js). Edit `featured[1]` for one acceptance or `featured[2]` for two. The single-paper layout leads with the acceptance status and venue, followed by the full paper title, one finding and the first author’s name with “et al.” The renderer joins the bold `method` and plain `subtitle` with a space to form the finding.
 2. For changes to the lower grid, edit the `papers` list once. Its order is the reading order for both posters. Use plain text, with `\n` for an intentional title break, and place replacement figure crops in [assets](assets/).
 3. Check the exported PNG at feed size. Keep the featured title to two lines and the finding to three. Verify the venue, status, author credits and reported result against the paper.
