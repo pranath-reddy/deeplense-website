@@ -6,25 +6,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f5fa">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="DeepLense conference participation, community events, and project reports written by Google Summer of Code contributors.">
+  <meta name="description" content="DeepLense paper acceptances, conference presentations, community events, and project reports written by Google Summer of Code contributors.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="News &amp; Project Reports | DeepLense">
-  <meta property="og:description" content="DeepLense conference participation, community events, and contributor project reports.">
+  <meta property="og:description" content="DeepLense paper acceptances, conference presentations, and contributor project reports.">
   <meta property="og:url" content="https://deeplense.org/news">
   <meta property="og:image" content="https://deeplense.org/assets/news/aaai-fall-presentation.jpg">
   <meta property="og:image:alt" content="Aatmaj Amol Salunke presenting DLens at the AAAI 2026 Fall Symposium">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="News &amp; Project Reports | DeepLense">
-  <meta name="twitter:description" content="DeepLense conference participation, community events, and contributor project reports.">
+  <meta name="twitter:description" content="DeepLense paper acceptances, conference presentations, and contributor project reports.">
   <meta name="twitter:image" content="https://deeplense.org/assets/news/aaai-fall-presentation.jpg">
   <link rel="canonical" href="https://deeplense.org/news">
   <script>if (/^(www\.)?deeplense\.org$/.test(window.location.hostname) && window.location.pathname.endsWith('/news.html')) window.location.replace('/news');</script>
   <title>News &amp; Project Reports | DeepLense</title>
   <link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
   <script>try{const saved=localStorage.getItem('deeplense-theme');document.documentElement.dataset.theme=saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(!saved)document.documentElement.dataset.themeSource='system'}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>
-  <link rel="stylesheet" href="styles.css?v=20261209frost">
+  <link rel="stylesheet" href="styles.css?v=20261217iclr">
   <link rel="stylesheet" href="/typography.css?v=20261206font">
-  <script src="script.js?v=20261215gsoc" defer></script>
+  <script src="script.js?v=20261217iclr" defer></script>
   <script src="news.js?v=20261206b" defer></script>
   <link rel="stylesheet" href="/atlas.css?v=20261213gallery">
   <script defer src="/assets/gsap-3.15.1/gsap.min.js"></script>
@@ -59,7 +59,7 @@
       <div class="masthead-layout">
         <div class="masthead-copy">
           <h1>News</h1>
-          <p class="page-masthead-lede">Conference presentations, community events, and project reports from DeepLense contributors.</p>
+          <p class="page-masthead-lede">Paper acceptances, conference presentations, community events, and project reports from DeepLense contributors.</p>
         </div>
         <figure class="masthead-visual">
           <!-- The inline preview uses the same crop as the full image on slow connections. -->
@@ -78,13 +78,27 @@
 
     <section class="section event-section" aria-labelledby="events-heading">
       <div class="section-heading reveal">
-        <div><p class="section-kicker">Events</p><h2 id="events-heading">Conferences and community meetings.</h2></div>
-        <p>These events bring together research presentations, project discussions, and the open-source mentorship community.</p>
+        <div><p class="section-kicker">DeepLense</p><h2 id="events-heading">Research news and events.</h2></div>
+        <p>Paper acceptances, presentations, and meetings with the open-source research community.</p>
       </div>
+
+      <article class="event-feature event-paper" id="iclr-2027">
+        <div class="event-story reveal">
+          <div class="event-meta"><span>01</span><time datetime="2026-12">December 2026</time><span>Paper acceptance</span></div>
+          <h3>HF-Skip accepted at ICLR&nbsp;2027.</h3>
+        </div>
+        <div class="paper-dispatch reveal" data-delay="1">
+          <p><cite>On High-Frequency Collapse in Spectral Vision Transformers</cite> by Ashutosh Ojha, Pranath Reddy, Michael W. Toomey, and Sergei Gleyzer.</p>
+          <p>Small differences in texture can distinguish one material from another. The team found that spectral vision transformers can suppress these details. Their method, HF-Skip, gives high frequencies a separate path around the model’s learned filter.</p>
+          <div class="event-links">
+            <a href="https://openreview.net/forum?id=nuVGOPrEsx" target="_blank" rel="noreferrer">Read the paper <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
 
       <article class="event-feature event-ml4ps" id="ml4ps-2026">
         <div class="event-story reveal">
-          <div class="event-meta"><span>01</span><time datetime="2026-12-11">December 11, 2026</time><span>Atlanta, Georgia</span></div>
+          <div class="event-meta"><span>02</span><time datetime="2026-12-11">December 11, 2026</time><span>Atlanta, Georgia</span></div>
           <p class="label">Poster session</p>
           <h3>DeepLense at ML4PS&nbsp;2026.</h3>
           <p>At the Workshop on Machine Learning and the Physical Sciences in Atlanta, Karthik Gaur presented four posters on strong gravitational lensing and neural operators.</p>
@@ -117,7 +131,7 @@
 
       <article class="event-feature event-aaai" id="aaai-fall-2026">
         <div class="event-story reveal">
-          <div class="event-meta"><span>02</span><time datetime="2026-11-07">November 2026</time><span>Arlington, Virginia</span></div>
+          <div class="event-meta"><span>03</span><time datetime="2026-11-07">November 2026</time><span>Arlington, Virginia</span></div>
           <p class="label">AAAI 2026 Fall Symposium</p>
           <h3>DeepLense AI Scientist at the AAAI Fall Symposium.</h3>
           <p>Aatmaj Amol Salunke presented the DLens closed-loop AI-agent framework in a spotlight talk and poster session at the AAAI 2026 Fall Symposium. The work studies how scientific agents can coordinate simulation, model search, evaluation, and experiment planning for dark-matter gravitational lensing.</p>
@@ -153,7 +167,7 @@
 
       <article class="event-feature event-neurips" id="neurips-2025">
         <div class="event-story reveal">
-          <div class="event-meta"><span>03</span><time datetime="2025-12">December 2025</time><span>San Diego, California</span></div>
+          <div class="event-meta"><span>04</span><time datetime="2025-12">December 2025</time><span>San Diego, California</span></div>
           <p class="label">Conference</p>
           <h3>DeepLense at NeurIPS 2025.</h3>
           <p>Group members presented work on physics-informed models, self-supervised representations, fast lens simulation, and super-resolution for survey-like data.</p>
@@ -193,7 +207,7 @@
 
       <article class="event-feature event-summit" id="gsoc-mentor-summit-2024">
         <div class="event-story reveal">
-          <div class="event-meta"><span>04</span><time datetime="2024-10">October 2024</time><span>Google · Sunnyvale, California</span></div>
+          <div class="event-meta"><span>05</span><time datetime="2024-10">October 2024</time><span>Google · Sunnyvale, California</span></div>
           <p class="label">Open-source community</p>
           <h3>Google Summer of Code Mentor Summit.</h3>
           <p>DeepLense and ML4SCI mentors met other Google Summer of Code organizations in Sunnyvale to discuss project scoping, contributor support, and maintenance of open-source scientific software.</p>

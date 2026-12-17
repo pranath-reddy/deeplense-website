@@ -3,6 +3,15 @@ const healPinnUrl = "https://openreview.net/pdf?id=uHEzQKTPMg";
 const publications = [
   {
     year: 2027,
+    title: "On High-Frequency Collapse in Spectral Vision Transformers",
+    authors: "Ashutosh Ojha, Pranath Reddy, Michael W. Toomey & Sergei Gleyzer",
+    summary: "Spectral vision transformers can lose the edges and textures needed for fine-grained recognition. HF-Skip routes high frequencies around the learned gate, improving SpectFormer’s top-1 accuracy by 8.83 percentage points on the Describable Textures Dataset.",
+    tags: ["representations"],
+    labels: ["ICLR 2027 · Accepted", "Computer vision", "HF-Skip"],
+    href: "https://openreview.net/forum?id=nuVGOPrEsx"
+  },
+  {
+    year: 2027,
     title: "PhysLensDiff: Physics-Constrained Generative Emulation of Strong Gravitational Lensing",
     authors: "Bryan Chen, Pranath Reddy, Hamees Sayed, Lucca Paris, Michael W. Toomey & Sergei Gleyzer",
     summary: "PhysLensDiff generates a source galaxy and a lens mass distribution, then applies the lens equation to produce the image. Paired images with and without dark matter subhalos isolate the effect of those subhalos.",

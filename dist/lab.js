@@ -87,3 +87,76 @@
   compare();
   controls.hidden = false;
 })();
+
+// HF-Skip, Table 13. Index = 10τ. These are paper measurements, independent
+// of the illustrative zone plate. Null entries have no reported score.
+(() => {
+  const figure = document.querySelector('.hf-study');
+  const slider = figure.querySelector('input');
+  const threshold = figure.querySelector('output');
+  const datasets = {
+    dtd: [27.45, 31.81, 33.24, 32.82, 31.88, 30.04, 26.95, 24.20, null, null, 21.14],
+    imagenet: [null, null, 81.96, 82.80, null, 83.60, null, 84.18, 83.70, 83.20, 82.67]
+  };
+
+  // Each curve uses its own measured range and the same horizontal τ scale.
+  const x = index => 6 + 20.8 * index;
+  function plot(panel) {
+    const scores = datasets[panel.dataset.dataset];
+    const measured = scores.filter(score => score !== null);
+    const max = Math.max(...measured);
+    const span = max - Math.min(...measured);
+    const y = score => 6 + (max - score) / span * 44;
+    const chart = panel.querySelector('svg');
+    const value = panel.querySelector('.hf-score');
+    const indices = scores.flatMap((score, i) => score === null ? [] : [i]);
+    const points = indices.map(i => [x(i), y(scores[i])]);
+    chart.innerHTML = '<polyline points="' + points.join(' ') + '"/>' +
+      points.map(([a, b]) => '<circle cx="' + a + '" cy="' + b + '" r="2.3"/>').join('') +
+      '<line y1="0" y2="56"/><circle class="hf-marker" r="5"/>';
+    // Pointer shortcut to the range control. Snap only to measured points.
+    chart.addEventListener('click', event => {
+      const bounds = chart.getBoundingClientRect();
+      const position = (event.clientX - bounds.left) / bounds.width * chart.viewBox.baseVal.width;
+      const nearest = indices.reduce((a, b) =>
+        Math.abs(x(a) - position) <= Math.abs(x(b) - position) ? a : b);
+      slider.value = nearest / 10;
+      update();
+    });
+    const cursor = chart.querySelector('line');
+    const marker = chart.querySelector('.hf-marker');
+    return index => {
+      const score = scores[index];
+      value.textContent = score === null ? 'Not reported' : score.toFixed(2) + '%';
+      cursor.setAttribute('x1', x(index));
+      cursor.setAttribute('x2', x(index));
+      marker.style.display = score === null ? 'none' : '';
+      if (score !== null) {
+        marker.setAttribute('cx', x(index));
+        marker.setAttribute('cy', y(score));
+      }
+      return panel.querySelector('strong').textContent + ' ' + value.textContent;
+    };
+  }
+  const plots = Array.from(figure.querySelectorAll('.hf-metric'), plot);
+  function update() {
+    const index = Math.round(slider.valueAsNumber * 10);
+    threshold.value = slider.valueAsNumber.toFixed(1);
+    figure.style.setProperty('--frame', index);
+    const scores = plots.map(draw => draw(index));
+    const route = index === 0 ? ', all bypass' : index === 10 ? ', all gated' : '';
+    slider.setAttribute('aria-valuetext', threshold.value + route + ', ' + scores.join(', '));
+  }
+  slider.addEventListener('input', update);
+  update();
+  slider.disabled = false;
+  document.querySelectorAll('[data-hf-instruction]').forEach(hint => hint.hidden = false);
+
+  // Keep direct links to HF-Skip working while the lab opens on DLens.
+  function selectLinkedProject() {
+    if (location.hash === '#hf-skip') document.querySelector('#hero-hf-skip').click();
+    if (location.hash === '#inside-the-lab') document.querySelector('#hero-dlens').click();
+  }
+  window.addEventListener('hashchange', selectLinkedProject);
+  selectLinkedProject();
+})();

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 146" fill="none" stroke="#51488c" stroke-width="1.35" stroke-linecap="round">
+  <!-- A sweep from broad oscillations to fine ones. -->
+  <defs>
+    <path id="wave" d="M0 58 C26 58 34 21 56 21 S89 77 105 77 S124 9 138 9 S151 81 162 81 S175 5 184 5 S194 80 202 80 S211 10 218 10 S226 74 232 74 S238 17 243 17 S249 68 254 68 S259 24 263 24 S268 62 272 62 S276 33 280 33 S284 55 288 55"/>
+  </defs>
+  <g transform="translate(2 19) skewY(-3)">
+    <use xlink:href="#wave"/>
+    <use xlink:href="#wave" x="2" y="4"/>
+    <use xlink:href="#wave" x="4" y="8"/>
+    <use xlink:href="#wave" x="6" y="12"/>
+    <use xlink:href="#wave" x="8" y="16"/>
+    <use xlink:href="#wave" x="10" y="20"/>
+    <use xlink:href="#wave" x="12" y="24"/>
+    <use xlink:href="#wave" x="14" y="28"/>
+    <use xlink:href="#wave" x="16" y="32"/>
+    <use xlink:href="#wave" x="18" y="36"/>
+    <use xlink:href="#wave" x="20" y="40"/>
+    <use xlink:href="#wave" x="22" y="44"/>
+    <use xlink:href="#wave" x="24" y="48"/>
+  </g>
+</svg>

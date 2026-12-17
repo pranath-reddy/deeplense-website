@@ -64,9 +64,17 @@
   --spotlight-accent: var(--ice-blue);
 }
 
-.spotlight-aaai {
-  --spotlight-surface: #27294d;
-  --spotlight-accent: var(--lavender);
+.spotlight-iclr {
+  --spotlight-surface: var(--lavender);
+  --spotlight-accent: var(--deep-navy);
+}
+.atlas .symposium-note.spotlight-iclr,
+.atlas .spotlight-iclr .symposium-credit { color: var(--deep-navy); }
+.spotlight-iclr .symposium-profile img { display: block; width: 100%; height: 100%; }
+.atlas .spotlight-iclr .symposium-details .highlight-link {
+  --button-focus: var(--deep-navy);
+  color: var(--white);
+  background: var(--deep-navy);
 }
 
 .spotlight-meta {
@@ -165,16 +173,22 @@
 .hero-switch input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
 .hero-switch .project-short { display: none; }
 
-@media (max-width: 650px) {
+@media (max-width: 740px) {
   .hero-switch .project-name { display: none; }
   .hero-switch .project-short { display: inline; }
 }
-@media (max-width: 440px) {
+#hf-skip { scroll-margin-top: clamp(155px, 14vw, 205px); }
+@media (max-width: 520px) {
   .atlas-index .lab-showcase .hero-switch {
     display: grid;
     width: 100%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
+  .hero-switch label { grid-column: span 2; }
+  .hero-switch label:nth-last-child(-n+2) { grid-column: span 3; }
+}
+@media (max-width: 350px) {
+  .atlas-index .lab-showcase .hero-switch label > span { padding-inline: 3px; }
 }
 
 @media (min-width: 801px) {
@@ -196,6 +210,7 @@
 .sky-figure, .lab-hero-copy:not(.overview-copy), .lens-study, .dlens-workflow { display: none; }
 
 .lab-showcase:has(:is(#hero-flowlensing, #hero-dlens):checked) .overview-copy { display: none; }
+.lab-showcase:has(#hero-hf-skip:checked) :is(.hf-copy, .hf-study),
 .lab-showcase:has(#hero-flowlensing:checked) :is(.flowlensing-copy, .flow-study),
 .lab-showcase:has(#hero-polar:checked) :is(.polar-copy, .polar-study),
 .lab-showcase:has(#hero-physlensdiff:checked) :is(.physlens-copy, .physlens-study),
@@ -490,7 +505,7 @@
   transform: translate(-50%, -50%);
 }
 
-.polar-control:not([hidden]) {
+.lab-control:not([hidden]) {
   display: flex;
   gap: 12px;
   align-items: center;
@@ -501,7 +516,7 @@
   color: var(--study-muted);
   font-size: .875rem;
 }
-.polar-control input {
+.lab-control input {
   min-width: 0;
   flex: 1;
   height: 44px;
@@ -510,18 +525,18 @@
   accent-color: var(--study-accent);
 }
 @media (forced-colors: none) {
-  .polar-control input {
+  .lab-control input {
     appearance: none;
     background: linear-gradient(var(--study-line), var(--study-line)) center / 100% 3px no-repeat;
   }
-  .polar-control input::-webkit-slider-thumb {
+  .lab-control input::-webkit-slider-thumb {
     appearance: none;
     width: 16px;
     height: 16px;
     border-radius: 50%;
     background: var(--study-accent);
   }
-  .polar-control input::-moz-range-thumb {
+  .lab-control input::-moz-range-thumb {
     width: 16px;
     height: 16px;
     border: 0;
@@ -534,6 +549,97 @@
   text-align: right;
   color: var(--study-ink);
   font-variant-numeric: tabular-nums;
+}
+
+/* HF-Skip. The two Fourier components share one lazy-loaded sheet.
+   The input is the complete signal in the last column of the gated row. */
+.hf-copy .button { gap: 8px; }
+.hf-guide { margin: 16px 0 0; color: var(--muted); line-height: 1.55; }
+.hf-guide strong { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.hf-study { container-type: inline-size; --frame: 5; }
+.hf-plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.hf-image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: #070c1b;
+}
+.hf-image img {
+  display: block;
+  position: absolute;
+  width: 1100%;
+  max-width: none;
+  height: 200%;
+  left: calc(-100% * var(--frame));
+  top: 0;
+}
+.hf-input { --frame: 10; }
+.hf-bypass img { top: -100%; }
+.hf-study .hf-control { margin: 6px 0; gap: 10px; }
+@media (forced-colors: none) {
+  .hf-control input {
+    --stop: calc(var(--frame) * 10%);
+    background:
+      linear-gradient(to right, var(--study-accent) var(--stop), var(--study-line) var(--stop)) center / calc(100% - 16px) 3px no-repeat;
+  }
+}
+.hf-control output {
+  min-width: 3ch;
+  color: var(--study-ink);
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.hf-control input:focus-visible { outline: 2px solid var(--study-accent); outline-offset: 1px; }
+.hf-metrics {
+  border-top: 1px solid var(--study-line);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-top: 15px;
+  gap: 24px;
+}
+.hf-metric {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 8px;
+  font-size: .875rem;
+}
+.hf-metric strong { font-weight: 500; color: var(--study-muted); }
+.hf-score { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--study-ink); }
+.hf-metric svg { width: 100%; display: block; margin-top: 6px; color: var(--study-accent); cursor: crosshair; }
+.hf-metric svg:empty { display: none; }
+.hf-metric polyline { fill: none; stroke: currentColor; stroke-width: 1.4; opacity: .7; }
+.hf-metric circle { fill: currentColor; }
+.hf-metric line { stroke: var(--study-ink); stroke-width: 1; stroke-dasharray: 3 3; }
+.hf-metric .hf-marker { fill: var(--study-ink); }
+.hf-study figcaption { margin-top: 12px; font-size: .8125rem; text-wrap: pretty; }
+@container (max-width: 28rem) {
+  .hf-metric { flex-direction: column; align-items: stretch; }
+  .hf-metrics { gap: 16px; }
+}
+@container (max-width: 21rem) {
+  .hf-study .lens-study-header { margin-bottom: 12px; }
+  .hf-study .lens-study-header > span { font-size: .75rem; }
+  .hf-plates { gap: 5px; }
+  .hf-plates .lens-panel > span { padding: 6px 0; font-size: .75rem; }
+  .hf-metric, .hf-control { font-size: .8125rem; }
+}
+
+@media (max-width: 800px) {
+  .atlas .lab-showcase:has(#hero-hf-skip:checked) .lab-hero { gap: 18px; padding-top: 18px; }
+  .lab-showcase:has(#hero-hf-skip:checked) .hf-copy {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .hf-copy .lab-affiliation { grid-column: 1 / -1; margin-bottom: 4px; }
+  .hf-copy .lab-actions { grid-area: 2 / 2; margin: 0; }
+  .hf-copy .lab-lede { grid-column: 1 / -1; margin-top: 10px; }
+  .hf-copy .hf-guide { display: none; }
+  .hf-copy .button { padding-inline: 12px; }
+  .hf-study { max-width: none; }
 }
 
 /* Figure 6, rows 2–4. The static view shows the final column. */
