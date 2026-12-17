@@ -65,18 +65,10 @@ body {
 }
 
 [data-featured="1"] .year {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  margin-bottom: 25.69px; /* Preserve the title position after reducing the year from 69px. */
-  font-size: 61px;
-  letter-spacing: -1.7px;
-}
-
-.year .separator {
-  font: 400 37px/1 sans-serif;
-  letter-spacing: 0;
-  transform: translateY(-7px);
+  margin: 7px 0 23.5px;
+  font-size: 56px;
+  letter-spacing: -1px;
+  word-spacing: 2.25px;
 }
 
 h1 {
