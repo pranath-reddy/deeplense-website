@@ -4,11 +4,12 @@ const posterEdition = {
   featured: {
     1: [
       {
-        venue: "",
-        title: "ICLR",
-        subtitle: "Main-track submission",
-        author: "",
-        status: "Decision pending",
+        venue: "ICLR 2027",
+        title: "On High-Frequency Collapse in Spectral Vision Transformers",
+        method: "HF-Skip",
+        subtitle: "routes high frequencies around the learned gate, raising SpectFormer’s top-1 accuracy on DTD by 8.83 points.",
+        author: "Ashutosh Ojha et al.",
+        status: "Main track · Accepted",
       },
     ],
     2: [

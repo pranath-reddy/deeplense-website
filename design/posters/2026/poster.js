@@ -2,7 +2,14 @@ function createFeature(paper) {
   const card = document.querySelector("#feature-template").content.firstElementChild.cloneNode(true);
   card.querySelector(".feature-venue").textContent = paper.venue || "";
   card.querySelector("h2").textContent = paper.title;
-  card.querySelector(".feature-subtitle").textContent = paper.subtitle || "";
+  const subtitle = card.querySelector(".feature-subtitle");
+  if (paper.method) {
+    const method = document.createElement("strong");
+    method.textContent = paper.method;
+    subtitle.append(method, paper.subtitle ? " " + paper.subtitle : "");
+  } else {
+    subtitle.textContent = paper.subtitle || "";
+  }
   card.querySelector(".feature-author").textContent = paper.author || "";
   card.querySelector(".status").textContent = paper.status || "";
   return card;

@@ -111,6 +111,50 @@ h1 {
   font-weight: 600;
 }
 
+/* In the single-paper edition the venue leads, with the paper credited below. */
+[data-featured="1"] .feature { padding: 23px 27px 21px; }
+[data-featured="1"] .status {
+  order: -1;
+  border: 0;
+  padding: 0 0 6px;
+  letter-spacing: -.4px;
+}
+[data-featured="1"] .feature-venue {
+  font: 400 96px/.92 var(--display);
+  letter-spacing: -3px;
+}
+[data-featured="1"] .feature-main {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  margin: 0;
+}
+[data-featured="1"] .feature h2 {
+  margin-top: auto;
+  font: 400 31px/1.02 var(--display);
+  letter-spacing: -.43px;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+[data-featured="1"] .feature-subtitle {
+  margin-top: auto;
+  font-size: 18px;
+  letter-spacing: -.28px;
+  line-height: 1.23;
+  text-wrap: pretty;
+}
+[data-featured="1"] .feature-subtitle strong { font-weight: 640; }
+[data-featured="1"] .feature-author {
+  margin-top: auto;
+  border-top: 1px solid #8e87b4;
+  padding-top: 9px;
+  font-size: 16.7px;
+  font-weight: 510;
+  line-height: 1.22;
+  letter-spacing: -.2px;
+  text-wrap: balance;
+}
+
 [data-featured="2"] .lead {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 364px 364px;
