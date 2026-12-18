@@ -62,12 +62,17 @@ async function renderPoster() {
 
   const features = entries.map(createFeature);
   poster.querySelector(".lead").append(...features);
-  poster.querySelector(".paper-grid").append(...posterEdition.papers.map(createPaper));
+  const cards = posterEdition.papers.map(paper =>
+    createPaper(count === "1" ? { ...paper, ...paper.singleICLR } : paper)
+  );
+  poster.querySelector(".paper-grid").append(...cards);
 
   await Promise.all([
     document.fonts.load('16px "Instrument Serif"'),
     ...Array.from(poster.querySelectorAll("img"), image => image.decode()),
   ]);
+  // Wait for layout to use the loaded face before measuring the featured titles.
+  await document.fonts.ready;
   fitFeatureTitles(features);
 }
 

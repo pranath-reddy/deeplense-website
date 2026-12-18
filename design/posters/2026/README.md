@@ -7,7 +7,7 @@ The **2026 roundup** features [HF-Skip](https://openreview.net/forum?id=nuVGOPrE
 The single-ICLR template sets **2026 in 10 papers** in 56px Instrument Serif above “Research roundup.” The ice-blue line counts the featured paper and all nine grid entries automatically. The alternate template shows only the year.
 
 1. Open [papers.js](papers.js). Edit `featured[1]` for one acceptance or `featured[2]` for two. The single-paper layout leads with the acceptance status and venue, followed by the full paper title, one finding and the first author’s name with “et al.” The renderer joins the bold `method` and plain `subtitle` with a space to form the finding.
-2. For changes to the lower grid, edit the `papers` list once. Its order is the reading order for both posters. Use plain text, with `\n` for an intentional title break, and place replacement figure crops in [assets](assets/).
+2. Edit the lower grid in `papers`. Both posters use the same reading order and share each paper’s default fields. The single-ICLR poster uses the `singleICLR` overrides for the DeepLense AI Scientist title and image description and the PhysLensDiff venue. Use plain text, with `\n` for an intentional title break, and place replacement figure crops in [assets](assets/).
 3. Check the exported PNG at feed size. Keep the featured title to two lines and the finding to three. Verify the venue, status, author credits and reported result against the paper.
 
 Both layouts share the header in [poster.html](poster.html). Its inline SVG uses the [DeepLense paired arcs](../../../dist/assets/deeplense-mark.svg) in ice blue on navy. The grid and featured layouts are in [poster.css](poster.css). The typeface comes from the website's [Instrument Serif files](../../../dist/assets/fonts/).
@@ -50,7 +50,7 @@ The [DeepLense publication index](../../../dist/script.js) holds the full titles
 | BiC₄-NO | Figure 2, p. 4 |
 | What pooling discards in Darcy flow | Figure 1, p. 4 |
 | Quantum–classical lens classification | Figure 1, p. 3 |
-| DLens | Table 3, p. 4 |
+| DeepLense AI Scientist (DLens) | Table 3, p. 4 |
 | PhysLensDiff | Figure 6, ground truth and model output, p. 16 |
 
 For the color palette, title hierarchy and poster spacing, see the [DeepLense design guide](../../../DESIGN.md#research-roundup-poster).

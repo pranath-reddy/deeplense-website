@@ -91,9 +91,14 @@ const posterEdition = {
       author: "Aatmaj Amol Salunke et al.",
       figure: "assets/dlens.png",
       alt: "Confusion matrix for the model found by DLens.",
+      singleICLR: {
+        title: "DeepLense AI Scientist",
+        alt: "Confusion matrix for the model found by DeepLense AI Scientist.",
+      },
     },
     {
       venue: "AAAI AI2ASE 2027 · Accepted",
+      singleICLR: { venue: "AI2ASE at AAAI 2027 · Accepted" },
       title: "PhysLensDiff",
       subtitle: "physics-informed lens simulation",
       author: "Bryan Chen et al.",
