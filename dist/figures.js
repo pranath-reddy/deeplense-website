@@ -106,6 +106,80 @@
     }
   }
 
+  // A stylized spiral density wave. The lines bunch together along two
+  // logarithmic arms. Draw the disk in its own plane before tilting it.
+  function spiralGalaxy() {
+    const angleAt = r => 1.62 - 2.85 * Math.log(r / 68);
+    const inclination = .493;
+    const contours = [];
+    for (let i = 0; i < 33; i++) {
+      const radius = 9 + 4.3 * i;
+      const direction = angleAt(radius);
+      const path = new Path2D();
+      for (let j = 0; j < 160; j++) {
+        const angle = tau * j / 160;
+        const r = radius * (1 + .172 * Math.cos(2 * (angle - direction)));
+        path.lineTo(r * Math.cos(angle), r * Math.sin(angle));
+      }
+      path.closePath();
+      contours.push({ path, opacity: .54 * (1 - (i / 33) ** 3) });
+    }
+
+    const arms = new Path2D();
+    for (const side of [0, Math.PI]) {
+      for (let i = 0; i <= 220; i++) {
+        const r = 10 + .56 * i;
+        const a = angleAt(r) + side + .78;
+        const x = r * Math.cos(a), y = r * Math.sin(a);
+        if (i) arms.lineTo(x, y);
+        else arms.moveTo(x, y);
+      }
+    }
+
+    // The stars travel through the pattern. Rounded orbital frequencies
+    // bring each one back to its starting position at the end of the loop.
+    const stars = Array.from({length: 340}, (_, i) => {
+      const r = 12 + 126 * ((i * .754877666) % 1);
+      const speed = Math.round(330 / Math.hypot(24, r));
+      const size = .47 + .66 * Math.cos(i * 2.63) ** 8;
+      return { r, speed, size, angle: i * 2.39996323, arm: angleAt(r) + .78 };
+    });
+
+    return (ctx, seconds) => {
+      const phase = tau * (seconds % 105.6) / 105.6;
+      ctx.translate(200, 94);
+      ctx.rotate(-.215);
+      ctx.save();
+      ctx.scale(1, inclination);
+      ctx.rotate(phase);
+      ctx.strokeStyle = '#b5d6ff';
+      ctx.lineWidth = 1.2;
+      for (const {path, opacity} of contours) {
+        ctx.globalAlpha = opacity;
+        ctx.stroke(path);
+      }
+      ctx.strokeStyle = '#dcd5ff';
+      ctx.globalAlpha = .72;
+      ctx.lineWidth = 1.1;
+      ctx.stroke(arms);
+      ctx.restore();
+
+      ctx.fillStyle = '#e6e3ff';
+      for (const star of stars) {
+        const a = star.angle + phase * star.speed;
+        const density = Math.cos(a - star.arm - phase) ** 12;
+        ctx.globalAlpha = .13 + .79 * density;
+        ctx.beginPath();
+        ctx.arc(star.r * Math.cos(a), inclination * star.r * Math.sin(a), star.size, 0, tau);
+        ctx.fill();
+      }
+      ctx.globalAlpha = .93;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 5.6, 3.7, 0, 0, tau);
+      ctx.fill();
+    };
+  }
+
   const scenes = new Map();
   function scene(node, draw, width = 320, height = 146) {
     if (!node) return;
@@ -132,7 +206,8 @@
   const wave = document.querySelector('.spotlight-iclr .symposium-profile');
   if (wave) scene(wave, spectrum());
   scene(document.querySelector('.field-graphic'), field, 520, 188);
-  document.querySelectorAll('.orbit-graphic, .pipeline-icon').forEach(node => scene(node));
+  scene(document.querySelector('.galaxy-graphic'), spiralGalaxy(), 400, 188);
+  document.querySelectorAll('.pipeline-icon').forEach(node => scene(node));
 
   const visible = new Set();
   let paused = false, frame = 0, previous = 0, next = 0;
