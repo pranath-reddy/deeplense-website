@@ -786,3 +786,108 @@
 
   :root:not([data-theme="dark"]) .overview-copy { padding-top: 46px; }
 }
+
+/* The artwork shares one playback control. Keep the publication link's
+   existing full-grid hit area behind it. */
+.venue-actions { display: flex; align-items: center; gap: 14px; }
+.figure-toggle {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+/* Extend the 34px circle to a 44px touch target while keeping its footprint. */
+.figure-toggle::before { content: ""; position: absolute; inset: -6px; }
+.figure-toggle[hidden] { visibility: hidden; }
+.figure-toggle .play, .figure-toggle.paused .pause { display: none; }
+.figure-toggle.paused .play { display: block; }
+@media (hover: hover) and (pointer: fine) {
+  .figure-toggle:hover { color: var(--accent-ink); background: var(--paper-2); }
+}
+@media (max-width: 37rem) {
+  .venue-actions { flex: 1 0 auto; justify-content: space-between; flex-direction: row-reverse; }
+}
+
+.figure-canvas { display: none; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  /* The SVG continues to size the card, including its intrinsic height. */
+  .venue-list li { position: relative; pointer-events: none; }
+  .venue-list .figure-canvas { position: absolute; inset: 0; grid-area: 1 / 2; }
+  .symposium-profile .figure-canvas { position: absolute; inset: 0; }
+  .field-graphic:has(.figure-canvas) { position: relative; background: none; }
+  .field-graphic .figure-canvas { position: absolute; inset: 0; }
+  .venue-list li:has(.figure-canvas) > svg,
+  .symposium-profile:has(.figure-canvas) > :is(svg, img) { visibility: hidden; }
+  .figure-canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .field-graphic .figure-canvas { object-fit: fill; }
+
+  /* Keep each point circular as it travels along its projected ellipse. */
+  .orbit-graphic[data-loop] i:nth-child(n+2) {
+    inset: 12%;
+    width: auto;
+    height: auto;
+    background: none;
+    --tilt: 24deg;
+    --flat: .42;
+    --start: 198deg;
+    animation: ellipse-track 22s linear infinite paused;
+  }
+  .orbit-graphic[data-loop] i:nth-child(3) {
+    inset: 23%;
+    --tilt: -42deg;
+    --flat: .52;
+    --start: 84deg;
+    animation-duration: 13.2s;
+    animation-direction: reverse;
+  }
+  .orbit-graphic[data-loop] i:nth-child(n+2)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lavender);
+  }
+  .orbit-graphic[data-loop] i:nth-child(3)::before { width: 5px; height: 5px; background: var(--white); }
+  @keyframes ellipse-track {
+    from { transform: rotate(var(--tilt)) scaleY(var(--flat)) rotate(var(--start)) translateX(50%) rotate(calc(-1 * var(--start))) scaleY(calc(1 / var(--flat))); }
+    to { transform: rotate(var(--tilt)) scaleY(var(--flat)) rotate(calc(var(--start) + 1turn)) translateX(50%) rotate(calc(-1 * var(--start) - 1turn)) scaleY(calc(1 / var(--flat))); }
+  }
+  .pipeline-icon.sim[data-loop]::after {
+    transform-origin: -31px 23px;
+    animation: circle-track 22s linear infinite paused;
+  }
+  @media (max-width: 720px) {
+    .pipeline-icon.sim[data-loop]::after { transform-origin: -13px 15px; }
+  }
+  .pipeline-icon.find[data-loop]::before { animation: circle-track 35.2s linear infinite reverse paused; }
+  .pipeline-icon.find[data-loop]::after { animation: focus-ring 4.4s ease-in-out infinite paused; }
+  .pipeline-icon.learn[data-loop]::after { animation: model-axis 8.8s ease-in-out infinite paused; }
+  .pipeline-icon.infer[data-loop]::before { animation: precess 13.2s ease-in-out infinite paused; }
+  @keyframes circle-track { to { transform: rotate(1turn); } }
+  @keyframes focus-ring { 50% { transform: scale(.85); } }
+  @keyframes model-axis {
+    25% { transform: rotate(45deg) translateY(-20%); }
+    75% { transform: rotate(45deg) translateY(20%); }
+  }
+  @keyframes precess {
+    0%, 100% { transform: rotate(0deg) scaleY(.38) rotate(-22deg); }
+    25% { transform: rotate(18deg) scaleY(.48) rotate(-22deg); }
+    75% { transform: rotate(-18deg) scaleY(.32) rotate(-22deg); }
+  }
+  .orbit-graphic[data-loop="on"] i:nth-child(n+2),
+  .pipeline .pipeline-icon[data-loop="on"]::after, .pipeline .pipeline-icon[data-loop="on"]::before {
+    animation-play-state: running;
+  }
+}

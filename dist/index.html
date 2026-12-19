@@ -38,7 +38,7 @@
     :root[data-theme="dark"] .relief-screen { --relief-preview: url("data:image/webp;base64,UklGRiwDAABXRUJQVlA4ICADAACwGQCdASoAAWQAPul0slIpJyUvpphZEfAdCWdu3V4EESpXermfA8TthmrfCgQiQdq917hy/gMG7m3Tx3a+rpLExWuvz/qZU6KjPpaN4vDeDFWMgGmNWNNxwD70DeDtT6t3neBygi9KAZfYWIPBK38Cky9UXfgnWR3MO8m+XVDKSnp5GLvzt/nisEPBd2TbhlwnobiEp3eFpijppqqxlvEUvgpwSTSXbqGQ9mSmJBzPquPn7iABTrCzRxPUomc88TKeW7L1Q4Mt0+h448TOfKRmZzTR7+AAAP7xTmKvPw2Ygg30t/fMlMnQxJd7P3sQGXQLyeBvUQtRhumeSquY6F+E+Fs1NrSSDNEc1717tQVSYtiUtfOT/AmzR9BNYpWY/6GxXS7EzEKZXfLQHax9xXFEIE9d+mPAuJbZxZq8E8bL+HrL0PCfpBIxbIN4PB8cwFzMCehIkkUSM6PdMCVyoASGodRtOWkXrf92DooWykRWhU1/C66o3Qc2uo0h2Gs1BNojWFQaBh09Ury+QzofAiT9vA1CeSOJufQBrBfOS4dCLY6o72BQuxSZf4E72YgdVNiOKqEN6wGbjyq2pFPTqYCifSAdA9QAsSTM1R1SxkYm5PE1VuauOAAELmyY5YYN0stjEK/zxM0M/5s/Jj8h1epwTnHbeSihca+WK/tY/RWVkBVvNcZgID6wCtZxih7O63dD8P7UxPLGpo5bb7DJOigoRztfhk+BloBsxAQ1/Pf4L+HEVSTIpGDCXJ8QQLGwMj4OA+CwvzwUqE2hqhH3bAzEdIAjWwextyb2bonhMYKf01C7MBUvscAupictZL0XspQA/KsnqceBL0ao1lzl0X+H5+Hduhfwv64Y24fcdb6vfWj1fsHpiVfFBfzDk0K3Nnw3pqu0xUc5HbDmK8aGqt0sjlGC7tUgEcotbAgN0WhPjHCKhBcVmj8OqUuybmt+RO37L9cajrxMfIJXcXAK9lW3ZC1ytv+stSBztGFT3mPYcoX0aUB4MaHrOg9XWqagAD5jvuJsEDeqAJbjd9TzOhI8UAWr1NIDy36TgAAAAAAAAA=="); }
   </style>
   <link rel="stylesheet" href="styles.css?v=20261217iclr">
-  <link rel="stylesheet" href="home.css?v=20261217iclr">
+  <link rel="stylesheet" href="home.css?v=20261219motion">
   <link rel="stylesheet" href="dlens.css?v=20261209navy">
   <link rel="stylesheet" href="/typography.css?v=20261206font">
   <link rel="stylesheet" href="/atlas.css?v=20261213gallery">
@@ -47,6 +47,7 @@
   <script defer src="/motion.js?v=20261213cards"></script>
   <script defer src="/pointer.js?v=20261206reliefload"></script>
   <script defer src="/lab.js?v=20261217iclr"></script>
+  <script defer src="/figures.js?v=20261219motion"></script>
 </head>
 <body class="atlas atlas-index home-page">
   <a class="skip-link" href="/#content">Skip to content</a>
@@ -136,7 +137,15 @@
       <div class="venue-index" id="venues">
         <div class="venue-heading">
           <h2 id="venues-title">Published and presented at</h2>
-          <a class="highlight-link" href="/research#publications-heading">Publication record <span aria-hidden="true">→</span></a>
+          <div class="venue-actions">
+            <button class="figure-toggle" type="button" title="Pause illustrations" aria-label="Pause illustrations" hidden>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path class="pause" d="M5 3h2v10H5zm4 0h2v10H9z"/>
+                <path class="play" d="M5 2.5 13 8 5 13.5Z"/>
+              </svg>
+            </button>
+            <a class="highlight-link" href="/research#publications-heading">Publication record <span aria-hidden="true">→</span></a>
+          </div>
         </div>
         <ul class="venue-list" role="list" aria-labelledby="venues-title">
           <li>
