@@ -62,9 +62,10 @@ async function renderPoster() {
 
   const features = entries.map(createFeature);
   poster.querySelector(".lead").append(...features);
-  const cards = posterEdition.papers.map(paper =>
-    createPaper(count === "1" ? { ...paper, ...paper.singleICLR } : paper)
-  );
+  const cards = posterEdition.papers
+    .map(paper => count === "1" ? { ...paper, ...paper.singleICLR } : paper)
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    .map(createPaper);
   poster.querySelector(".paper-grid").append(...cards);
 
   await Promise.all([

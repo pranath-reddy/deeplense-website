@@ -7,27 +7,28 @@ The **2026 roundup** features [HF-Skip](https://openreview.net/forum?id=nuVGOPrE
 The single-ICLR template sets **2026 in 10 papers** in 56px Instrument Serif above “Research roundup.” The ice-blue line counts the featured paper and all nine grid entries automatically. The alternate template shows only the year.
 
 1. Open [papers.js](papers.js). Edit `featured[1]` for one acceptance or `featured[2]` for two. The single-paper layout leads with the acceptance status and venue, followed by the full paper title, one finding and the first author’s name with “et al.” The renderer joins the bold `method` and plain `subtitle` with a space to form the finding.
-2. Edit the lower grid in `papers`. Both posters use the same reading order and share each paper’s default fields. The single-ICLR poster uses the `singleICLR` overrides for the DeepLense AI Scientist title and image description and the PhysLensDiff venue. Use plain text, with `\n` for an intentional title break, and place replacement figure crops in [assets](assets/).
+2. Edit the lower grid in `papers`. Tiles with the same `order` (default 0) follow the array order. The single-ICLR poster uses `singleICLR` overrides to place DiffuLM last (`order: 1`), update the DeepLense AI Scientist title and image description, and set the PhysLensDiff venue and subtitle. Use plain text, with `\n` for an intentional title break, and place replacement figure crops in [assets](assets/).
 3. Check the exported PNG at feed size. Keep the featured title to two lines and the finding to three. Verify the venue, status, author credits and reported result against the paper.
 
 Both layouts share the header in [poster.html](poster.html). Its inline SVG uses the [DeepLense paired arcs](../../../dist/assets/deeplense-mark.svg) in ice blue on navy. The grid and featured layouts are in [poster.css](poster.css). The typeface comes from the website's [Instrument Serif files](../../../dist/assets/fonts/).
 
 ## Render
 
-From the repository root, using Node.js 20 or newer, npm and an installed Google Chrome:
+To reproduce the final LinkedIn poster, run these commands from the repository root with Node.js 20 or newer, npm and Google Chrome installed.
 
 ```sh
 cd design/posters/2026
 npm ci
-npm run render -- 1
+npm run render -- linkedin
 ```
 
-The command above exports the HF-Skip poster. Use `npm run render -- 2` for the alternate template or `npm run render` for both. Each PNG is **2160 × 2700** pixels. The renderer waits for the title font and all images, then checks card counts and layout bounds before replacing an export. It prints each output path.
+The LinkedIn export uses the single-ICLR layout at 4× resolution. Run `npm run render` with no arguments for both standard 2× exports. The renderer waits for the title font and all images, then checks card counts and layout bounds before replacing an export. It prints each output path.
 
-| Version | Generated file |
-| --- | --- |
-| One featured paper | `exports/deeplense-2026-one-iclr.png` |
-| Two featured papers | `exports/deeplense-2026-two-iclr.png` |
+| Render argument | Size in pixels | Generated file |
+| --- | --- | --- |
+| `linkedin` | 4320 × 5400 | `exports/DeepLense-2026-LinkedIn.png` |
+| `1` | 2160 × 2700 | `exports/deeplense-2026-one-iclr.png` |
+| `2` | 2160 × 2700 | `exports/deeplense-2026-two-iclr.png` |
 
 The generated PNGs stay in the ignored `exports/` folder. To use a specific Chromium installation, set `CHROME_PATH` to its executable. Rendering uses local template assets.
 
@@ -44,7 +45,6 @@ The [DeepLense publication index](../../../dist/script.js) holds the full titles
 | Poster tile | Manuscript excerpt |
 | --- | --- |
 | Lens-LeJEPA | Figure 4, top row, p. 7 |
-| Trace–answer compatibility | Figure 1, p. 4 |
 | A polar prior for strong-lens learning | Figure 1, left panel, p. 2 |
 | VELA | Figure 3a, p. 4 |
 | BiC₄-NO | Figure 2, p. 4 |
@@ -52,5 +52,6 @@ The [DeepLense publication index](../../../dist/script.js) holds the full titles
 | Quantum–classical lens classification | Figure 1, p. 3 |
 | DeepLense AI Scientist (DLens) | Table 3, p. 4 |
 | PhysLensDiff | Figure 6, ground truth and model output, p. 16 |
+| Trace–answer compatibility | Figure 1, p. 4 |
 
 For the color palette, title hierarchy and poster spacing, see the [DeepLense design guide](../../../DESIGN.md#research-roundup-poster).

@@ -40,6 +40,7 @@ const posterEdition = {
     },
     {
       venue: "DiffuLM at NeurIPS",
+      singleICLR: { order: 1 },
       title: "Trace–answer\ncompatibility",
       subtitle: "Diffusion language models",
       author: "Ashutosh Ojha et al.",
@@ -98,7 +99,10 @@ const posterEdition = {
     },
     {
       venue: "AAAI AI2ASE 2027 · Accepted",
-      singleICLR: { venue: "AI2ASE at AAAI 2027 · Accepted" },
+      singleICLR: {
+        venue: "AI2ASE at AAAI 2027 · Accepted",
+        subtitle: "Physics-informed lens simulation",
+      },
       title: "PhysLensDiff",
       subtitle: "physics-informed lens simulation",
       author: "Bryan Chen et al.",

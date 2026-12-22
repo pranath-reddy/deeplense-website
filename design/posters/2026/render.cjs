@@ -4,14 +4,15 @@ const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright-core");
 
 const viewport = { width: 1080, height: 1350 };
-const filenames = {
-  "1": "deeplense-2026-one-iclr.png",
-  "2": "deeplense-2026-two-iclr.png",
+const outputs = {
+  "1": { count: "1", scale: 2, filename: "deeplense-2026-one-iclr.png" },
+  "2": { count: "2", scale: 2, filename: "deeplense-2026-two-iclr.png" },
+  linkedin: { count: "1", scale: 4, filename: "DeepLense-2026-LinkedIn.png" },
 };
 const exportsDir = path.join(__dirname, "exports");
 
-async function render(browser, count, destination) {
-  const page = await browser.newPage({ viewport, deviceScaleFactor: 2 });
+async function render(browser, { count, scale }, destination) {
+  const page = await browser.newPage({ viewport, deviceScaleFactor: scale });
   try {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
@@ -60,10 +61,10 @@ async function render(browser, count, destination) {
 
 async function main() {
   const [selection = "both", ...extra] = process.argv.slice(2);
-  if (!["1", "2", "both"].includes(selection) || extra.length) {
-    throw new Error("Usage: npm run render -- [1|2|both]");
+  if ((selection !== "both" && !Object.hasOwn(outputs, selection)) || extra.length) {
+    throw new Error("Usage: npm run render -- [1|2|both|linkedin]");
   }
-  const counts = selection === "both" ? ["1", "2"] : [selection];
+  const targets = selection === "both" ? [outputs["1"], outputs["2"]] : [outputs[selection]];
   const browser = await chromium.launch(process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH }
     : { channel: "chrome" });
@@ -71,12 +72,12 @@ async function main() {
     await fs.mkdir(exportsDir, { recursive: true });
     const staging = await fs.mkdtemp(path.join(exportsDir, ".render-"));
     try {
-      for (const count of counts) {
-        await render(browser, count, path.join(staging, filenames[count]));
+      for (const target of targets) {
+        await render(browser, target, path.join(staging, target.filename));
       }
-      for (const count of counts) {
-        const destination = path.join(exportsDir, filenames[count]);
-        await fs.rename(path.join(staging, filenames[count]), destination);
+      for (const { filename } of targets) {
+        const destination = path.join(exportsDir, filename);
+        await fs.rename(path.join(staging, filename), destination);
         console.log(destination);
       }
     } finally {

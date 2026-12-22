@@ -158,13 +158,15 @@ To rebuild the [Webb relief](design/render-relief.py) and its inline previews to
 
 Use the [editable 2026 poster templates and render instructions](design/posters/2026/README.md) when the featured papers or lower grid change.
 
-Design at **1080 × 1350** (4∶5) and export a **2160 × 2700 PNG**. Both layouts use 38px side margins, 28px at the top, 19px at the bottom and 10px between regular tiles.
+Design at **1080 × 1350** (4∶5). Both layouts use 38px side margins, 28px at the top, 19px at the bottom and 10px between regular tiles. The standard exports are **2160 × 2700 PNGs**. For the final **4320 × 5400** LinkedIn poster, run `npm run render -- linkedin` in `design/posters/2026`.
 
 Use navy `#14213E` for the background, paper titles and author credits, off-white `#F6F6FF` for the heading and wordmark, and ice blue `#ABC9F6` for the DeepLense mark, year and research URL. Set the nine paper tiles on `#F5F5FA` and reserve lavender `#CDC6EF` for the featured squares.
 
 Place the paired arcs and DeepLense wordmark at upper left and the transparent, full-color Google Summer of Code PNG at upper right. Set “Machine Learning for Science (ML4SCI)” at lower left and “deeplense.org/research” at lower right.
 
-Use three columns for the nine regular papers. Lead each tile with the venue in 15px sans. Follow with the short title in 33px Instrument Serif, an optional subject line, a figure or table from the manuscript, and the first author credit in 16px sans. Keep meaningful axes, legends, units and aspect ratios intact. A subtitle can say “physics-informed lens simulation” while the publication record retains the full PhysLensDiff title. In the 2026 edition the RPS and DiffuLM tiles come first, followed by ML4PS and then AAAI. Use the venue's actual relationship to the conference in publication copy.
+Use three columns for the nine regular papers. Lead each tile with the venue in 15px sans. Follow with the short title in 33px Instrument Serif, an optional subject line, a figure or table from the manuscript, and the first author credit in 16px sans. Keep meaningful axes, legends, units and aspect ratios intact. Use sentence case for subtitles, as in “Physics-informed lens simulation.” Use the venue's actual relationship to the conference in publication copy.
+
+The final 2026 LinkedIn poster features HF-Skip beside “2026 in 10 papers.” The grid starts with Lens-LeJEPA at RPS, followed by four ML4PS papers and the quantum–classical paper. The bottom row reads DeepLense AI Scientist, PhysLensDiff and DiffuLM’s trace–answer compatibility paper.
 
 ![Nine paper tiles from the 2026 roundup. Each has a venue, serif title, research figure or table, and author credit.](design/paper-grid.webp)
 
